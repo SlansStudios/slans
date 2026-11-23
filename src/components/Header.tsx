@@ -12,6 +12,8 @@ const navIds = nav.map((item) => item.target);
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  // Mientras el hero (#inicio) está en pantalla, el header queda oculto.
+  const [overHero, setOverHero] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -24,6 +26,23 @@ export default function Header() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // El header aparece recién cuando el hero terminó de salir por arriba
+  // (su borde inferior pasa por debajo del alto del header).
+  useEffect(() => {
+    const heroEl = document.getElementById('inicio');
+    if (!heroEl || !('IntersectionObserver' in window)) {
+      setOverHero(false);
+      return;
+    }
+    const headerH = headerRef.current?.offsetHeight ?? 72;
+    const io = new IntersectionObserver(([entry]) => setOverHero(entry.isIntersecting), {
+      rootMargin: `-${headerH}px 0px 0px 0px`,
+      threshold: 0,
+    });
+    io.observe(heroEl);
+    return () => io.disconnect();
   }, []);
 
   const closeMenu = useCallback((returnFocus: boolean) => {
@@ -60,7 +79,10 @@ export default function Header() {
   const backdropBg = menuOpen ? 'bg-bg' : 'bg-bg/85 backdrop-blur-md';
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+    <header
+      ref={headerRef}
+      className={`site-header fixed inset-x-0 top-0 z-50 ${overHero && !menuOpen ? 'is-hidden' : ''}`}
+    >
       {/* Fondo separado: el blur no puede estar en <header> porque
           convertiría al panel fijo del menú en hijo de un bloque contenedor. */}
       <div

@@ -363,3 +363,31 @@ y reemplazá `public/brand/firma.svg`. El color del SVG no importa: lo ponen `--
 - Probado con Playwright: la firma se mueve, el parallax responde con el puntero lejos de la
   escena, el botón pausa y reanuda, Escape pausa, y con movimiento reducido queda quieta y
   sin botón.
+
+## Ronda 2 del hero (23 de noviembre de 2026): header oculto sobre el banner y pantallas bajas
+
+- **Header:**
+  - Oculto mientras el hero está en pantalla: se va hacia arriba y no recibe clics.
+  - Aparece con un deslizamiento de 0,3 s cuando el hero termina de salir por arriba, y se
+    oculta otra vez al volver al banner. Usa un IntersectionObserver sobre `#inicio`, no
+    escucha el scroll.
+  - Sigue en el orden de tabulación: si recibe el foco con el teclado, aparece.
+  - Con el menú móvil abierto, siempre visible.
+  - Con "reducir movimiento" aparece sin deslizarse.
+- **Etiqueta "SANS STUDIO":** sin header encima, sube al ~11 % del alto, como el boceto.
+- **"No se ve al 100 %" en escritorio:**
+  - Con 1920 × 1080 el navegador deja ~1920 × 945 de página. Con el escalado de Windows al
+    125 % queda ~1536 × 730.
+  - En pantallas bajas el hero quedaba más alto que la pantalla. Ahora el titular se limita
+    también por el alto (`min(3,8 vw, 6,8 svh)`) y el margen inferior bajó de 7 a 5 rem.
+  - Medido: el hero mide exactamente la pantalla y los CTAs entran en todos los tamaños
+    probados (1920 × 1080 y × 945, 1536 × 730, 1366 × 657, 1456 × 819, 1024, 768, 390, 375).
+- **"Error de seguridad":** abrir `dist/index.html` con doble clic (`file:///`) hace que Chrome
+  bloquee los scripts y estilos (CORS), y la página queda rota.
+  - Nuevo `abrir-landing.cmd`: con doble clic levanta el servidor y abre la landing en el
+    navegador (la primera vez instala las dependencias si faltan).
+  - Hay que dejar la ventana negra abierta mientras se mira la página.
+  - Si un enlace `localhost` que te paso deja de responder, es porque el servidor se cerró:
+    usá ese archivo.
+- Capturas nuevas en `_archivo/capturas-hero-firma/` (`hero-<ancho>x<alto>.png` y
+  `header-despues-del-hero.png`).
