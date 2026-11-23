@@ -45,7 +45,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <Footer base="/" showMotionNote={false} />
+      <Footer base="/" />
       <ContactModal />
     </ContactProvider>
   );

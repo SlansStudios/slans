@@ -236,7 +236,7 @@ export const projects: Project[] = [];
 export const seo = {
   title: 'sans | Web, ecommerce y publicidad. Con identidad propia.',
   description:
-    'Estudio digital independiente: diseño y desarrollo de sitios web, tiendas online con Shopify y campañas de publicidad en Meta Ads para emprendedores, profesionales y pymes.',
+    'Web, ecommerce y publicidad con identidad propia. Creamos experiencias digitales que combinan diseño, estrategia y crecimiento para tu negocio.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -268,13 +268,17 @@ export const skipLinkLabel = 'Saltar al contenido';
 export const hero = {
   eyebrow: 'Estudio digital independiente',
   /** El título se arma como: titleStart + titleAccent (en violeta de marca). */
-  titleStart: 'Tu próximo nivel ',
-  titleAccent: 'empieza acá.',
+  titleStart: 'Web, ecommerce y publicidad.',
+  titleAccent: 'Con identidad propia.',
   subtitle:
-    'Diseñamos experiencias digitales y estrategias de comunicación para que tu negocio deje de ser una idea más y empiece a destacarse.',
-  primaryCta: 'Hablemos de tu proyecto',
-  secondaryCta: 'Explorar servicios',
-  scrollHint: 'Seguí bajando',
+    'Creamos experiencias digitales que combinan diseño, estrategia y crecimiento para tu negocio.',
+  /** Abre WhatsApp con contact.defaultMessage. */
+  primaryCta: 'Hablemos por WhatsApp',
+  secondaryCta: 'Ver servicios',
+  /** Nombre accesible de la lista de pastillas (enlaces a cada servicio). */
+  pillsLabel: 'Servicios',
+  /** Aviso de accesibilidad sobre la animación, junto al hero. */
+  motionNote: 'La animación se puede pausar tocándola o con la tecla Escape.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -556,6 +560,4 @@ export const footer = {
   contactCta: 'Escribinos por WhatsApp',
   locationTitle: 'Ubicación',
   rights: 'Todos los derechos reservados.',
-  /** Aviso de accesibilidad sobre la animación del hero. */
-  motionNote: 'La animación del inicio se puede pausar tocándola o con la tecla Escape.',
 };

@@ -11,11 +11,9 @@ const linkClass =
 interface FooterProps {
   /** Prefijo de las anclas: '' en la landing, '/' en otras páginas (lleva a /#sección). */
   base?: '' | '/';
-  /** Muestra el aviso sobre la animación del inicio (solo tiene sentido en la landing). */
-  showMotionNote?: boolean;
 }
 
-export default function Footer({ base = '', showMotionNote = true }: FooterProps) {
+export default function Footer({ base = '' }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -92,7 +90,6 @@ export default function Footer({ base = '', showMotionNote = true }: FooterProps
             <p>{brand.footerLine}</p>
           </div>
         </div>
-        {showMotionNote && <p className="pb-8 text-[0.8125rem] text-muted">{footer.motionNote}</p>}
       </div>
     </footer>
   );

@@ -19,7 +19,8 @@ function readStored(): 'paused' | 'playing' | null {
  * - Con prefers-reduced-motion arranca pausado (salvo que la persona lo
  *   haya activado antes a propósito).
  * - Se pausa solo si el hero sale de pantalla o la pestaña queda oculta.
- * - Respuesta leve al puntero, solo con mouse y mientras se mueve.
+ * - Respuesta leve al puntero (parallax mínimo): solo con mouse, sin
+ *   "reducir movimiento" y si --hero-parallax no es 0 (data-fx="bajo" lo apaga).
  */
 export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
   const [userPaused, setUserPaused] = useState<boolean>(() => {
@@ -104,6 +105,8 @@ export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!fine.matches || reduced.matches) return;
+    // Interruptor de efectos: con --hero-parallax en 0 (nivel "bajo") no hay respuesta al puntero.
+    if (!parseFloat(getComputedStyle(el).getPropertyValue('--hero-parallax'))) return;
 
     const section = el.closest('section') ?? el;
     let frame = 0;
