@@ -1,0 +1,18 @@
+SANS STUDIO / Firma en movimiento
+
+VISTA PREVIA
+Descomprimí el ZIP y abrí banner.html con firma.svg al lado.
+
+AFFINITY
+Abrí firma.svg. Dentro del grupo vas a encontrar la curva Firma y el círculo Punto. Podés cambiar sus nodos, posición y degradado. Guardá tu copia de trabajo en el formato nativo de tu versión de Affinity. Para actualizar el banner, exportá la mesa completa como firma.svg, conservando el lienzo de 440 × 440 y el fondo transparente.
+
+LANDING
+Copiá banner.html y firma.svg en una carpeta /sans-motion/ del sitio. Pegá este HTML en el espacio visual del hero, al lado del titular. En React copiá la regla CSS a tu hoja de estilos y usá className en el iframe.
+
+<iframe class="sans-motion" src="/sans-motion/banner.html" title="Firma animada de Sans Studio"></iframe>
+<style>
+.sans-motion { display:block; width:100%; aspect-ratio:1.2; border:0; }
+@media (max-width:700px) { .sans-motion { aspect-ratio:1.5; } }
+</style>
+
+El fondo usa #101015. Para integrarlo sobre otro fondo, modificá el color de html,body y el degradado de main::before en banner.html.

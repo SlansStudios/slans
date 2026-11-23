@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sans Studio · Firma en movimiento</title>
+
+<style>
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #000;
+}
+
+main {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.scene {
+  width: min(90vw, 96vh, 850px);
+  aspect-ratio: 1;
+  perspective: 1000px;
+  --fundido: linear-gradient(to right, #000 30%, rgb(0 0 0 / 94%) 50%,
+    rgb(0 0 0 / 76%) 70%, rgb(0 0 0 / 50%) 100%);
+  -webkit-mask-image: var(--fundido);
+  mask-image: var(--fundido);
+}
+
+.sculpture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-20deg) rotateZ(-4deg);
+}
+
+.sculpture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.face {
+  transform: translateZ(1px);
+  filter: brightness(0) invert(8%)
+    drop-shadow(-0.7px -0.7px 0.35px rgb(248 245 255 / 48%));
+}
+
+.edge {
+  filter: brightness(0) invert(25%) sepia(65%) saturate(1900%)
+    hue-rotate(246deg) brightness(84%);
+}
+</style><main aria-label="Sans Studio"><div class="scene"><div class="sculpture"><img class="face" src="firma.svg" alt="Firma de Sans Studio"></div></div></main>
+<script>
+const stage=document.querySelector('main'), sculpture=document.querySelector('.sculpture'), face=document.querySelector('.face');
+for(let layer=18;layer>0;layer--){const edge=face.cloneNode();edge.alt='';edge.className='edge';edge.style.transform='translateZ(-'+layer+'px)';sculpture.insertBefore(edge,face)}
+let x=0,y=0,dx=0,dy=0,phase=0,last=0,frame=0,visible=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(now){
+ if(last)phase+=(now-last)*Math.PI/18000;
+ last=now;dx+=(x-dx)*.045;dy+=(y-dy)*.045;
+sculpture.style.transform = `
+  translateY(${-0.4 * Math.cos(phase)}%)
+  rotateX(${6 + 2 * Math.sin(phase) + dy * 2}deg)
+  rotateY(${-8 + 8 * Math.sin(phase) + dx * 3}deg)
+  rotateZ(${-3 + Math.cos(phase)}deg)
+`; frame=requestAnimationFrame(draw)
+}
+function sync(){cancelAnimationFrame(frame);last=0;if(reduced.matches)sculpture.style.transform='';else if(visible&&!document.hidden)frame=requestAnimationFrame(draw)}
+stage.addEventListener('pointermove',e=>{x=2*e.clientX/stage.clientWidth-1;y=1-2*e.clientY/stage.clientHeight});
+function reset(){x=y=0}stage.addEventListener('pointerleave',reset);stage.addEventListener('pointerup',reset);stage.addEventListener('pointercancel',reset);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
+document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);sync()
+</script></html>
