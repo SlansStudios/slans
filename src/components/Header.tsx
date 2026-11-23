@@ -1,7 +1,7 @@
 import { cssVar } from '../lib/style';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { headerCta, headerCtaStyle, nav } from '../config/site';
+import { headerCta, nav } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import Logo from './Logo';
@@ -97,7 +97,7 @@ export default function Header() {
           onClick={() => menuOpen && closeMenu(false)}
         >
           {/* Escritorio: firma + STUDIO; celular: solo la firma. El alt "SANS Studio" es el nombre del enlace. */}
-          <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
+          <Logo variant="horizontal" height={38} mobileVariant="symbol" mobileHeight={36} />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">
@@ -117,15 +117,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Desde 768 px: CTA discreto (ghost o enlace, ver headerCtaStyle).
-              En celular no va en el header: está al final del menú desplegable.
-              Con el menú abierto se oculta, porque el panel ya tiene el suyo. */}
-          <div className={`hidden md:flex ${menuOpen ? 'invisible' : ''}`}>
-            <WhatsAppButton variant={headerCtaStyle} size="sm">
-              {headerCta}
-            </WhatsAppButton>
-          </div>
-
           <button
             ref={toggleRef}
             type="button"
