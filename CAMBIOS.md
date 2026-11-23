@@ -391,3 +391,20 @@ y reemplazá `public/brand/firma.svg`. El color del SVG no importa: lo ponen `--
     usá ese archivo.
 - Capturas nuevas en `_archivo/capturas-hero-firma/` (`hero-<ancho>x<alto>.png` y
   `header-despues-del-hero.png`).
+
+## Ronda 3 del hero (23 de noviembre de 2026): firma entera y un solo botón
+
+- Hubo un malentendido: "encabezado" era el banner, no el header. El commit del header
+  (`b8df971`) se deshizo con `git revert` (`199f6a1`). El header quedó como antes, con el
+  "Hablemos" y el logo de 44 px.
+- **Banner:**
+  - Se sacó "Hablemos por WhatsApp" y queda solo "Ver servicios". `hero.primaryCta` en `site.ts`
+    quedó sin uso, con un comentario.
+  - Firma más chica, para que se vea entera la parte de arriba de la "S":
+    - escritorio: `min(66vw, 112svh, 80rem)`, centrada al 47 % / 55 %;
+    - celular: `min(118vw, 74svh)`, al 50 % / 62 %, debajo del texto.
+  - La etiqueta "SANS STUDIO" subió al ~4,5 % del alto y tiene una sombra oscura, para no
+    pisarse con el rulo superior de la firma.
+  - Verificado: sin scroll horizontal y el botón entra en la primera pantalla en todos los
+    tamaños (1920 × 1080 y × 945, 1456 × 819, 1366 × 657, 1024, 768, 390 y 375). Capturas
+    actualizadas en `_archivo/capturas-hero-firma/hero-<ancho>x<alto>.png`.

@@ -277,7 +277,7 @@ export const hero = {
   eyebrow: 'SANS STUDIO',
   /** Nombre accesible de la firma 3D (role="img"). */
   signatureLabel: 'Firma de SANS Studio',
-  /** Abre WhatsApp con contact.defaultMessage. */
+  /** SIN USO: el banner quedó solo con "Ver servicios". Si vuelve, abría WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
   secondaryCta: 'Ver servicios',
   /** Botón de pausa de la firma (oculto hasta recibir el foco; Escape también pausa). */

@@ -4,7 +4,6 @@ import { hero } from '../config/site';
 import { useSignatureMotion } from '../hooks/useSignatureMotion';
 import HeroSignature from './HeroSignature';
 import { ButtonLink } from './ui/Button';
-import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
  * Hero según el boceto (assets-origen/nuevo_inicio.pdf): fondo negro, la
@@ -37,9 +36,6 @@ export default function Hero() {
           <p className="hero-subtitle">{hero.subtitle}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <WhatsAppButton size="md" icon className="w-full sm:w-auto">
-              {hero.primaryCta}
-            </WhatsAppButton>
             <ButtonLink href="#servicios" variant="secondary" className="w-full sm:w-auto">
               {hero.secondaryCta}
               <ArrowDown

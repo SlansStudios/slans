@@ -782,8 +782,8 @@ html.page-privacy {
 }
 .hero-eyebrow {
   position: absolute;
-  /* el header está oculto sobre el hero: la etiqueta va arriba, como el boceto (~11 % del alto) */
-  top: calc(10.9svh - 0.6em);
+  /* arriba de todo, por encima del rulo superior de la firma (que ahora se ve entero) */
+  top: calc(4.5svh - 0.2em);
   left: 50%;
   translate: -50% 0;
   /* el espaciado agrega aire a la derecha de la última letra */
@@ -794,6 +794,7 @@ html.page-privacy {
   font-weight: 600;
   letter-spacing: 0.3em;
   color: var(--color-accent);
+  text-shadow: 0 0 10px rgb(0 0 0 / 0.9);
 }
 .hero-title {
   /* parte el texto como el boceto: "Web, ecommerce y / publicidad." y "Con identidad / propia." */
@@ -832,9 +833,9 @@ html.page-privacy {
   --sig-face: #141414; /* = brightness(0) invert(8%) */
 
   /* Celular */
-  --sig-size: min(165vw, 105svh);
-  --sig-x: 56%;
-  --sig-y: 54%;
+  --sig-size: min(118vw, 74svh);
+  --sig-x: 50%;
+  --sig-y: 62%;
   --sig-opacity: 0.6;
   --hero-pad-x: var(--gutter);
   --hero-text-top: calc(var(--header-h) + 4.25rem);
@@ -857,9 +858,9 @@ html.page-privacy {
 }
 @media (min-width: 64rem) {
   :root {
-    --sig-size: min(90vw, 160svh, 108rem);
-    --sig-x: 45.5%;
-    --sig-y: 41%;
+    --sig-size: min(66vw, 112svh, 80rem);
+    --sig-x: 47%;
+    --sig-y: 55%;
     --sig-opacity: 1;
     --hero-text-top: max(33svh, calc(var(--header-h) + 4rem));
   }
