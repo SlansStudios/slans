@@ -2,7 +2,7 @@
  * SANS Studio — configuración central.
  *
  * Todo el contenido editable de la landing vive en este archivo:
- * textos, servicios, planes, preguntas frecuentes, contacto e identidad.
+ * textos, servicios, proceso, preguntas frecuentes, contacto e identidad.
  * Los componentes solo leen de acá; para cambiar algo de la página,
  * empezá por este archivo.
  */
@@ -27,38 +27,27 @@ export interface Service {
   number: string;
   title: string;
   description: string;
-  tags: string[];
+  /** "Qué recibís": 2 o 3 líneas concretas. */
+  includes: string[];
+  /** "Para quién es". */
+  audience: string;
   icon: IconName;
+  /** Texto del botón de la tarjeta. */
+  cta: string;
   /** Mensaje inicial de WhatsApp de este servicio. */
   whatsappMessage: string;
-}
-
-export interface Benefit {
-  number: string;
-  title: string;
-  description: string;
+  /**
+   * Precio "desde", opcional. Vacío ('') = no se muestra nada y la tarjeta
+   * dice "Presupuesto a medida". Preparado para el futuro; hoy sin uso.
+   * Ejemplo: 'Desde $ 250.000'
+   */
+  priceFrom: string;
 }
 
 export interface ProcessStep {
   number: string;
   title: string;
   description: string;
-}
-
-export interface Plan {
-  id: string;
-  name: string;
-  audience: string;
-  features: string[];
-  /**
-   * Precio opcional. Si queda vacío (''), la tarjeta muestra
-   * `plansSection.customPriceLabel` ("Presupuesto personalizado").
-   * Ejemplo: 'Desde $ 250.000'
-   */
-  price: string;
-  cta: string;
-  /** Mensaje de WhatsApp propio de este plan. */
-  whatsappMessage: string;
 }
 
 export interface FaqItem {
@@ -247,7 +236,6 @@ export const nav: NavItem[] = [
   { label: 'Inicio', target: 'inicio' },
   { label: 'Servicios', target: 'servicios' },
   { label: 'Quiénes somos', target: 'quienes-somos' },
-  { label: 'Planes', target: 'planes' },
   { label: 'Preguntas frecuentes', target: 'preguntas' },
 ];
 
@@ -289,38 +277,69 @@ export const servicesSection = {
   title: 'Soluciones digitales que impulsan ideas.',
   intro:
     'Cada proyecto necesita algo distinto. En sans combinamos creatividad, tecnología y estrategia para encontrar el camino adecuado para tu marca.',
+  includesLabel: 'Qué recibís',
+  audienceLabel: 'Para quién es',
+  deliveryLabel: 'Entrega orientativa',
+  delivery: 'en general una semana o menos, según el plan.',
+  priceLabel: 'Precio',
+  customPrice: 'presupuesto a medida.',
+  note: 'El alcance definitivo de cada proyecto se define en conjunto con cada cliente.',
+  /** Franja de compromisos debajo de las tarjetas. Solo estos dos. */
+  commitmentsLabel: 'Nuestros compromisos',
+  commitments: ['Respondemos todos los días.', 'Ajustes sin compromiso.'],
 };
 
 export const services: Service[] = [
   {
-    number: '01',
-    title: 'Desarrollo web',
-    description:
-      'Diseñamos landing pages y sitios web modernos, personalizados y adaptados a todos los dispositivos. Experiencias que presentan tu marca con claridad y profesionalismo.',
-    tags: ['Landing Pages', 'Diseño Responsive', 'Sitios Web'],
-    icon: 'code',
     id: 'web',
+    number: '01',
+    title: 'Web',
+    description:
+      'Landing pages y sitios web modernos, personalizados y adaptados a todos los dispositivos, que presentan tu marca con claridad.',
+    includes: [
+      'Landing page o sitio web personalizado, con secciones adaptadas a tu negocio.',
+      'Diseño responsive: se ve bien en celulares, tablets y computadoras.',
+      'Botón de contacto directo para que te escriban.',
+    ],
+    audience: 'Emprendedores y profesionales que necesitan comenzar a construir su presencia digital.',
+    icon: 'code',
+    cta: 'Consultar por una web',
     whatsappMessage: 'Hola, quiero consultar por una web.',
+    priceFrom: '',
   },
   {
-    number: '02',
-    title: 'Tiendas online',
-    description:
-      'Creamos experiencias de compra con Shopify para que puedas mostrar tus productos, construir tu identidad comercial y comenzar a vender online.',
-    tags: ['Shopify', 'E-commerce', 'Diseño de tiendas'],
-    icon: 'store',
     id: 'ecommerce',
+    number: '02',
+    title: 'Ecommerce',
+    description:
+      'Tiendas online con Shopify para mostrar tus productos, construir tu identidad comercial y empezar a vender por internet.',
+    includes: [
+      'Tienda en Shopify con personalización visual.',
+      'Categorías y productos organizados, adaptada a celulares.',
+      'Configuración inicial según el alcance acordado.',
+    ],
+    audience: 'Negocios que quieren dar el paso hacia las ventas online.',
+    icon: 'store',
+    cta: 'Consultar por una tienda',
     whatsappMessage: 'Hola, quiero consultar por una tienda online.',
+    priceFrom: '',
   },
   {
-    number: '03',
-    title: 'Publicidad digital',
-    description:
-      'Planificamos y desarrollamos campañas publicitarias en Meta para conectar tu negocio con su audiencia y potenciar su presencia en Instagram y Facebook.',
-    tags: ['Meta Ads', 'Instagram', 'Facebook'],
-    icon: 'megaphone',
     id: 'publicidad',
+    number: '03',
+    title: 'Publicidad',
+    description:
+      'Campañas en Meta para conectar tu negocio con su audiencia y potenciar su presencia en Instagram y Facebook.',
+    includes: [
+      'Análisis inicial del negocio y propuesta de campañas en Meta Ads.',
+      'Definición de públicos y configuración de las campañas.',
+      'Seguimiento según el servicio contratado.',
+    ],
+    audience: 'Marcas que quieren crecer a través de publicidad digital.',
+    icon: 'megaphone',
+    cta: 'Consultar por publicidad',
     whatsappMessage: 'Hola, quiero consultar por publicidad en Meta.',
+    priceFrom: '',
   },
 ];
 
@@ -360,35 +379,6 @@ export const whoSection = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Beneficios                                                          */
-/* ------------------------------------------------------------------ */
-
-export const benefitsSection = {
-  title: 'Tu proyecto merece algo más que una solución genérica.',
-};
-
-export const benefits: Benefit[] = [
-  {
-    number: '01',
-    title: 'Una propuesta a tu medida',
-    description:
-      'Cada negocio tiene necesidades y presupuestos diferentes. Buscamos soluciones acordes con tus objetivos y tu etapa de crecimiento.',
-  },
-  {
-    number: '02',
-    title: 'Comunicación sin intermediarios',
-    description:
-      'Trabajás directamente con la persona responsable de desarrollar tu proyecto, con un diálogo claro desde el comienzo.',
-  },
-  {
-    number: '03',
-    title: 'Acompañamiento real',
-    description:
-      'Desde las primeras ideas hasta la entrega, priorizamos una comunicación cercana y el seguimiento del proceso.',
-  },
-];
-
-/* ------------------------------------------------------------------ */
 /* Cómo trabajamos                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -420,70 +410,6 @@ export const processSteps: ProcessStep[] = [
     title: 'Demos el siguiente paso',
     description:
       'Revisamos el resultado, realizamos los ajustes acordados y preparamos la entrega o puesta en marcha.',
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Planes                                                              */
-/* ------------------------------------------------------------------ */
-
-export const plansSection = {
-  title: 'Una solución para cada etapa de tu negocio.',
-  customPriceLabel: 'Presupuesto personalizado',
-  includesLabel: 'Incluye',
-  note: 'Los servicios incluidos son orientativos. El alcance definitivo de cada proyecto se define en conjunto con cada cliente.',
-};
-
-export const plans: Plan[] = [
-  {
-    id: 'presencia',
-    name: 'Plan Presencia',
-    audience:
-      'Para emprendedores y profesionales que necesitan comenzar a construir su presencia digital.',
-    features: [
-      'Landing page personalizada.',
-      'Diseño responsive.',
-      'Secciones adaptadas al negocio.',
-      'Botón de contacto.',
-      'Propuesta personalizada.',
-    ],
-    price: '',
-    cta: 'Consultar este plan',
-    whatsappMessage:
-      'Hola, vengo de la web de SANS Studio y me gustaría consultar por el Plan Presencia.',
-  },
-  {
-    id: 'ecommerce',
-    name: 'Plan E-commerce',
-    audience: 'Para negocios que quieren dar el paso hacia las ventas online.',
-    features: [
-      'Desarrollo de tienda en Shopify.',
-      'Personalización visual.',
-      'Organización de categorías y productos.',
-      'Adaptación a dispositivos móviles.',
-      'Configuración inicial según el alcance acordado.',
-    ],
-    price: '',
-    cta: 'Consultar este plan',
-    whatsappMessage:
-      'Hola, vengo de la web de SANS Studio y me gustaría consultar por el Plan E-commerce.',
-  },
-  {
-    id: 'impulso',
-    name: 'Plan Impulso',
-    audience:
-      'Para marcas que necesitan desarrollar su presencia a través de publicidad digital.',
-    features: [
-      'Análisis inicial del negocio.',
-      'Propuesta de campañas Meta Ads.',
-      'Definición de públicos.',
-      'Configuración de campañas.',
-      'Seguimiento según el servicio contratado.',
-    ],
-    price: '',
-    cta: 'Consultar este plan',
-    whatsappMessage:
-      'Hola, vengo de la web de SANS Studio y me gustaría consultar por el Plan Impulso.',
   },
 ];
 

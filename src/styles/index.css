@@ -109,7 +109,6 @@
   --fx-press: 0.97; /* escala al presionar un botón */
   --fx-ambient: 0.85; /* intensidad de los resplandores de fondo (0 a 1) */
   --fx-ambient-duration: 26s; /* ciclo del movimiento lento de esos resplandores */
-  --fx-count-duration: 900ms; /* conteo animado de los números de Beneficios */
 }
 
 /* Niveles del interruptor general (html[data-fx]) */
@@ -295,17 +294,6 @@ html[data-fx='alto'] {
   .faq-panel.is-open {
     grid-template-rows: 1fr;
     visibility: visible;
-  }
-
-  /* --- Números grandes de beneficios: contorno violeta ------------- */
-  .benefit-number {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--color-accent);
-  }
-  @supports not (-webkit-text-stroke: 1px black) {
-    .benefit-number {
-      color: var(--color-accent);
-    }
   }
 
   /* --- Modal ------------------------------------------------------- */

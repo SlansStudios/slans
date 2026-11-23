@@ -3,13 +3,11 @@ import { ContactProvider } from './context/ContactContext';
 import { useReveal } from './hooks/useReveal';
 import { useInViewClass, useTilt } from './hooks/useFx';
 import WhoWeAre from './components/WhoWeAre';
-import Benefits from './components/Benefits';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Plans from './components/Plans';
 import Process from './components/Process';
 import Projects from './components/Projects';
 import Services from './components/Services';
@@ -35,10 +33,8 @@ export default function App() {
         <Hero />
         <Services />
         <WhoWeAre />
-        <Benefits />
         <Process />
         <Projects />
-        <Plans />
         <Faq />
         <Contact />
       </main>
