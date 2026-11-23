@@ -1,7 +1,7 @@
 import { skipLinkLabel } from './config/site';
 import { ContactProvider } from './context/ContactContext';
 import { useReveal } from './hooks/useReveal';
-import { useInViewClass, useTilt } from './hooks/useFx';
+import { useInViewClass } from './hooks/useFx';
 import WhoWeAre from './components/WhoWeAre';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
@@ -15,7 +15,6 @@ import ContactModal from './components/ui/ContactModal';
 
 export default function App() {
   useReveal();
-  useTilt();
   useInViewClass();
 
   return (
@@ -32,8 +31,8 @@ export default function App() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
         <Services />
-        <WhoWeAre />
         <Process />
+        <WhoWeAre />
         <Projects />
         <Faq />
         <Contact />

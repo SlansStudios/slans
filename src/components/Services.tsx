@@ -55,7 +55,7 @@ export default function Services() {
                 <h4 className="mt-8 font-sans text-[0.8125rem] font-bold tracking-[0.04em] text-muted">
                   {s.includesLabel}
                 </h4>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-4 mb-8 space-y-3">
                   {service.includes.map((item) => (
                     <li key={item} className="flex gap-3">
                       <Check aria-hidden="true" className="mt-[0.2em] size-[1.1rem] shrink-0 text-accent" strokeWidth={2} />
@@ -64,7 +64,7 @@ export default function Services() {
                   ))}
                 </ul>
 
-                <dl className="mt-8 space-y-4 border-t border-line pt-6 text-[0.9375rem]">
+                <dl className="mt-auto space-y-4 border-t border-line pt-6 text-[0.9375rem]">
                   <div>
                     <dt className="font-bold text-ink">{s.audienceLabel}</dt>
                     <dd className="mt-1 text-muted">{service.audience}</dd>
@@ -80,7 +80,7 @@ export default function Services() {
                   </div>
                 </dl>
 
-                <div className="mt-auto pt-8">
+                <div className="pt-8">
                   <WhatsAppButton variant="secondary" message={service.whatsappMessage} className="w-full">
                     {service.cta}
                   </WhatsAppButton>

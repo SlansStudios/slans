@@ -103,8 +103,8 @@ export default function Hero() {
         {/* Aviso discreto de la pausa + botón real (WCAG 2.2.2), oculto a la
             vista hasta que recibe el foco con Tab. Nombre fijo "Pausar
             animación" + aria-pressed; el estado se ve en el ícono y el relleno. */}
-        <div className="pointer-events-auto mt-6 flex flex-col items-start gap-2 lg:col-span-4 lg:col-start-9 lg:row-start-4 lg:mt-10 lg:items-end lg:self-end lg:text-right">
-          <p className="max-w-[24rem] text-[0.8125rem] leading-snug text-muted">{hero.motionNote}</p>
+        <div className="pointer-events-auto mt-6 flex flex-col items-start gap-2 lg:col-span-3 lg:col-start-1 lg:row-start-2 lg:mt-5 lg:self-start">
+          <p className="max-w-[24rem] text-[0.8125rem] leading-snug text-muted lg:max-w-[16rem]">{hero.motionNote}</p>
           <button
             type="button"
             onClick={toggle}

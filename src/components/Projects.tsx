@@ -4,8 +4,7 @@ import Section, { SectionHeader } from './ui/Section';
 /**
  * Proyectos — desactivado hasta tener trabajos reales.
  * Para activarlo: cargá `projects` y poné `showProjects = true` en
- * src/config/site.ts. También conviene sumar { label: 'Proyectos',
- * target: 'proyectos' } a `nav`.
+ * src/config/site.ts: el ítem "Proyectos" del menú se suma solo.
  */
 export default function Projects() {
   if (!showProjects || projects.length === 0) return null;

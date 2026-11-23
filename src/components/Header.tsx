@@ -74,7 +74,7 @@ export default function Header() {
           className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1"
           onClick={() => menuOpen && closeMenu(false)}
         >
-          <Logo variant="symbol" height={40} mobileVariant="horizontal" mobileHeight={44} />
+          <Logo variant="symbol" height={48} mobileVariant="horizontal" mobileHeight={48} />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">

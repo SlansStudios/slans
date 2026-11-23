@@ -19,8 +19,10 @@ export function useActiveSection(ids: string[]): string | null {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting);
-        // La primera sección (en orden del documento) que cruza la franja.
-        const current = sections.find((s) => visible.get(s.id));
+        // La última sección (en orden del documento) que cruza la franja: la
+        // que ya entró desde abajo manda sobre la que se está yendo. Así la
+        // última (Contacto), que no puede llegar arriba de todo, también se marca.
+        const current = [...sections].reverse().find((s) => visible.get(s.id));
         setActive(current ? current.id : null);
       },
       // Franja de detección: desde debajo del header hasta el 55 % de la pantalla.

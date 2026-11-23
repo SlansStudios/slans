@@ -155,7 +155,7 @@ export type EffectsIntensity = 'bajo' | 'medio' | 'alto';
 export const effects = {
   /**
    * INTERRUPTOR GENERAL de efectos: 'bajo' | 'medio' | 'alto'.
-   * Ajusta apariciones, elevación e inclinación de tarjetas, brillo de
+   * Ajusta apariciones, elevación de tarjetas, brillo de
    * botones, resplandores de fondo y la velocidad del hero. Los valores de
    * cada nivel están en src/styles/index.css (html[data-fx=…]).
    * Con "reducir movimiento" activado en el sistema, todo queda quieto
@@ -243,11 +243,18 @@ export const seo = {
 /* Navegación                                                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Menú principal. El orden es el de las secciones en la página (así el
+ * ítem activo cambia bien al hacer scroll). Cada target es el id de una sección.
+ * Proyectos se suma solo cuando showProjects está activo.
+ */
 export const nav: NavItem[] = [
-  { label: 'Inicio', target: 'inicio' },
   { label: 'Servicios', target: 'servicios' },
+  { label: 'Proceso', target: 'proceso' },
   { label: 'Quiénes somos', target: 'quienes-somos' },
-  { label: 'Preguntas frecuentes', target: 'preguntas' },
+  ...(showProjects && projects.length > 0 ? [{ label: 'Proyectos', target: 'proyectos' }] : []),
+  { label: 'Preguntas', target: 'preguntas' },
+  { label: 'Contacto', target: 'contacto' },
 ];
 
 export const headerCta = 'Hablemos';
