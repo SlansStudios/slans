@@ -455,7 +455,7 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Cuánto cuesta desarrollar una web o una tienda?',
     answer:
-      'Depende del tipo de proyecto, sus funcionalidades y su alcance. Por eso preparamos presupuestos personalizados.',
+      'Intentamos ajustarnos a cada cliente. Contanos qué necesitás y armamos una propuesta a tu medida.',
   },
   {
     question: '¿Acompañan a quienes quieren empezar como freelancers?',
@@ -475,7 +475,7 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Cuánto demora un proyecto?',
     answer:
-      'El plazo depende de su complejidad y de los materiales necesarios. Se acuerda una estimación durante la planificación inicial.',
+      'Depende del plan, pero en general es una semana o menos.',
   },
 ];
 
