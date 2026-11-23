@@ -47,7 +47,10 @@ export interface Service {
 export interface ProcessStep {
   number: string;
   title: string;
-  description: string;
+  /** Qué hacemos en este paso. */
+  weDo: string;
+  /** Qué necesitamos de vos. Sin plazos por paso. */
+  youDo: string;
 }
 
 export interface FaqItem {
@@ -384,32 +387,37 @@ export const whoSection = {
 
 export const processSection = {
   title: 'De tu idea a una presencia digital con propósito.',
+  weDoLabel: 'Qué hacemos',
+  youDoLabel: 'Qué necesitamos de vos',
+  /** Cierre debajo de la línea de tiempo, con CTA a WhatsApp. */
+  closing: 'Contanos qué querés lograr y te respondemos hoy.',
+  closingCta: 'Escribinos por WhatsApp',
 };
 
 export const processSteps: ProcessStep[] = [
   {
     number: '01',
     title: 'Conversemos',
-    description:
-      'Nos contás sobre tu negocio, qué necesitás y cuáles son tus objetivos.',
+    weDo: 'Escuchamos tu idea, cómo funciona tu negocio y qué objetivos tenés.',
+    youDo: 'Que nos cuentes qué querés lograr y a quién le querés llegar.',
   },
   {
     number: '02',
     title: 'Planifiquemos',
-    description:
-      'Definimos el enfoque, las herramientas y una propuesta adaptada a tu proyecto.',
+    weDo: 'Definimos el enfoque, las herramientas y una propuesta adaptada a tu proyecto.',
+    youDo: 'Tu opinión sobre la propuesta y el material que ya tengas: logo, textos o fotos.',
   },
   {
     number: '03',
     title: 'Hagámoslo realidad',
-    description:
-      'Desarrollamos el diseño, la web o la estrategia publicitaria de acuerdo con el servicio contratado.',
+    weDo: 'Desarrollamos el diseño, la web o la campaña, según el servicio acordado.',
+    youDo: 'Tus comentarios sobre los avances y respuestas a nuestras consultas.',
   },
   {
     number: '04',
-    title: 'Demos el siguiente paso',
-    description:
-      'Revisamos el resultado, realizamos los ajustes acordados y preparamos la entrega o puesta en marcha.',
+    title: 'Revisemos y entreguemos',
+    weDo: 'Revisamos el resultado con vos, hacemos los ajustes acordados y preparamos la entrega o puesta en marcha.',
+    youDo: 'Tu revisión final y el visto bueno para publicar.',
   },
 ];
 

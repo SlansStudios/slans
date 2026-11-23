@@ -1,6 +1,7 @@
 import { revealStep } from '../lib/style';
 import { processSection, processSteps } from '../config/site';
 import Section, { SectionHeader } from './ui/Section';
+import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
  * Línea de tiempo: vertical en móvil (línea a la izquierda) y horizontal
@@ -38,11 +39,29 @@ export default function Process() {
               <h3 className="mt-3 font-display text-[1.375rem] leading-tight font-bold tracking-[-0.02em] lg:mt-5">
                 {step.title}
               </h3>
-              <p className="mt-3 max-w-[34ch] text-muted">{step.description}</p>
+              <dl className="mt-4 max-w-[34ch] space-y-3 text-[0.9375rem]">
+                <div>
+                  <dt className="font-bold text-ink">{processSection.weDoLabel}</dt>
+                  <dd className="mt-0.5 text-muted">{step.weDo}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-ink">{processSection.youDoLabel}</dt>
+                  <dd className="mt-0.5 text-muted">{step.youDo}</dd>
+                </div>
+              </dl>
             </div>
           </li>
         ))}
       </ol>
+
+      <div data-reveal className="mt-16 flex flex-col gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between lg:mt-20">
+        <p className="max-w-[28ch] font-display text-[1.5rem] leading-tight font-bold tracking-[-0.02em] text-ink sm:max-w-none">
+          {processSection.closing}
+        </p>
+        <WhatsAppButton variant="secondary" icon className="w-full shrink-0 sm:w-auto">
+          {processSection.closingCta}
+        </WhatsAppButton>
+      </div>
     </Section>
   );
 }
