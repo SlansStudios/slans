@@ -24,7 +24,8 @@ export default function Services() {
           const Icon = icons[service.icon];
           return (
             <li
-              key={service.number}
+              key={service.id}
+              id={`servicio-${service.id}`}
               data-reveal
               style={revealStep(index)}
               data-tilt

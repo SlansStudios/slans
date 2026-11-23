@@ -1,5 +1,8 @@
-import { contactSection } from '../config/site';
+import { MapPin } from 'lucide-react';
+import { contact, contactSection } from '../config/site';
 import { revealStep } from '../lib/style';
+import CopyEmail from './ui/CopyEmail';
+import InstagramSpot from './ui/InstagramSpot';
 import PrivacyNote from './ui/PrivacyNote';
 import WhatsAppButton from './ui/WhatsAppButton';
 
@@ -43,12 +46,35 @@ export default function Contact() {
             </p>
 
             <div data-reveal style={revealStep(2)} className="mt-12">
-              <WhatsAppButton variant="ghost" size="lg" icon className="w-full sm:w-auto">
+              <WhatsAppButton variant="primary" size="lg" icon className="w-full sm:w-auto">
                 {contactSection.cta}
               </WhatsAppButton>
               <p className="mt-5 text-[0.9375rem] text-muted">{contactSection.note}</p>
               <PrivacyNote className="mt-2" />
             </div>
+
+            {/* Otros canales: correo copiable, Instagram (cuando exista) y ubicación */}
+            <dl data-reveal style={revealStep(3)} className="mt-12 grid gap-y-3 border-t border-line pt-8">
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
+                <dt className="eyebrow text-muted">{contact.labels.email}</dt>
+                <dd>
+                  <CopyEmail />
+                </dd>
+              </div>
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
+                <dt className="eyebrow text-muted">{contact.labels.social}</dt>
+                <dd>
+                  <InstagramSpot />
+                </dd>
+              </div>
+              <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
+                <dt className="eyebrow text-muted">{contact.labels.location}</dt>
+                <dd className="flex min-h-11 items-center gap-2 text-ink">
+                  <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                  {contact.location}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

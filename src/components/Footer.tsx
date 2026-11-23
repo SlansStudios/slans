@@ -1,5 +1,7 @@
-import { brand, footer, nav, privacy, services } from '../config/site';
+import { MapPin } from 'lucide-react';
+import { brand, contact, footer, nav, privacy, services } from '../config/site';
 import Logo from './Logo';
+import InstagramSpot from './ui/InstagramSpot';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 const linkClass =
@@ -46,8 +48,8 @@ export default function Footer({ base = '', showMotionNote = true }: FooterProps
             <h2 className="eyebrow text-muted">{footer.servicesTitle}</h2>
             <ul className="mt-4">
               {services.map((service) => (
-                <li key={service.number}>
-                  <a href={`${base}#servicios`} className={linkClass}>
+                <li key={service.id}>
+                  <a href={`${base}#servicio-${service.id}`} className={linkClass}>
                     {service.title}
                   </a>
                 </li>
@@ -57,9 +59,25 @@ export default function Footer({ base = '', showMotionNote = true }: FooterProps
 
           <div className="lg:col-span-3">
             <h2 className="eyebrow text-muted">{footer.contactTitle}</h2>
-            <div className="mt-4">
-              <WhatsAppButton asText>{footer.contactCta}</WhatsAppButton>
-            </div>
+            <ul className="mt-4">
+              <li>
+                <WhatsAppButton asText>{footer.contactCta}</WhatsAppButton>
+              </li>
+              {contact.email.trim() && (
+                <li>
+                  <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>
+                    {contact.email}
+                  </a>
+                </li>
+              )}
+              <li>
+                <InstagramSpot className="lg:min-h-9" />
+              </li>
+              <li className="flex min-h-11 items-center gap-2 text-muted lg:min-h-9">
+                <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                {contact.location}
+              </li>
+            </ul>
           </div>
         </div>
 

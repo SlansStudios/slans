@@ -50,7 +50,7 @@ export default function WhoWeAre() {
             <figure className="mb-12 overflow-hidden rounded-lg border border-line">
               <img
                 src={founderPhoto!}
-                alt={hasName ? founderName : 'Fundador de SANS Studio'}
+                alt={hasName ? founderName : 'Fundador de sans'}
                 className="aspect-[4/5] w-full object-cover"
                 loading="lazy"
                 decoding="async"

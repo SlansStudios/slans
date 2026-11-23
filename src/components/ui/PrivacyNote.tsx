@@ -3,10 +3,11 @@ import { hasWhatsapp } from '../../lib/whatsapp';
 
 /**
  * Línea discreta que acompaña al contacto por WhatsApp y enlaza a la
- * Política de privacidad. El texto cambia según haya o no número configurado.
+ * Política de privacidad. Si el número se vuelve a vaciar, usa un texto
+ * neutro (sin prometer que el contacto se abre en WhatsApp).
  */
 export default function PrivacyNote({ className = '' }: { className?: string }) {
-  const text = hasWhatsapp() ? privacy.whatsappNote : privacy.whatsappPendingNote;
+  const text = hasWhatsapp() ? privacy.whatsappNote : privacy.noWhatsappNote;
   return (
     <p className={`text-[0.8125rem] leading-relaxed text-muted ${className}`}>
       {text}{' '}
