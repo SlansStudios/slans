@@ -1,0 +1,48 @@
+import { revealStep } from '../lib/style';
+import { processSection, processSteps } from '../config/site';
+import Section, { SectionHeader } from './ui/Section';
+
+/**
+ * Línea de tiempo: vertical en móvil (línea a la izquierda) y horizontal
+ * desde 1024 px (línea arriba, cuatro columnas).
+ */
+export default function Process() {
+  return (
+    <Section id="proceso" labelledBy="proceso-title" divider>
+      <SectionHeader id="proceso-title" title={processSection.title} />
+
+      <ol className="process relative mt-16 grid gap-0 lg:mt-20 lg:grid-cols-4 lg:gap-8">
+        {/* Línea continua */}
+        <span
+          aria-hidden="true"
+          className="process__line absolute top-2 bottom-2 left-[7px] w-px bg-line lg:top-[7px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-full"
+        />
+        {processSteps.map((step, index) => (
+          <li
+            key={step.number}
+            data-reveal
+            style={revealStep(index)}
+            className="group relative pb-12 pl-12 last:pb-0 lg:pb-0 lg:pl-0"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-0 flex size-[15px] items-center justify-center rounded-full border border-accent bg-bg transition-colors duration-300 group-hover:bg-accent"
+            >
+              <span className="size-[5px] rounded-full bg-accent transition-colors duration-300 group-hover:bg-bg" />
+            </span>
+
+            <div className="lg:pt-12">
+              <span aria-hidden="true" className="font-display text-[0.9375rem] font-bold tracking-[0.08em] text-accent">
+                {step.number}
+              </span>
+              <h3 className="mt-3 font-display text-[1.375rem] leading-tight font-bold tracking-[-0.02em] lg:mt-5">
+                {step.title}
+              </h3>
+              <p className="mt-3 max-w-[34ch] text-muted">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
