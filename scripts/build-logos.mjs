@@ -111,16 +111,22 @@ try {
   }
 
   // Versiones web a 2x del tamaño en pantalla, recortadas al contenido.
-  //   symbol:     header, 40 px de alto   -> 80 px
-  //   horizontal: footer, 80 px de alto   -> 160 px
-  //   vertical:   reserva, 160 px de alto -> 320 px
-  const web = { symbol: 80, horizontal: 160, vertical: 320 };
-  for (const [key, h] of Object.entries(web)) {
+  //   symbol:     header, hasta 48 px de alto  -> 96 px
+  //   horizontal: footer, 80 px de alto        -> 160 px
+  //   vertical:   footer en celular, 160 px    -> 320 px
+  //   signature:  la firma (símbolo) grande en Quiénes somos, 320 px -> 640 px
+  const web = [
+    ['symbol', 'symbol', 96],
+    ['horizontal', 'horizontal', 160],
+    ['vertical', 'vertical', 320],
+    ['signature', 'symbol', 640],
+  ];
+  for (const [name, key, h] of web) {
     const { src, box, ratio } = sources[key];
     const w = 2 * Math.round((h * ratio) / 2); // par: la medida en pantalla (1x) queda entera
     const url = await page.evaluate(([s, b, o]) => render(s, b, o), [src, box, { w, h, pad: 0, quality: 0.9 }]);
-    const name = `brand/logo-${key}.webp`;
-    report.push({ archivo: `public/${name}`, px: `${w}x${h}`, pantalla: `${w / 2}x${h / 2}`, bytes: save(name, url) });
+    const file = `brand/logo-${name}.webp`;
+    report.push({ archivo: `public/${file}`, px: `${w}x${h}`, pantalla: `${w / 2}x${h / 2}`, bytes: save(file, url) });
   }
 
   // Favicons desde el símbolo, sobre fondo oscuro (el púrpura contrasta con #101014).

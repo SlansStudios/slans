@@ -1,5 +1,5 @@
 import { Compass, Cpu, MessagesSquare, type LucideIcon } from 'lucide-react';
-import { founderName, founderPhoto, whoSection, type PillarIcon } from '../config/site';
+import { brand, founderName, founderPhoto, whoSection, type PillarIcon } from '../config/site';
 import { revealStep } from '../lib/style';
 import Section from './ui/Section';
 import WhatsAppButton from './ui/WhatsAppButton';
@@ -60,8 +60,28 @@ export default function WhoWeAre() {
             </figure>
           )}
 
+          {/* Firma manuscrita en grande: pieza visual del bloque (decorativa;
+              el nombre ya está en el título). */}
+          <div aria-hidden="true" data-reveal className="who-signature relative flex flex-col items-center py-6 lg:items-start lg:py-0">
+            <img
+              src={brand.logos.signature.src}
+              alt=""
+              width={brand.logos.signature.width}
+              height={brand.logos.signature.height}
+              loading="lazy"
+              decoding="async"
+              className="relative h-[clamp(12rem,8rem+18vw,20rem)] w-auto"
+            />
+            <span translate="no" className="relative mt-6 font-display text-[clamp(2.5rem,1.8rem+3vw,4rem)] leading-none font-light tracking-[-0.04em] text-ink">
+              {whoSection.signatureName}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-20 lg:mt-28">
           <h3 className="eyebrow text-muted">{whoSection.pillarsTitle}</h3>
-          <ul className="mt-5 border-t border-line">
+          <ul className="mt-5 grid border-t border-line md:grid-cols-3 md:gap-8">
             {whoSection.pillars.map((pillar, index) => {
               const Icon = icons[pillar.icon];
               return (
@@ -69,7 +89,7 @@ export default function WhoWeAre() {
                   key={pillar.title}
                   data-reveal
                   style={revealStep(index)}
-                  className="group flex items-start gap-5 border-b border-line py-6"
+                  className="group flex items-start gap-5 border-b border-line py-6 md:flex-col md:gap-4 md:border-b-0"
                 >
                   <span
                     aria-hidden="true"
@@ -87,15 +107,7 @@ export default function WhoWeAre() {
               );
             })}
           </ul>
-        </div>
       </div>
-
-      <figure className="mt-20 lg:mt-28" data-reveal>
-        <span aria-hidden="true" className="block h-px w-16 bg-accent" />
-        <blockquote className="mt-8 max-w-[26ch] font-display text-quote font-bold text-ink sm:max-w-[30ch]">
-          <p>{whoSection.quote}</p>
-        </blockquote>
-      </figure>
     </Section>
   );
 }

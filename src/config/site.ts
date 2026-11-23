@@ -97,12 +97,14 @@ export const brand = {
    * con `npm run logos`, que imprime las medidas para copiar acá.
    * - symbol:     la "S." sola (header)
    * - horizontal: "S." + STUDIO (footer)
-   * - vertical:   "S." + SANS STUDIO (reserva; también se usa en og.png)
+   * - vertical:   "S." + SANS STUDIO (footer en celular; también se usa en og.png)
+   * - signature:  la firma "S." en grande (pieza visual de Quiénes somos)
    */
   logos: {
-    symbol: { src: '/brand/logo-symbol.webp', width: 31, height: 40 },
+    symbol: { src: '/brand/logo-symbol.webp', width: 38, height: 48 },
     horizontal: { src: '/brand/logo-horizontal.webp', width: 146, height: 80 },
     vertical: { src: '/brand/logo-vertical.webp', width: 131, height: 160 },
+    signature: { src: '/brand/logo-signature.webp', width: 250, height: 320 },
   } satisfies Record<string, LogoAsset>,
 };
 
@@ -218,6 +220,12 @@ export const contact = {
 /* Proyectos (desactivado hasta tener trabajos reales)                */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Prueba real de trabajo. Hoy apagado: Tecnoherramientas todavía no está publicada.
+ * Para activarlo: cargá el proyecto en `projects` y poné showProjects = true
+ * (la sección y su ítem del menú aparecen solos). Ejemplo, con datos reales:
+ *   { title: 'Tecnoherramientas', description: 'Qué se hizo, en una o dos líneas.', url: 'https://…', image: '/proyectos/tecnoherramientas.webp' }
+ */
 export const showProjects = false;
 export const projects: Project[] = [];
 
@@ -351,10 +359,9 @@ export const services: Service[] = [
 /* ------------------------------------------------------------------ */
 
 export const whoSection = {
-  title: 'Un estudio independiente para quienes quieren animarse.',
+  title: 'sans, un estudio independiente de La Plata.',
   paragraphs: [
-    'SANS es un estudio digital independiente. Trabajamos con emprendedores, profesionales y negocios que quieren construir su presencia en internet con claridad, criterio y una identidad propia.',
-    'También acompañamos a quienes están por dar el primer paso: personas que quieren lanzarse como freelancers, mostrar lo que hacen y ordenar su propuesta antes de salir a ofrecerla.',
+    'Trabajamos con emprendedores, profesionales y negocios que quieren construir su presencia en internet con claridad, criterio y una identidad propia.',
     'Si tenés un proyecto o una idea, o querés colaborar con sans, escribinos y lo conversamos.',
   ],
   cta: 'Contanos tu idea',
@@ -377,8 +384,8 @@ export const whoSection = {
       icon: 'estrategia',
     },
   ] as Pillar[],
-  quote:
-    'La tecnología construye. La comunicación conecta. La estrategia hace que todo tenga sentido.',
+  /** Nombre que acompaña a la firma grande. */
+  signatureName: 'sans',
 };
 
 /* ------------------------------------------------------------------ */
