@@ -254,11 +254,9 @@ export const nav: NavItem[] = [
   { label: 'Contacto', target: 'contacto' },
 ];
 
-/** "Hablemos" del menú desplegable del celular (en la barra del header ya no va). */
 export const headerCta = 'Hablemos';
 /**
- * SIN USO desde la rama hero-firma: el "Hablemos" se sacó de la barra del header.
- * Si vuelve, este era su estilo desde 768 px:
+ * Estilo del "Hablemos" del header desde 768 px:
  * - 'ghost': contorno fino violeta, fondo transparente (recomendado).
  * - 'link':  enlace de texto violeta claro con flecha fina.
  * En celular no aparece en el header: está al final del menú desplegable.

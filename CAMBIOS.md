@@ -391,13 +391,3 @@ y reemplazá `public/brand/firma.svg`. El color del SVG no importa: lo ponen `--
     usá ese archivo.
 - Capturas nuevas en `_archivo/capturas-hero-firma/` (`hero-<ancho>x<alto>.png` y
   `header-despues-del-hero.png`).
-
-## Ronda 3 del hero (23 de noviembre de 2026): header más limpio
-
-- Se sacó el botón "Hablemos" de la barra del header. Queda solo la navegación (Servicios,
-  Proceso, Quiénes somos, Preguntas, Contacto). En celular, el "Hablemos" sigue al final del
-  menú desplegable.
-- `headerCtaStyle` en `site.ts` quedó sin uso, con un comentario por si vuelve.
-- Logo del header más chico, con más aire arriba: de 44 a 38 px en escritorio y de 40 a 36 px
-  en celular.
-- Capturas: `_archivo/capturas-hero-firma/header-<ancho>.png`.
