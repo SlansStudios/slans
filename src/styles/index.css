@@ -79,13 +79,7 @@
   --gutter: 1.25rem; /* 20 px en móvil */
   --section-y: 5.5rem; /* 88 px en móvil */
   color-scheme: dark;
-
-  /* --- Hero: ajustá acá ------------------------------------------- */
-  --hero-orbit-1: 48s; /* vuelta completa del nodo 1 (punto) */
-  --hero-orbit-2: 64s; /* vuelta completa del nodo 2 (rombo), sentido contrario */
-  --hero-orbit-3: 80s; /* vuelta completa del nodo 3 (cruz) */
-  --hero-arc: 110s; /* vuelta completa del arco */
-  --hero-opacity: 0.55; /* contraste del visual (0 a 1) */
+  /* --- Hero: medidas y colores de la firma más abajo (.hero, :root) */
 
   /* --- Efectos del resto de la página -----------------------------
      El INTERRUPTOR GENERAL está en src/config/site.ts (effects.intensity:
@@ -175,7 +169,7 @@ html[data-fx='alto'] {
     font-family: var(--font-display);
     font-weight: 750;
     text-wrap: balance;
-  }
+    }
 
 
   ::selection {
@@ -324,18 +318,15 @@ html[data-fx='alto'] {
     animation-delay: 0.42s;
   }
 
-  /* --- Visual del hero: aparece una vez -------------------------------
-     Solo opacidad y escala (compuestas en GPU). Animar stroke-dashoffset
-     trazo por trazo repintaba el SVG en cada cuadro y en móvil bloqueaba
-     el hilo principal ~3 s (Lighthouse, TBT). */
+  /* --- Firma del hero: aparece una vez (opacidad y escala, en GPU) -- */
   @keyframes visual-in {
     from {
       opacity: 0;
-      scale: 0.94;
+      scale: 0.96;
     }
   }
-  .hero-visual {
-    animation: visual-in 1.1s var(--ease-out-soft) 0.2s both;
+  .sig {
+    animation: visual-in 1.4s var(--ease-out-soft) 0.1s both;
   }
 
   /* --- Apariciones al hacer scroll (solo con JS: html.reveal-ready) - */
@@ -673,136 +664,193 @@ html.page-privacy {
 }
 
 /* ==================================================================
-   Hero: texto a la izquierda, órbita en una columna lateral acotada.
-   El visual nunca queda detrás del texto.
+   Hero con la firma 3D (boceto: assets-origen/nuevo_inicio.pdf)
+   Fondo negro, la firma enorme detrás del texto y recortada por el
+   hero. En los últimos 120 px el negro pasa a --color-bg.
    ================================================================== */
-.hero-ambient {
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  background-color: #000;
+}
+/* Fundido al fondo de la sección siguiente (sin costura) */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0), var(--color-bg));
+}
+
+/* Marco de la composición: centrado y con ancho máximo, así en
+   pantallas muy anchas la firma y el texto no se separan. */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  max-width: var(--hero-frame);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+/* --- Firma ----------------------------------------------------------
+   --sig-size: lado de la escena (cuadrada). --sig-x / --sig-y: dónde
+   queda su centro dentro del marco. --sig-opacity: para la lectura. */
+.sig {
+  position: absolute;
+  width: var(--sig-size);
+  aspect-ratio: 1;
+  left: calc(var(--sig-x) - var(--sig-size) / 2);
+  top: calc(var(--sig-y) - var(--sig-size) / 2);
+  opacity: var(--sig-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+/* Desde acá, valores copiados de banner.html */
+.sig-scene {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  --fundido: linear-gradient(
+    to right,
+    #000 30%,
+    rgb(0 0 0 / 94%) 50%,
+    rgb(0 0 0 / 76%) 70%,
+    rgb(0 0 0 / 50%) 100%
+  );
+  -webkit-mask-image: var(--fundido);
+  mask-image: var(--fundido);
+}
+.sig-sculpture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-20deg) rotateZ(-4deg);
+}
+/* Cada capa es la firma recortada (mask) y pintada con un color directo:
+   reemplaza la cadena de filter del original, que era costosa. */
+.sig-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(45% 45% at 80% 45%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
+  -webkit-mask: url('/brand/firma.svg') center / 100% 100% no-repeat;
+  mask: url('/brand/firma.svg') center / 100% 100% no-repeat;
 }
-.hero-title {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+.sig-edge {
+  background-color: var(--sig-edge);
 }
-/* Celular y tablet: versión compacta, debajo de los CTAs */
-.hero-stage {
-  width: min(62vw, 15rem);
-}
-.hero-stage > .hv {
-  opacity: calc(var(--hero-opacity) * 0.85);
-}
-@media (min-width: 64rem) {
-  .hero-stage {
-    width: 100%;
-    max-width: 26rem;
-  }
-  .hero-stage > .hv {
-    opacity: var(--hero-opacity);
-  }
-}
-/* La órbita es un <button> nativo sin texto visible: clic o toque pausa y
-   reanuda. Foco visible solo con teclado; cursor de puntero con mouse. */
-.hv-button {
-  display: block;
-  appearance: none;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  padding: 0;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.hv-button:focus {
-  outline: none;
-}
-.hv-button:focus-visible {
-  outline: 2px solid var(--color-accent-strong);
-  outline-offset: 4px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hv-button {
-    cursor: pointer;
-  }
-}
-
-/* ==================================================================
-   Hero con movimiento continuo
-   Capas HTML apiladas (cada una con un SVG estático adentro). Solo se
-   animan transform y opacity de esas capas: Chrome las compone en la
-   GPU. Animar elementos internos de un SVG obligaría a repintarlo en
-   cada cuadro.
-   ================================================================== */
-
-.hv {
-  position: relative;
-  aspect-ratio: 1;
-  width: 100%;
-}
-.hv-parallax,
-.hv-layer {
+.sig-face {
   position: absolute;
   inset: 0;
+  transform: translateZ(1px);
+  /* El único filter que queda: el reflejo claro del borde de la cara */
+  filter: drop-shadow(-0.7px -0.7px 0.35px rgb(248 245 255 / 48%));
 }
-.hv-layer > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.sig-face > .sig-layer {
+  background-color: var(--sig-face);
 }
 
-/* Bucle continuo y suave (solo transform, en la GPU). Arranca solo y no
-   depende del hover. La pausa usa animation-play-state: al reanudar sigue
-   desde la misma posición. */
-.hv-orbit {
-  animation: hv-rotate linear infinite;
+/* --- Texto ------------------------------------------------------------ */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--hero-frame);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-inline: var(--hero-pad-x);
+  padding-top: var(--hero-text-top);
+  padding-bottom: 7rem;
 }
-.hv-orbit--1 {
-  animation-duration: var(--hero-orbit-1);
+.hero-eyebrow {
+  position: absolute;
+  top: calc(var(--header-h) + 0.75rem);
+  left: 50%;
+  translate: -50% 0;
+  /* el espaciado agrega aire a la derecha de la última letra */
+  padding-left: 0.3em;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
 }
-.hv-orbit--2 {
-  animation-duration: var(--hero-orbit-2);
-  animation-direction: reverse;
+.hero-title {
+  /* parte el texto como el boceto: "Web, ecommerce y / publicidad." y "Con identidad / propia." */
+  max-width: 9.7em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--hero-title-size);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  text-wrap: wrap;
 }
-.hv-orbit--3 {
-  animation-duration: var(--hero-orbit-3);
+.hero-title,
+.hero-subtitle {
+  /* sombra sutil: separa el texto de las líneas de la firma */
+  text-shadow: 0 0 14px rgb(0 0 0 / 0.85), 0 0 3px rgb(0 0 0 / 0.9);
 }
-.hv-arc {
-  animation: hv-rotate var(--hero-arc) linear infinite;
+.hero-subtitle {
+  max-width: 26em; /* corta después de "campañas", como el boceto */
+  margin-top: 0.5rem;
+  font-size: var(--hero-sub-size);
+  line-height: 1.5;
+  color: var(--color-ink);
 }
-@keyframes hv-rotate {
-  to {
-    transform: rotate(360deg);
+.hero-pause {
+  position: absolute;
+  right: var(--hero-pad-x);
+  bottom: 8rem;
+}
+
+/* --- Medidas por pantalla -------------------------------------------
+   Escritorio (boceto 1456 × 819): escena ≈ 86 % del ancho, centro de la
+   firma al 47 %, titular desde el 6 % del ancho y el 33 % del alto. */
+:root {
+  --hero-frame: 120rem; /* 1920 px */
+  --sig-edge: #6532ac; /* = filter del borde de banner.html, medido en pantalla con Chrome */
+  --sig-face: #141414; /* = brightness(0) invert(8%) */
+
+  /* Celular */
+  --sig-size: min(165vw, 105svh);
+  --sig-x: 56%;
+  --sig-y: 54%;
+  --sig-opacity: 0.6;
+  --hero-pad-x: var(--gutter);
+  --hero-text-top: calc(var(--header-h) + 4.25rem);
+  --hero-title-size: clamp(2rem, 1.2rem + 3.6vw, 2.5rem);
+  --hero-sub-size: 1rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --sig-size: min(96vw, 110svh);
+    --sig-x: 50%;
+    --sig-y: 46%;
+    --sig-opacity: 0.7;
+    --hero-pad-x: 6vw;
+    --hero-text-top: max(30svh, calc(var(--header-h) + 5rem));
+    --hero-title-size: clamp(2.5rem, 3.8vw, 4.5rem);
+    --hero-sub-size: clamp(1rem, 1.17vw, 1.25rem);
   }
 }
-/* Pausa: de la persona, pestaña oculta u órbita fuera de pantalla */
-.hv[data-motion='paused'] .hv-anim {
-  animation-play-state: paused;
+@media (min-width: 64rem) {
+  :root {
+    --sig-size: min(90vw, 160svh, 108rem);
+    --sig-x: 45.5%;
+    --sig-y: 41%;
+    --sig-opacity: 1;
+    --hero-text-top: max(33svh, calc(var(--header-h) + 4rem));
+  }
 }
-
-/* Resplandor central: un div con degradado radial, fijo */
-.hv-glow {
-  position: absolute;
-  inset: 31%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--color-accent) 34%, transparent) 0%,
-    color-mix(in srgb, var(--color-accent) 12%, transparent) 45%,
-    transparent 70%
-  );
-  opacity: 0.7;
-}
-
-/* Con movimiento reducido: nada se anima ni queda oculto.
-   Excepción: la órbita del hero (.hv-anim), que arranca PAUSADA por
-   JavaScript y solo se mueve si la persona la reanuda tocándola. */
+/* Con movimiento reducido: nada se anima ni queda oculto. La firma del
+   hero queda en su pose fija (useSignatureMotion no arranca el bucle). */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.hv-anim),
+  *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

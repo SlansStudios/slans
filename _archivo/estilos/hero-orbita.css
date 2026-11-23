@@ -1,0 +1,154 @@
+/* Estilos del hero con órbita (rama mejoras-landing), sacados de src/styles/index.css en la rama hero-firma. */
+
+:root {
+
+  /* --- Hero: ajustá acá ------------------------------------------- */
+  --hero-orbit-1: 48s; /* vuelta completa del nodo 1 (punto) */
+  --hero-orbit-2: 64s; /* vuelta completa del nodo 2 (rombo), sentido contrario */
+  --hero-orbit-3: 80s; /* vuelta completa del nodo 3 (cruz) */
+  --hero-arc: 110s; /* vuelta completa del arco */
+  --hero-opacity: 0.55; /* contraste del visual (0 a 1) */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Visual del hero: aparece una vez -------------------------------
+     Solo opacidad y escala (compuestas en GPU). Animar stroke-dashoffset
+     trazo por trazo repintaba el SVG en cada cuadro y en móvil bloqueaba
+     el hilo principal ~3 s (Lighthouse, TBT). */
+  @keyframes visual-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+  .hero-visual {
+    animation: visual-in 1.1s var(--ease-out-soft) 0.2s both;
+  }
+}
+
+/* ==================================================================
+   Hero: texto a la izquierda, órbita en una columna lateral acotada.
+   El visual nunca queda detrás del texto.
+   ================================================================== */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(45% 45% at 80% 45%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+/* Celular y tablet: versión compacta, debajo de los CTAs */
+.hero-stage {
+  width: min(62vw, 15rem);
+}
+.hero-stage > .hv {
+  opacity: calc(var(--hero-opacity) * 0.85);
+}
+@media (min-width: 64rem) {
+  .hero-stage {
+    width: 100%;
+    max-width: 26rem;
+  }
+  .hero-stage > .hv {
+    opacity: var(--hero-opacity);
+  }
+}
+/* La órbita es un <button> nativo sin texto visible: clic o toque pausa y
+   reanuda. Foco visible solo con teclado; cursor de puntero con mouse. */
+.hv-button {
+  display: block;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hv-button:focus {
+  outline: none;
+}
+.hv-button:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hv-button {
+    cursor: pointer;
+  }
+}
+
+/* ==================================================================
+   Hero con movimiento continuo
+   Capas HTML apiladas (cada una con un SVG estático adentro). Solo se
+   animan transform y opacity de esas capas: Chrome las compone en la
+   GPU. Animar elementos internos de un SVG obligaría a repintarlo en
+   cada cuadro.
+   ================================================================== */
+
+.hv {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+.hv-parallax,
+.hv-layer {
+  position: absolute;
+  inset: 0;
+}
+.hv-layer > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bucle continuo y suave (solo transform, en la GPU). Arranca solo y no
+   depende del hover. La pausa usa animation-play-state: al reanudar sigue
+   desde la misma posición. */
+.hv-orbit {
+  animation: hv-rotate linear infinite;
+}
+.hv-orbit--1 {
+  animation-duration: var(--hero-orbit-1);
+}
+.hv-orbit--2 {
+  animation-duration: var(--hero-orbit-2);
+  animation-direction: reverse;
+}
+.hv-orbit--3 {
+  animation-duration: var(--hero-orbit-3);
+}
+.hv-arc {
+  animation: hv-rotate var(--hero-arc) linear infinite;
+}
+@keyframes hv-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Pausa: de la persona, pestaña oculta u órbita fuera de pantalla */
+.hv[data-motion='paused'] .hv-anim {
+  animation-play-state: paused;
+}
+
+/* Resplandor central: un div con degradado radial, fijo */
+.hv-glow {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent) 34%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 12%, transparent) 45%,
+    transparent 70%
+  );
+  opacity: 0.7;
+}
+

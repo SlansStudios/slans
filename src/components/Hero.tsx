@@ -1,37 +1,42 @@
 import { ArrowDown } from 'lucide-react';
+import { useRef } from 'react';
 import { hero } from '../config/site';
-import { useOrbitMotion } from '../hooks/useOrbitMotion';
-import HeroVisual from './HeroVisual';
+import { useSignatureMotion } from '../hooks/useSignatureMotion';
+import HeroSignature from './HeroSignature';
 import { ButtonLink } from './ui/Button';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
- * Hero.
- * - Escritorio (desde 1024 px): texto a la izquierda y la órbita en una
- *   columna lateral acotada y tenue.
- * - Celular y tablet: titular, subtítulo y CTAs primero; debajo, la órbita compacta.
- * La órbita gira en bucle y ella misma es el botón de pausa (clic, toque o
- * teclado). Se pausa sola con la pestaña oculta o fuera de pantalla; con
- * "reducir movimiento" arranca quieta. El gráfico nunca queda detrás del texto.
+ * Hero según el boceto (assets-origen/nuevo_inicio.pdf): fondo negro, la
+ * etiqueta "SANS STUDIO" arriba al centro, el titular abajo a la izquierda y
+ * la firma 3D enorme detrás, recortada por el hero.
+ * La firma reacciona al puntero en todo el hero. Se pausa con el botón
+ * "Pausar animación" (oculto hasta recibir el foco) o con Escape, y sola
+ * fuera de pantalla o con la pestaña oculta. Con "reducir movimiento" o
+ * efectos en "bajo" queda quieta.
  */
 export default function Hero() {
-  const { buttonRef, userPaused, running, toggle } = useOrbitMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { userPaused, still, running, toggle } = useSignatureMotion(heroRef);
 
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="hero relative isolate overflow-hidden lg:flex lg:min-h-svh lg:items-center">
-      {/* Resplandor fijo de fondo (decorativo) */}
-      <div aria-hidden="true" className="hero-ambient" />
+    <section ref={heroRef} id="inicio" aria-labelledby="hero-title" className="hero">
+      <div className="hero-frame">
+        <HeroSignature pointerRef={heroRef} running={running} still={still} label={hero.signatureLabel} />
+      </div>
 
-      <div className="container-site relative grid w-full items-center pt-[calc(var(--header-h)+1.75rem)] pb-14 md:pt-[calc(var(--header-h)+3rem)] lg:grid-cols-12 lg:gap-8 lg:py-[calc(var(--header-h)+2rem)]">
-        <div className="lg:col-span-7" data-enter>
+      <div className="hero-content">
+        <p className="hero-eyebrow">{hero.eyebrow}</p>
+
+        <div className="hero-text" data-enter>
           <h1 id="hero-title" className="hero-title">
             <span className="block">{hero.titleStart}</span>
             <span className="block text-accent">{hero.titleAccent}</span>
           </h1>
 
-          <p className="mt-6 max-w-[34rem] text-lead text-muted md:mt-8">{hero.subtitle}</p>
+          <p className="hero-subtitle">{hero.subtitle}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 md:mt-10">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <WhatsAppButton size="md" icon className="w-full sm:w-auto">
               {hero.primaryCta}
             </WhatsAppButton>
@@ -45,20 +50,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Columna lateral: la órbita (decorativa) */}
-        <div className="mt-12 flex justify-center lg:col-span-4 lg:col-start-9 lg:mt-0">
-          <button
-            ref={buttonRef}
-            type="button"
-            onClick={toggle}
-            aria-label={userPaused ? hero.resumeLabel : hero.pauseLabel}
-            className="hero-stage hv-button"
-          >
-            <div aria-hidden="true" className="hv hero-visual" data-motion={running ? 'running' : 'paused'}>
-              <HeroVisual />
-            </div>
-          </button>
-        </div>
+        {!still && (
+          <div className="hero-pause">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-pressed={userPaused}
+              className="sr-only-focusable inline-flex min-h-11 items-center rounded-md border border-line bg-bg px-4 text-[0.875rem] font-semibold text-ink"
+            >
+              {userPaused ? hero.resumeLabel : hero.pauseLabel}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

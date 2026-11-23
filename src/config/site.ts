@@ -233,7 +233,7 @@ export const projects: Project[] = [];
 export const seo = {
   title: 'SANS Studio',
   description:
-    'Web, ecommerce y publicidad con identidad propia. Creamos landing pages, tiendas Shopify y campañas Meta para tu negocio.',
+    'Web, ecommerce y publicidad con identidad propia. Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -272,11 +272,15 @@ export const hero = {
   /** El título se arma como: titleStart + titleAccent (en violeta de marca). */
   titleStart: 'Web, ecommerce y publicidad.',
   titleAccent: 'Con identidad propia.',
-  subtitle: 'Creamos landing pages, tiendas Shopify y campañas Meta para tu negocio.',
+  subtitle: 'Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio.',
+  /** Etiqueta chica, arriba y centrada. */
+  eyebrow: 'SANS STUDIO',
+  /** Nombre accesible de la firma 3D (role="img"). */
+  signatureLabel: 'Firma de SANS Studio',
   /** Abre WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
   secondaryCta: 'Ver servicios',
-  /** Nombre accesible de la órbita, que es un botón (cambia según el estado). */
+  /** Botón de pausa de la firma (oculto hasta recibir el foco; Escape también pausa). */
   pauseLabel: 'Pausar animación',
   resumeLabel: 'Reanudar animación',
 };
