@@ -255,3 +255,111 @@ Para volver a la sans:
 - La pausa no se guarda en el navegador (dura hasta recargar), así que la política de
   privacidad sigue siendo correcta: no se usa `localStorage`.
 - Lógica nueva en `src/hooks/useOrbitMotion.ts`. El `useHeroMotion.ts` archivado no se usa.
+
+---
+
+# Hero con firma 3D (rama `hero-firma`, 23 de noviembre de 2026)
+
+Sale de `mejoras-landing` (commit "Estado previo al hero con firma", que guarda las rondas 3 a 5
+que estaban sin commitear). Boceto: `assets-origen/nuevo_inicio.pdf`.
+
+## Qué cambió, por bloque
+
+### Bloque 0. Archivos dentro del proyecto
+- Copiados (no movidos) desde Downloads a `assets-origen/motion/`: `banner.html`, `firma.svg`,
+  `Implementacion.txt`. Son la fuente de verdad; no se modificaron.
+- El boceto estaba como `assets-origen/nuevo inicio.pdf` (con espacio). Lo copié como
+  `nuevo_inicio.pdf`; el original queda.
+- `.playwright-mcp/` (salida temporal de las capturas) al `.gitignore`.
+
+### Bloque 1. Firma 3D nativa, sin iframe
+- `src/components/HeroSignature.tsx`: reproduce `banner.html` en React. Misma perspectiva
+  (1000 px), misma pose inicial, el mismo fundido (mask) de izquierda a derecha, 18 capas de
+  borde a −1…−18 px y la cara a +1 px. Fórmulas del bucle copiadas tal cual (ángulos, fase,
+  inercia 0.045).
+- **Rendimiento:** la cadena de `filter` de cada capa se reemplazó por color directo: cada capa
+  es la firma como `mask` con `background-color`. Medí el original en Chrome (captura del
+  `banner.html` renderizado): borde `rgb(101,50,172)` = `#6532ac`, cara `rgb(20,20,20)` =
+  `#141414`. Mi versión da `rgb(99/101,49/50,170/172)` y `rgb(20,20,20)`: sin diferencia a ojo.
+  Queda un solo `filter`: el `drop-shadow` del reflejo claro de la cara.
+- En pantallas táctiles o de menos de 768 px: 8 capas, repartidas en la misma profundidad
+  de 18 px (se sigue viendo el volumen; ver capturas de 390 y 375).
+- Accesibilidad: contenedor `role="img"` con `aria-label="Firma de SANS Studio"`, capas con
+  `aria-hidden`, sin eventos de puntero. Los CTAs quedan clickeables (verificado con
+  `elementFromPoint`).
+- Movimiento (`src/hooks/useSignatureMotion.ts`, adaptado de `useHeroMotion`):
+  - el parallax escucha el puntero en todo el hero;
+  - pausa fuera de pantalla y con la pestaña oculta; al volver sigue desde la misma pose;
+  - botón "Pausar animación" / "Reanudar animación" (`sr-only-focusable`, `aria-pressed`,
+    44 px de alto); Escape también pausa (salvo con el modal o el menú abiertos);
+  - con "reducir movimiento" o `data-fx="bajo"`: pose fija del CSS y sin botón de pausa.
+
+### Bloque 2. Hero según el boceto
+- Fondo `#000`; en los últimos 120 px un degradado a `--color-bg`. Revisado: sin costura
+  (captura `hero-costura.png`).
+- Etiqueta "SANS STUDIO" arriba y centrada (violeta, espaciado 0.3 em), debajo del header.
+- Titular Plus Jakarta 400, 3,8 vw (de 2,5 a 4,5 rem en tablet y escritorio), cortado como el
+  boceto: "Web, ecommerce y / publicidad." y en violeta "Con identidad / propia.".
+- Subtítulo nuevo (con tilde en "páginas"), cortado después de "campañas".
+- CTAs actuales debajo, sin cambios.
+- Firma detrás: escena de 90 vw, centro horizontal al 45,5 % y vertical al 41 % (ajustado
+  comparando con el boceto, la "S." cae cerca del 73–75 % del ancho), recortada por el hero.
+- `site.ts` (`hero.eyebrow`, `hero.signatureLabel`, subtítulo, `seo.description`) e
+  `index.html` (description, Open Graph, Twitter): mismo mensaje. `<title>` sigue "SANS Studio".
+- A `_archivo/`: `componentes/HeroVisual.tsx`, `hooks/useOrbitMotion.ts` y los estilos de la
+  órbita (`estilos/hero-orbita.css`). Nada de eso se usaba en otro lado.
+- Fraunces: ya se había quitado en la ronda 3 (import, `--font-serif` y dependencia). No quedaba
+  nada que sacar. Las pastillas de servicios tampoco estaban desde la ronda 3.
+
+### Bloque 3. Móvil y tablet
+- 375 × 812 y 390 × 844: etiqueta, titular, subtítulo y los dos CTAs entran en la primera
+  pantalla (el segundo CTA termina en 498 y 501 px). La firma va detrás, más chica, al 60 % de
+  opacidad. Sin scroll horizontal en ningún ancho.
+- 768 y 1024: la misma composición escalada; en 768 la firma baja al 70 % de opacidad.
+- 1920+: la escena tiene tope (`min(90vw, 160svh, 108rem)`) y la composición vive en un marco
+  de 1920 px como máximo, centrado.
+
+## Decisiones que tomé solo
+
+1. **Sin `localStorage` en la pausa.** El pedido decía conservar la clave `sans-hero-motion`, pero
+   desde la ronda 4 la pausa no se guarda y la política de privacidad (sección 05) dice que no
+   usamos `localStorage`. Para no tocar textos legales, la pausa dura hasta recargar.
+2. **Botón de pausa separado.** En la ronda 5 la propia órbita era el botón. Volví al botón
+   `sr-only-focusable` (aparece abajo a la derecha al recibir el foco) más Escape, como pedía
+   el prompt.
+3. **Período.** El código de `banner.html` avanza la fase π cada 18 s: media oscilación en 18 s y
+   el ciclo completo en 36 s. Copié la fórmula tal cual (se ve idéntico al original).
+4. **Sin `touch-action: pan-y`.** El original lo usa en toda la página; en el hero impediría el
+   zoom con dos dedos. En táctil el parallax responde al arrastrar, como en el original.
+5. **Peso del titular.** "Liviano (regular)": usé 400.
+6. **Tipografía.** El boceto parece Poppins; con Plus Jakarta la diferencia se nota poco
+   (letras algo más estrechas). No la cambié.
+7. **Legibilidad.** Agregué una sombra de texto oscura y sutil al titular y al subtítulo. El
+   subtítulo blanco sobre lo más claro que puede tener detrás (el borde violeta) da ~8,6:1.
+   El violeta del acento sobre una línea del borde baja, pero las líneas son finas y la sombra
+   las separa; sobre negro da 5,9:1.
+8. **Commits.** Los bloques 2 y 3 comparten la misma hoja de estilos y van en un solo commit.
+
+## Pendiente
+- Medir rendimiento (FPS de la firma) en la PC de escritorio y en un celular real: en la
+  netbook no es representativo.
+- `og:image` sigue siendo la del logo; si querés una con la firma, hay que generarla.
+
+## Cómo actualizar la firma
+Exportá desde Affinity la mesa completa como `firma.svg` (lienzo 440 × 440, fondo transparente)
+y reemplazá `public/brand/firma.svg`. El color del SVG no importa: lo ponen `--sig-edge` y
+`--sig-face` en `src/styles/index.css`. Si querés, guardá también la copia en
+`assets-origen/motion/`.
+
+## Cómo volver al hero anterior
+`git checkout mejoras-landing` (el hero con órbita, rondas 3 a 5 incluidas en su último commit).
+
+## Verificación
+- `npm run typecheck` y `npm run build`: sin errores.
+- `dist/` incluye `brand/firma.svg` y el CSS lo referencia como `/brand/firma.svg`. Sin rutas
+  absolutas ni "Downloads" en `dist/` ni en `src/`.
+- Capturas en `_archivo/capturas-hero-firma/`: 1456, 1920, 1024, 768, 390, 375, movimiento
+  reducido, transición a Servicios y botón de pausa con foco.
+- Probado con Playwright: la firma se mueve, el parallax responde con el puntero lejos de la
+  escena, el botón pausa y reanuda, Escape pausa, y con movimiento reducido queda quieta y
+  sin botón.
