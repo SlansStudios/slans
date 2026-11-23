@@ -49,11 +49,10 @@ export default function Contact() {
               <WhatsAppButton variant="primary" size="lg" icon className="w-full sm:w-auto">
                 {contactSection.cta}
               </WhatsAppButton>
-              <p className="mt-5 text-[0.9375rem] text-muted">{contactSection.note}</p>
-              <PrivacyNote className="mt-2" />
+              <PrivacyNote className="mt-5" />
             </div>
 
-            {/* Otros canales: correo copiable, Instagram (cuando exista) y ubicación */}
+            {/* Otros canales: correo copiable, Instagram (solo con URL) y ubicación */}
             <dl data-reveal style={revealStep(3)} className="mt-12 grid gap-y-3 border-t border-line pt-8">
               <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
                 <dt className="eyebrow text-muted">{contact.labels.email}</dt>
@@ -61,12 +60,14 @@ export default function Contact() {
                   <CopyEmail />
                 </dd>
               </div>
-              <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
-                <dt className="eyebrow text-muted">{contact.labels.social}</dt>
-                <dd>
-                  <InstagramSpot />
-                </dd>
-              </div>
+              {contact.instagramUrl.trim() && (
+                <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
+                  <dt className="eyebrow text-muted">{contact.labels.social}</dt>
+                  <dd>
+                    <InstagramSpot />
+                  </dd>
+                </div>
+              )}
               <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
                 <dt className="eyebrow text-muted">{contact.labels.location}</dt>
                 <dd className="flex min-h-11 items-center gap-2 text-ink">

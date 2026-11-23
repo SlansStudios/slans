@@ -6,8 +6,8 @@ import WhatsAppButton from './ui/WhatsAppButton';
 /**
  * Política de privacidad de SANS Studio.
  * Refleja lo que el sitio hace realmente (auditado): sin formularios, sin
- * cookies, sin analítica ni recursos de terceros; contacto solo por WhatsApp;
- * una única preferencia en localStorage ("sans-hero-motion").
+ * cookies, sin analítica ni recursos de terceros, sin almacenamiento local;
+ * contacto solo por WhatsApp.
  * Los datos del titular salen de `legal` (src/config/site.ts) y se omiten
  * mientras estén vacíos.
  */
@@ -153,14 +153,7 @@ const sections: PolicySection[] = [
           como mapas o videos incrustados. Las tipografías se sirven desde el propio sitio.
         </p>
         <p>
-          Lo único que se guarda en tu navegador es una preferencia: si pausás o reanudás la animación de la sección de
-          inicio, el sitio recuerda esa elección para tu próxima visita. Se guarda en el almacenamiento local del
-          navegador (<Mono>localStorage</Mono>) con el nombre <Mono>sans-hero-motion</Mono> y el valor{' '}
-          <Mono>paused</Mono> (pausada) o <Mono>playing</Mono> (en movimiento).
-        </p>
-        <p>
-          Esa preferencia no contiene datos personales, no sirve para identificarte y no se envía a ningún servidor.
-          Podés borrarla cuando quieras eliminando los datos de este sitio desde la configuración de tu navegador.
+          Tampoco guarda información en el almacenamiento local de tu navegador (<Mono>localStorage</Mono>).
         </p>
       </>
     ),

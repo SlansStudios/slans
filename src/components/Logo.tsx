@@ -13,6 +13,8 @@ interface LogoProps {
   /** Alto en pantalla en celular. */
   mobileHeight?: number;
   className?: string;
+  /** true = imagen decorativa (alt vacío): el nombre de la marca ya está en texto al lado. */
+  decorative?: boolean;
 }
 
 /** Breakpoint móvil: hasta 767 px se usa la variante móvil. */
@@ -29,12 +31,15 @@ function size(variant: LogoVariant, height?: number) {
  * Rutas y medidas en `brand.logos` (src/config/site.ts).
  * Con `mobileVariant`, un <picture> sirve una imagen distinta en celular y el
  * navegador descarga solo la que corresponde a su ancho.
- * Si la imagen no carga, muestra "SANS Studio" como texto legible.
+ * Si la imagen no carga, muestra el nombre como texto legible (salvo `decorative`).
  */
-export default function Logo({ variant = 'symbol', height, mobileVariant, mobileHeight, className = '' }: LogoProps) {
+export default function Logo({ variant = 'symbol', height, mobileVariant, mobileHeight, className = '', decorative = false }: LogoProps) {
   const [failed, setFailed] = useState(false);
 
+  const alt = decorative ? '' : brand.logoAlt;
+
   if (failed) {
+    if (decorative) return null;
     return (
       <span
         translate="no"
@@ -51,7 +56,7 @@ export default function Logo({ variant = 'symbol', height, mobileVariant, mobile
     return (
       <img
         src={desktop.src}
-        alt={brand.logoAlt}
+        alt={alt}
         width={desktop.w}
         height={desktop.h}
         decoding="async"
@@ -79,7 +84,7 @@ export default function Logo({ variant = 'symbol', height, mobileVariant, mobile
       <source media={DESKTOP_MEDIA} srcSet={desktop.src} width={desktop.w} height={desktop.h} />
       <img
         src={mobile.src}
-        alt={brand.logoAlt}
+        alt={alt}
         width={mobile.w}
         height={mobile.h}
         decoding="async"

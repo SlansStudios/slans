@@ -1,13 +1,7 @@
-import type { CSSProperties } from 'react';
-import { services } from '../config/site';
-
 /**
- * Visual del hero: tres nodos —Web, Ecommerce y Publicidad— que orbitan
- * alrededor de un centro de color de marca. Es decorativo (aria-hidden): los
- * servicios reales están en las pastillas del hero, que sí son enlaces.
- *
- * Cada nodo lleva su rótulo en HTML. El rótulo gira al revés que su órbita
- * (misma duración), así el texto queda siempre derecho sin JavaScript.
+ * Visual del hero: tres nodos que orbitan en bucle, despacio, alrededor de
+ * un centro de color de marca. Es decorativo (aria-hidden) y no lleva texto;
+ * el botón que lo envuelve (Hero.tsx) pausa y reanuda.
  *
  * Está armado en capas HTML apiladas; cada capa lleva un SVG estático y lo
  * único que se anima es la capa entera (transform / opacity), así Chrome lo
@@ -22,14 +16,12 @@ interface OrbitNode {
   id: 1 | 2 | 3;
   radius: number; // sobre qué anillo gira
   angle: number; // posición inicial, en grados (0 = derecha, sentido horario)
-  sparkDelay: string; // desfase del destello, para que nunca coincidan
-  label: string; // servicio que representa
 }
 
 const nodes: OrbitNode[] = [
-  { id: 1, radius: 196, angle: -145, sparkDelay: '0s', label: services[0].title },
-  { id: 2, radius: 132, angle: -25, sparkDelay: 'calc(var(--hero-spark) / var(--hero-speed) / 3)', label: services[1].title },
-  { id: 3, radius: 196, angle: 105, sparkDelay: 'calc(var(--hero-spark) / var(--hero-speed) * 2 / 3)', label: services[2].title },
+  { id: 1, radius: 196, angle: -145 },
+  { id: 2, radius: 132, angle: -25 },
+  { id: 3, radius: 196, angle: 105 },
 ];
 
 const toXY = (r: number, deg: number) => {
@@ -103,10 +95,10 @@ export default function HeroVisual() {
         </svg>
       </div>
 
-      {/* Resplandor central que respira */}
-      <div className="hv-glow hv-anim" />
+      {/* Resplandor central (fijo) */}
+      <div className="hv-glow" />
 
-      {/* Arco de marca que gira despacio */}
+      {/* Arco de marca */}
       <div className="hv-layer hv-arc hv-anim">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} focusable="false">
           <path
@@ -120,13 +112,9 @@ export default function HeroVisual() {
         </svg>
       </div>
 
-      {/* Tres órbitas: cada capa lleva su nodo, la línea al centro y su destello */}
+      {/* Tres órbitas: cada capa lleva su nodo y la línea al centro */}
       {nodes.map((n) => {
         const p = toXY(n.radius, n.angle);
-        const armStyle: CSSProperties = {
-          width: `${(n.radius / SIZE) * 100}%`,
-          transform: `rotate(${n.angle}deg)`,
-        };
         return (
           <div key={n.id} className={`hv-layer hv-orbit hv-orbit--${n.id} hv-anim`}>
             <svg viewBox={`0 0 ${SIZE} ${SIZE}`} focusable="false">
@@ -139,17 +127,6 @@ export default function HeroVisual() {
               <line x1={C} y1={C} x2={p.x} y2={p.y} stroke={`url(#hv-beam-${n.id})`} strokeWidth="1.5" strokeLinecap="round" />
               <NodeShape id={n.id} x={p.x} y={p.y} />
             </svg>
-            {/* Rótulo del nodo: anclado al centro del nodo, contra-rotado */}
-            <div className="hv-node-anchor" style={{ left: `${(p.x / SIZE) * 100}%`, top: `${(p.y / SIZE) * 100}%` }}>
-              <div className={`hv-label hv-label--${n.id} hv-anim`}>
-                <span>{n.label}</span>
-              </div>
-            </div>
-            <div className="hv-arm" style={armStyle}>
-              <div className="hv-track hv-anim" style={{ animationDelay: n.sparkDelay }}>
-                <span className="hv-spark" />
-              </div>
-            </div>
           </div>
         );
       })}

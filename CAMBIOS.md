@@ -184,3 +184,74 @@ Para volver a la sans:
 - **Enlaces de WhatsApp:** 10 enlaces `wa.me` con los 5 mensajes esperados.
 - Las mediciones de rendimiento quedan para la PC de escritorio: en la netbook no son
   representativas.
+
+---
+
+# Ronda 3 (23 de noviembre de 2026): hero sobrio, marca "SANS Studio" y copy
+
+- **Hero:**
+  - Sin eyebrow, sin aviso de pausa, sin pastillas y sin rótulos en los nodos.
+  - El H1 queda en Plus Jakarta, con "Con identidad propia." en violeta.
+  - Subtítulo: "Creamos landing pages, tiendas Shopify y campañas en Instagram y Facebook."
+  - Escritorio: la órbita está en una columna lateral de 26rem como máximo, con opacidad
+    0,55 (`--hero-opacity`) y velocidad 0,6. Sin destellos, sin parallax y con el
+    resplandor fijo.
+  - El botón "Pausar animación" está siempre visible (`aria-pressed`). Con movimiento
+    reducido, la órbita arranca pausada.
+  - Celular y tablet (menos de 1024 px): la órbita es compacta (240 px), estática y va
+    debajo de los CTAs, sin botón.
+- **Fraunces eliminada:** se quitó el import de `main.tsx`, `--font-serif` y la dependencia
+  (`npm uninstall`). La sección "Serif de acento" de más arriba ya no aplica.
+- **Marca:**
+  - `brand.name` y `logoAlt` pasan a "SANS Studio" (title, OG, Twitter, `seo`, footer y
+    política).
+  - Header (landing y política): la firma, decorativa, más "SANS Studio" en texto, que es
+    el nombre accesible del enlace.
+- **Quiénes somos:**
+  - H2 "Quiénes somos", con el texto nuevo.
+  - Va `logo-vertical.webp` (alt "SANS Studio"), regenerado a 480 px de alto (`npm run logos`).
+  - `logo-signature.webp` quedó sin uso: se movió a `_archivo/brand/`.
+- **Servicios:**
+  - Intro corta.
+  - Descripciones de una línea que no repiten "Qué recibís".
+  - Se quitaron de las tarjetas las filas de entrega y precio, y la nota de alcance.
+- **FAQ:**
+  - Costo y plazo responden "según alcance", sin "una semana".
+  - Se quitó la pregunta de freelancers.
+- **Contacto:**
+  - Sin "Sin formularios complicados".
+  - La fila de Instagram (en Contacto y en el footer) solo aparece si `contact.instagramUrl`
+    tiene una URL.
+
+# Ronda 4 (23 de noviembre de 2026): logos del header y órbita de una sola vez
+
+- **Header** (landing y política):
+  - escritorio (desde 768 px): `logo-horizontal.webp` a 44 px de alto;
+  - celular: solo la firma, `logo-symbol.webp`, a 40 px;
+  - se quitó el texto "SANS Studio": el nombre del enlace al inicio es el alt "SANS Studio".
+- **Órbita del hero:**
+  - Sin botón ni aviso de pausa.
+  - Cada capa gira una sola vez al cargar, durante 4 s (`--hero-duration`), y queda quieta
+    en su posición final. Es igual en escritorio y en celular, solo CSS, sin depender del
+    hover ni del mouse.
+  - Con "reducir movimiento" no se anima.
+- **Archivo:** `useHeroMotion.ts` quedó sin uso y se movió a `_archivo/hooks/`.
+- **Política:** ya no se guarda nada en `localStorage`, así que se actualizó la sección 05 y
+  la fecha (2026-11-23).
+
+# Ronda 5 (23 de noviembre de 2026): órbita en bucle, pausable desde la propia órbita
+
+- Vuelve el bucle continuo y suave (vueltas de 48, 64, 80 y 110 s, solo `transform`). Es igual
+  en escritorio y en celular, arranca solo y no depende del hover. Reemplaza la animación
+  única de 4 s de la ronda 4.
+- La órbita es un `<button>` nativo sin texto ni ícono:
+  - clic, toque, Enter o Espacio pausan y reanudan;
+  - el nombre accesible cambia entre "Pausar animación" y "Reanudar animación";
+  - tiene anillo de foco solo con teclado (`:focus-visible`) y cursor de puntero con mouse;
+  - no hay botón aparte ni aviso de pausa.
+- Pausa automática con la pestaña oculta o la órbita fuera de pantalla. Al volver sigue desde
+  la misma posición (`animation-play-state`), salvo que la persona la haya pausado.
+- Con "reducir movimiento" arranca quieta; se puede reanudar tocándola.
+- La pausa no se guarda en el navegador (dura hasta recargar), así que la política de
+  privacidad sigue siendo correcta: no se usa `localStorage`.
+- Lógica nueva en `src/hooks/useOrbitMotion.ts`. El `useHeroMotion.ts` archivado no se usa.

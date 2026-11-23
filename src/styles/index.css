@@ -29,8 +29,6 @@
   /* --- Tipografía ------------------------------------------------- */
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, sans-serif;
-  /* Serif de acento (solo la frase en violeta del hero). Revertir: ver CAMBIOS.md */
-  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
 
   /* Escala fluida (mobile-first → escritorio) */
   --text-display: clamp(2.625rem, 1.35rem + 5.6vw, 5.75rem);
@@ -82,18 +80,12 @@
   --section-y: 5.5rem; /* 88 px en móvil */
   color-scheme: dark;
 
-  /* --- Movimiento del hero: ajustá acá -----------------------------
-     --hero-speed multiplica la velocidad de todo (2 = el doble de
-     rápido, 0.5 = la mitad). El resto son valores individuales. */
-  --hero-speed: 1;
-  --hero-orbit-1: 60s; /* vuelta completa del nodo 1 (punto) */
-  --hero-orbit-2: 75s; /* vuelta completa del nodo 2 (rombo), sentido contrario */
-  --hero-orbit-3: 90s; /* vuelta completa del nodo 3 (cruz) */
-  --hero-arc: 120s; /* vuelta completa del arco superior */
-  --hero-breathe: 7s; /* ciclo de "respiración" del resplandor central */
-  --hero-breathe-scale: 1.14; /* cuánto crece el resplandor al inhalar */
-  --hero-spark: 6s; /* ciclo de cada destello (viaje + pausa) */
-  --hero-parallax: 10px; /* desplazamiento máximo con el puntero (0 = apagado) */
+  /* --- Hero: ajustá acá ------------------------------------------- */
+  --hero-orbit-1: 48s; /* vuelta completa del nodo 1 (punto) */
+  --hero-orbit-2: 64s; /* vuelta completa del nodo 2 (rombo), sentido contrario */
+  --hero-orbit-3: 80s; /* vuelta completa del nodo 3 (cruz) */
+  --hero-arc: 110s; /* vuelta completa del arco */
+  --hero-opacity: 0.55; /* contraste del visual (0 a 1) */
 
   /* --- Efectos del resto de la página -----------------------------
      El INTERRUPTOR GENERAL está en src/config/site.ts (effects.intensity:
@@ -122,8 +114,6 @@ html[data-fx='bajo'] {
   --fx-shine: 0;
   --fx-ambient: 0.5;
   --fx-ambient-duration: 40s;
-  --hero-speed: 0.7;
-  --hero-parallax: 0px; /* nivel bajo: sin respuesta al puntero */
 }
 html[data-fx='alto'] {
   --fx-reveal-distance: 22px;
@@ -134,7 +124,6 @@ html[data-fx='alto'] {
   --fx-shine: 1;
   --fx-ambient: 1;
   --fx-ambient-duration: 18s;
-  --hero-speed: 1.25;
 }
 
 @media (min-width: 48rem) {
@@ -346,7 +335,7 @@ html[data-fx='alto'] {
     }
   }
   .hero-visual {
-    animation: visual-in 1.1s var(--ease-out-soft) 0.3s both;
+    animation: visual-in 1.1s var(--ease-out-soft) 0.2s both;
   }
 
   /* --- Apariciones al hacer scroll (solo con JS: html.reveal-ready) - */
@@ -684,152 +673,61 @@ html.page-privacy {
 }
 
 /* ==================================================================
-   Hero a pantalla completa ("portada")
-   Capas en orden de pintado: ambiente → visual → velo → contenido.
-   Todo el fondo es estático (degradados); lo único que se mueve son las
-   capas del visual orbital (transform/opacity en la GPU).
+   Hero: texto a la izquierda, órbita en una columna lateral acotada.
+   El visual nunca queda detrás del texto.
    ================================================================== */
-.hero-ambient,
-.hero-scrim {
+.hero-ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.hero-ambient {
-  background:
-    radial-gradient(60% 50% at 62% 30%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
-    radial-gradient(50% 35% at 0% 100%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 70%);
-}
-/* Celular: el visual queda arriba, detrás; el texto abajo sobre un velo */
-.hero-scrim {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-bg) 5%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 45%, transparent) 35%,
-    color-mix(in srgb, var(--color-bg) 82%, transparent) 62%,
-    var(--color-bg) 100%
-  );
-}
-.hero-stage {
-  position: absolute;
-  top: calc(var(--header-h) - 2.5rem);
-  left: 50%;
-  width: min(150vw, 38rem);
-  translate: -32% 0;
-  opacity: 0.6;
+  background: radial-gradient(45% 45% at 80% 45%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
 }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2.5rem, 1.1rem + 5.2vw, 6.25rem);
-  line-height: 1.02;
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+  line-height: 1.04;
   letter-spacing: -0.045em;
 }
-/* Frase de acento en serif cursiva liviana. Si Fraunces no carga, queda
-   Georgia cursiva; para volver a la sans, borrar font-family y font-style. */
-.hero-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  font-size: 1.04em;
+/* Celular y tablet: versión compacta, debajo de los CTAs */
+.hero-stage {
+  width: min(62vw, 15rem);
 }
-.hero-pill {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--color-line);
-  border-radius: 9999px;
-  background-color: color-mix(in srgb, var(--color-bg) 65%, transparent);
-  padding-inline: 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  transition:
-    border-color 0.25s var(--ease-out-soft),
-    translate 0.25s var(--ease-out-soft);
-}
-.hero-pill:hover {
-  border-color: var(--color-accent);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-pill:hover {
-    translate: 0.25rem 0;
-  }
-}
-@media (min-width: 48rem) {
-  .hero-stage {
-    top: 50%;
-    width: min(100vw, 46rem);
-    translate: -22% -50%;
-    opacity: 0.8;
-  }
+.hero-stage > .hv {
+  opacity: calc(var(--hero-opacity) * 0.85);
 }
 @media (min-width: 64rem) {
   .hero-stage {
-    left: auto;
-    right: max(-8rem, calc((100vw - 75rem) / 2 - 6rem));
-    top: calc(50% + 1rem);
-    width: min(calc(100svh - 5rem), 56rem);
-    translate: 0 -50%;
-    opacity: 1;
+    width: 100%;
+    max-width: 26rem;
   }
-  .hero-scrim {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-bg) 78%, transparent) 0%,
-        color-mix(in srgb, var(--color-bg) 35%, transparent) 38%,
-        transparent 62%
-      ),
-      linear-gradient(to bottom, transparent 72%, var(--color-bg) 100%);
+  .hero-stage > .hv {
+    opacity: var(--hero-opacity);
   }
 }
-
-/* Rótulos de los nodos: anclados al centro de cada nodo y contra-rotados
-   (misma duración que su órbita, sentido opuesto): el texto queda derecho. */
-.hv-node-anchor {
-  position: absolute;
-  width: 0;
-  height: 0;
+/* La órbita es un <button> nativo sin texto visible: clic o toque pausa y
+   reanuda. Foco visible solo con teclado; cursor de puntero con mouse. */
+.hv-button {
+  display: block;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
-.hv-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-  animation: hv-counter linear infinite;
+.hv-button:focus {
+  outline: none;
 }
-.hv-label > span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  translate: -50% 2.5rem;
-  white-space: nowrap;
-  border: 1px solid var(--color-line);
-  border-radius: 9999px;
-  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
-  padding: 0.3rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-ink);
+.hv-button:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 4px;
 }
-.hv-label--1 {
-  animation-duration: calc(var(--hero-orbit-1) / var(--hero-speed));
-}
-.hv-label--2 {
-  animation-duration: calc(var(--hero-orbit-2) / var(--hero-speed));
-  animation-direction: reverse;
-}
-.hv-label--3 {
-  animation-duration: calc(var(--hero-orbit-3) / var(--hero-speed));
-}
-@keyframes hv-counter {
-  to {
-    transform: rotate(-360deg);
+@media (hover: hover) and (pointer: fine) {
+  .hv-button {
+    cursor: pointer;
   }
 }
 
@@ -851,36 +749,42 @@ html.page-privacy {
   position: absolute;
   inset: 0;
 }
-.hv-parallax {
-  translate: var(--hv-px, 0px) var(--hv-py, 0px);
-  transition: translate 0.8s var(--ease-out-soft);
-}
 .hv-layer > svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Capas animadas. Sin will-change: Chrome las sube a la GPU recién cuando
-   empiezan a animarse, en vez de crearlas todas en plena carga. */
+/* Bucle continuo y suave (solo transform, en la GPU). Arranca solo y no
+   depende del hover. La pausa usa animation-play-state: al reanudar sigue
+   desde la misma posición. */
 .hv-orbit {
   animation: hv-rotate linear infinite;
 }
 .hv-orbit--1 {
-  animation-duration: calc(var(--hero-orbit-1) / var(--hero-speed));
+  animation-duration: var(--hero-orbit-1);
 }
 .hv-orbit--2 {
-  animation-duration: calc(var(--hero-orbit-2) / var(--hero-speed));
+  animation-duration: var(--hero-orbit-2);
   animation-direction: reverse;
 }
 .hv-orbit--3 {
-  animation-duration: calc(var(--hero-orbit-3) / var(--hero-speed));
+  animation-duration: var(--hero-orbit-3);
 }
 .hv-arc {
-  animation: hv-rotate calc(var(--hero-arc) / var(--hero-speed)) linear infinite;
+  animation: hv-rotate var(--hero-arc) linear infinite;
+}
+@keyframes hv-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Pausa: de la persona, pestaña oculta u órbita fuera de pantalla */
+.hv[data-motion='paused'] .hv-anim {
+  animation-play-state: paused;
 }
 
-/* Resplandor central: un div con degradado radial que "respira" */
+/* Resplandor central: un div con degradado radial, fijo */
 .hv-glow {
   position: absolute;
   inset: 31%;
@@ -891,107 +795,12 @@ html.page-privacy {
     color-mix(in srgb, var(--color-accent) 12%, transparent) 45%,
     transparent 70%
   );
-  animation: hv-breathe calc(var(--hero-breathe) / var(--hero-speed)) ease-in-out infinite;
-}
-
-/* Destellos: un "brazo" fijo del centro al nodo; adentro, una pista del
-   mismo largo que se desplaza -100 % (= del nodo al centro). */
-.hv-arm {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  height: 0;
-  transform-origin: 0 0;
-}
-.hv-track {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: hv-spark calc(var(--hero-spark) / var(--hero-speed)) var(--ease-out-soft) infinite;
-}
-.hv-spark {
-  position: absolute;
-  right: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    var(--color-ink) 0 18%,
-    var(--color-accent-strong) 30%,
-    color-mix(in srgb, var(--color-accent) 40%, transparent) 55%,
-    transparent 72%
-  );
-}
-
-@keyframes hv-rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes hv-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(var(--hero-breathe-scale));
-    opacity: 1;
-  }
-}
-@keyframes hv-spark {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-  }
-  70%,
-  100% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-}
-
-/* Pausa: botón, hero fuera de pantalla o pestaña oculta */
-.hv[data-motion='paused'] .hv-anim {
-  animation-play-state: paused;
-}
-.hv[data-motion='paused'] .hv-parallax {
-  translate: 0 0;
-}
-
-/* Móvil: menos elementos en movimiento (sin destellos ni rótulos; el nodo 3
-   quieto). Los servicios ya están en las pastillas del hero. */
-@media (max-width: 47.99rem) {
-  .hv-arm,
-  .hv-node-anchor {
-    display: none;
-  }
-  .hv-orbit--3 {
-    animation: none;
-  }
-}
-
-/* Pausa del hero (criterio 2.2.2). El botón usa sr-only-focusable: oculto a
-   la vista pero alcanzable con Tab y por lectores; aparece al recibir foco.
-   Con mouse, el visual entero es el área de clic: cursor sutil solo en
-   escritorio (en táctiles no se ve nada). */
-@media (hover: hover) and (pointer: fine) {
-  .hv-clickable {
-    cursor: pointer;
-  }
+  opacity: 0.7;
 }
 
 /* Con movimiento reducido: nada se anima ni queda oculto.
-   Excepción: las capas del hero (.hv-anim), que arrancan PAUSADAS por
-   JavaScript y solo se mueven si la persona las activa con el botón. */
+   Excepción: la órbita del hero (.hv-anim), que arranca PAUSADA por
+   JavaScript y solo se mueve si la persona la reanuda tocándola. */
 @media (prefers-reduced-motion: reduce) {
   *:not(.hv-anim),
   *::before,

@@ -113,13 +113,11 @@ try {
   // Versiones web a 2x del tamaño en pantalla, recortadas al contenido.
   //   symbol:     header, hasta 48 px de alto  -> 96 px
   //   horizontal: footer, 80 px de alto        -> 160 px
-  //   vertical:   footer en celular, 160 px    -> 320 px
-  //   signature:  la firma (símbolo) grande en Quiénes somos, 320 px -> 640 px
+  //   vertical:   Quiénes somos, hasta 240 px  -> 480 px (también footer en celular)
   const web = [
     ['symbol', 'symbol', 96],
     ['horizontal', 'horizontal', 160],
-    ['vertical', 'vertical', 320],
-    ['signature', 'symbol', 640],
+    ['vertical', 'vertical', 480],
   ];
   for (const [name, key, h] of web) {
     const { src, box, ratio } = sources[key];

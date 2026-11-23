@@ -68,9 +68,11 @@ export default function Footer({ base = '' }: FooterProps) {
                   </a>
                 </li>
               )}
-              <li>
-                <InstagramSpot className="lg:min-h-9" />
-              </li>
+              {contact.instagramUrl.trim() && (
+                <li>
+                  <InstagramSpot className="lg:min-h-9" />
+                </li>
+              )}
               <li className="flex min-h-11 items-center gap-2 text-muted lg:min-h-9">
                 <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
                 {contact.location}

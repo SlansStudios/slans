@@ -74,7 +74,8 @@ export default function Header() {
           className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1"
           onClick={() => menuOpen && closeMenu(false)}
         >
-          <Logo variant="symbol" height={48} mobileVariant="horizontal" mobileHeight={48} />
+          {/* Escritorio: firma + STUDIO; celular: solo la firma. El alt "SANS Studio" es el nombre del enlace. */}
+          <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:block">

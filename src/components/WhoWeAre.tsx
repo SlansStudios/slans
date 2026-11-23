@@ -23,7 +23,7 @@ export default function WhoWeAre() {
     >
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
-          <h2 id="quienes-somos-title" data-reveal className="max-w-[20ch] text-h2">
+          <h2 id="quienes-somos-title" data-reveal className="text-h2">
             {whoSection.title}
           </h2>
           <div className="mt-8 space-y-5 text-lead text-muted">
@@ -50,7 +50,7 @@ export default function WhoWeAre() {
             <figure className="mb-12 overflow-hidden rounded-lg border border-line">
               <img
                 src={founderPhoto!}
-                alt={hasName ? founderName : 'Fundador de sans'}
+                alt={hasName ? founderName : `Fundador de ${brand.name}`}
                 className="aspect-[4/5] w-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -60,21 +60,18 @@ export default function WhoWeAre() {
             </figure>
           )}
 
-          {/* Firma manuscrita en grande: pieza visual del bloque (decorativa;
-              el nombre ya está en el título). */}
-          <div aria-hidden="true" data-reveal className="who-signature relative flex flex-col items-center py-6 lg:items-start lg:py-0">
+          {/* Logo vertical (firma + SANS STUDIO): nombra la marca en el bloque */}
+          <div data-reveal className="flex justify-center py-4 lg:justify-start lg:py-0">
             <img
-              src={brand.logos.signature.src}
-              alt=""
-              width={brand.logos.signature.width}
-              height={brand.logos.signature.height}
+              src={brand.logos.vertical.src}
+              alt={brand.logoAlt}
+              width={brand.logos.vertical.width}
+              height={brand.logos.vertical.height}
               loading="lazy"
               decoding="async"
-              className="relative h-[clamp(12rem,8rem+18vw,20rem)] w-auto"
+              translate="no"
+              className="h-[clamp(11rem,7rem+12vw,15rem)] w-auto"
             />
-            <span translate="no" className="relative mt-6 font-display text-[clamp(2.5rem,1.8rem+3vw,4rem)] leading-none font-light tracking-[-0.04em] text-ink">
-              {whoSection.signatureName}
-            </span>
           </div>
         </div>
       </div>

@@ -86,25 +86,23 @@ export interface LogoAsset {
 }
 
 export const brand = {
-  /** Nombre visible de la marca (en minúsculas, como el estudio). */
-  name: 'sans',
+  /** Nombre visible y accesible de la marca. */
+  name: 'SANS Studio',
   slogan: 'Web, ecommerce y publicidad. Con identidad propia.',
   footerLine: 'Diseño, comunicación y estrategia.',
   /** Texto alternativo del logo (y texto que se muestra si la imagen no carga). */
-  logoAlt: 'sans',
+  logoAlt: 'SANS Studio',
   /**
    * Variantes del logo. Se generan desde los originales de assets-origen/
    * con `npm run logos`, que imprime las medidas para copiar acá.
-   * - symbol:     la "S." sola (header)
+   * - symbol:     la firma "S." sola (header, junto al nombre en texto)
    * - horizontal: "S." + STUDIO (footer)
-   * - vertical:   "S." + SANS STUDIO (footer en celular; también se usa en og.png)
-   * - signature:  la firma "S." en grande (pieza visual de Quiénes somos)
+   * - vertical:   "S." + SANS STUDIO (Quiénes somos y footer en celular; también en og.png)
    */
   logos: {
     symbol: { src: '/brand/logo-symbol.webp', width: 38, height: 48 },
     horizontal: { src: '/brand/logo-horizontal.webp', width: 146, height: 80 },
-    vertical: { src: '/brand/logo-vertical.webp', width: 131, height: 160 },
-    signature: { src: '/brand/logo-signature.webp', width: 250, height: 320 },
+    vertical: { src: '/brand/logo-vertical.webp', width: 197, height: 240 },
   } satisfies Record<string, LogoAsset>,
 };
 
@@ -135,7 +133,7 @@ export const privacy = {
   /** Ruta de la página. */
   path: '/privacidad/',
   /** Fecha de la última actualización (AAAA-MM-DD). Cambiala cuando edites la política. */
-  lastUpdated: '2026-11-22',
+  lastUpdated: '2026-11-23',
   footerLabel: 'Privacidad',
   /** Línea discreta junto al contacto por WhatsApp (con número configurado). */
   whatsappNote: 'Al continuar se abre WhatsApp. Más información en nuestra',
@@ -193,8 +191,8 @@ export const contact = {
   /** Correo de contacto general (se puede copiar con un clic en Contacto). */
   email: 'Neonstudio@gmail.com',
   /**
-   * URL del perfil de Instagram. Vacío = se muestra "Instagram · próximamente"
-   * sin enlace. Al cargarla, pasa sola a ser un enlace.
+   * URL del perfil de Instagram. Vacío = la fila de Instagram no se muestra
+   * (ni en Contacto ni en el footer). Al cargarla, aparece sola como enlace.
    */
   instagramUrl: '',
   location: 'La Plata, Argentina',
@@ -205,7 +203,6 @@ export const contact = {
     copied: 'Copiado',
     social: 'Redes',
     instagram: 'Instagram',
-    instagramSoon: 'próximamente',
     location: 'Ubicación',
   },
   /** Aviso que se usa solo si whatsappNumber vuelve a quedar vacío. */
@@ -234,9 +231,9 @@ export const projects: Project[] = [];
 /* ------------------------------------------------------------------ */
 
 export const seo = {
-  title: 'sans | Web, ecommerce y publicidad. Con identidad propia.',
+  title: 'SANS Studio',
   description:
-    'Web, ecommerce y publicidad con identidad propia. Creamos experiencias digitales que combinan diseño, estrategia y crecimiento para tu negocio.',
+    'Web, ecommerce y publicidad con identidad propia. Creamos landing pages, tiendas Shopify y campañas Meta para tu negocio.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -272,19 +269,16 @@ export const skipLinkLabel = 'Saltar al contenido';
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  eyebrow: 'Estudio digital independiente',
   /** El título se arma como: titleStart + titleAccent (en violeta de marca). */
   titleStart: 'Web, ecommerce y publicidad.',
   titleAccent: 'Con identidad propia.',
-  subtitle:
-    'Creamos experiencias digitales que combinan diseño, estrategia y crecimiento para tu negocio.',
+  subtitle: 'Creamos landing pages, tiendas Shopify y campañas Meta para tu negocio.',
   /** Abre WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
   secondaryCta: 'Ver servicios',
-  /** Nombre accesible de la lista de pastillas (enlaces a cada servicio). */
-  pillsLabel: 'Servicios',
-  /** Aviso de accesibilidad sobre la animación, junto al hero. */
-  motionNote: 'La animación se puede pausar tocándola o con la tecla Escape.',
+  /** Nombre accesible de la órbita, que es un botón (cambia según el estado). */
+  pauseLabel: 'Pausar animación',
+  resumeLabel: 'Reanudar animación',
 };
 
 /* ------------------------------------------------------------------ */
@@ -293,15 +287,9 @@ export const hero = {
 
 export const servicesSection = {
   title: 'Soluciones digitales que impulsan ideas.',
-  intro:
-    'Cada proyecto necesita algo distinto. En sans combinamos creatividad, tecnología y estrategia para encontrar el camino adecuado para tu marca.',
+  intro: 'Podés contratar cada servicio por separado o combinarlos.',
   includesLabel: 'Qué recibís',
   audienceLabel: 'Para quién es',
-  deliveryLabel: 'Entrega orientativa',
-  delivery: 'en general una semana o menos, según el plan.',
-  priceLabel: 'Precio',
-  customPrice: 'presupuesto a medida.',
-  note: 'El alcance definitivo de cada proyecto se define en conjunto con cada cliente.',
   /** Franja de compromisos debajo de las tarjetas. Solo estos dos. */
   commitmentsLabel: 'Nuestros compromisos',
   commitments: ['Respondemos todos los días.', 'Ajustes sin compromiso.'],
@@ -312,11 +300,10 @@ export const services: Service[] = [
     id: 'web',
     number: '01',
     title: 'Web',
-    description:
-      'Landing pages y sitios web modernos, personalizados y adaptados a todos los dispositivos, que presentan tu marca con claridad.',
+    description: 'Landing pages y sitios web que presentan tu marca con claridad.',
     includes: [
-      'Landing page o sitio web personalizado, con secciones adaptadas a tu negocio.',
-      'Diseño responsive: se ve bien en celulares, tablets y computadoras.',
+      'Secciones y diseño pensados para tu negocio.',
+      'Se ve bien en celulares, tablets y computadoras.',
       'Botón de contacto directo para que te escriban.',
     ],
     audience: 'Emprendedores y profesionales que necesitan comenzar a construir su presencia digital.',
@@ -329,10 +316,9 @@ export const services: Service[] = [
     id: 'ecommerce',
     number: '02',
     title: 'Ecommerce',
-    description:
-      'Tiendas online con Shopify para mostrar tus productos, construir tu identidad comercial y empezar a vender por internet.',
+    description: 'Tiendas en Shopify para mostrar tus productos y empezar a vender por internet.',
     includes: [
-      'Tienda en Shopify con personalización visual.',
+      'Personalización visual de la tienda.',
       'Categorías y productos organizados, adaptada a celulares.',
       'Configuración inicial según el alcance acordado.',
     ],
@@ -346,10 +332,9 @@ export const services: Service[] = [
     id: 'publicidad',
     number: '03',
     title: 'Publicidad',
-    description:
-      'Campañas en Meta para conectar tu negocio con su audiencia y potenciar su presencia en Instagram y Facebook.',
+    description: 'Campañas en Meta Ads para llegar a tu audiencia.',
     includes: [
-      'Análisis inicial del negocio y propuesta de campañas en Meta Ads.',
+      'Análisis inicial del negocio y propuesta de campañas.',
       'Definición de públicos y configuración de las campañas.',
       'Seguimiento según el servicio contratado.',
     ],
@@ -366,10 +351,9 @@ export const services: Service[] = [
 /* ------------------------------------------------------------------ */
 
 export const whoSection = {
-  title: 'sans, un estudio independiente de La Plata.',
+  title: 'Quiénes somos',
   paragraphs: [
-    'Trabajamos con emprendedores, profesionales y negocios que quieren construir su presencia en internet con claridad, criterio y una identidad propia.',
-    'Si tenés un proyecto o una idea, o querés colaborar con sans, escribinos y lo conversamos.',
+    'Somos un estudio digital independiente con base en La Plata. Trabajamos con emprendedores y negocios. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
   ],
   cta: 'Contanos tu idea',
   whatsappMessage: 'Hola, quiero contarles una idea.',
@@ -391,8 +375,6 @@ export const whoSection = {
       icon: 'estrategia',
     },
   ] as Pillar[],
-  /** Nombre que acompaña a la firma grande. */
-  signatureName: 'sans',
 };
 
 /* ------------------------------------------------------------------ */
@@ -457,17 +439,12 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Trabajan con emprendimientos pequeños?',
     answer:
-      'Sí. sans está pensado tanto para quienes están dando sus primeros pasos como para negocios que buscan seguir creciendo.',
+      'Sí. SANS Studio está pensado tanto para quienes están dando sus primeros pasos como para negocios que buscan seguir creciendo.',
   },
   {
     question: '¿Cuánto cuesta desarrollar una web o una tienda?',
     answer:
-      'Intentamos ajustarnos a cada cliente. Contanos qué necesitás y armamos una propuesta a tu medida.',
-  },
-  {
-    question: '¿Acompañan a quienes quieren empezar como freelancers?',
-    answer:
-      'Sí. Podemos ayudarte a ordenar tu propuesta, armar tu presencia online y pensar cómo presentarte. Los clientes y los ingresos dependen de muchos factores, así que no los prometemos: lo que sí ofrecemos es acompañarte en el proceso.',
+      'Depende del alcance. Intentamos ajustarnos a cada cliente: contanos qué necesitás y armamos una propuesta a tu medida, con el alcance definido en conjunto.',
   },
   {
     question: '¿Cómo puedo solicitar un presupuesto?',
@@ -482,7 +459,7 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Cuánto demora un proyecto?',
     answer:
-      'Depende del plan, pero en general es una semana o menos.',
+      'Depende del alcance de cada proyecto. El plazo lo acordamos con vos junto con la propuesta, antes de empezar.',
   },
 ];
 
@@ -492,9 +469,8 @@ export const faqs: FaqItem[] = [
 
 export const contactSection = {
   title: 'Un buen proyecto empieza con una conversación.',
-  text: 'Contanos qué tenés en mente. En sans te ayudamos a encontrar el siguiente paso para tu negocio.',
+  text: 'Contanos qué tenés en mente y te ayudamos a encontrar el siguiente paso para tu negocio.',
   cta: 'Hablemos por WhatsApp',
-  note: 'Sin formularios complicados. Una conversación directa para empezar.',
 };
 
 /* ------------------------------------------------------------------ */

@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <header className="border-b border-line">
         <div className="container-site flex h-(--header-h) items-center justify-between gap-6">
           <a href="/" className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1">
-            <Logo variant="symbol" height={48} mobileVariant="horizontal" mobileHeight={48} />
+            <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
           </a>
           <a
             href="/"

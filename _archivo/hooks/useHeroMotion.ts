@@ -19,8 +19,7 @@ function readStored(): 'paused' | 'playing' | null {
  * - Con prefers-reduced-motion arranca pausado (salvo que la persona lo
  *   haya activado antes a propósito).
  * - Se pausa solo si el hero sale de pantalla o la pestaña queda oculta.
- * - Respuesta leve al puntero (parallax mínimo): solo con mouse, sin
- *   "reducir movimiento" y si --hero-parallax no es 0 (data-fx="bajo" lo apaga).
+ * En celular y tablet el visual es estático por CSS (sin animación).
  */
 export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
   const [userPaused, setUserPaused] = useState<boolean>(() => {
@@ -97,49 +96,6 @@ export function useHeroMotion(rootRef: RefObject<HTMLElement | null>) {
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
-
-  // Respuesta al puntero: solo mouse, sin movimiento reducido y mientras corre.
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || !running) return;
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!fine.matches || reduced.matches) return;
-    // Interruptor de efectos: con --hero-parallax en 0 (nivel "bajo") no hay respuesta al puntero.
-    if (!parseFloat(getComputedStyle(el).getPropertyValue('--hero-parallax'))) return;
-
-    const section = el.closest('section') ?? el;
-    let frame = 0;
-    let nx = 0;
-    let ny = 0;
-    const apply = () => {
-      frame = 0;
-      el.style.setProperty('--hv-px', `calc(var(--hero-parallax) * ${nx.toFixed(3)})`);
-      el.style.setProperty('--hv-py', `calc(var(--hero-parallax) * ${ny.toFixed(3)})`);
-    };
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      const r = el.getBoundingClientRect();
-      // -1..1 según la distancia del puntero al centro del visual
-      nx = Math.max(-1, Math.min(1, (event.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-      ny = Math.max(-1, Math.min(1, (event.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-    const onLeave = () => {
-      nx = 0;
-      ny = 0;
-      if (!frame) frame = requestAnimationFrame(apply);
-    };
-    section.addEventListener('pointermove', onMove as EventListener, { passive: true });
-    section.addEventListener('pointerleave', onLeave);
-    return () => {
-      section.removeEventListener('pointermove', onMove as EventListener);
-      section.removeEventListener('pointerleave', onLeave);
-      if (frame) cancelAnimationFrame(frame);
-      el.style.removeProperty('--hv-px');
-      el.style.removeProperty('--hv-py');
-    };
-  }, [rootRef, running]);
 
   return { userPaused, running, toggle };
 }
