@@ -1,5 +1,5 @@
-import { Check, CodeXml, Megaphone, Store, type LucideIcon } from 'lucide-react';
-import { services, servicesSection, type IconName } from '../config/site';
+import { Check, CodeXml, Compass, Cpu, Megaphone, MessagesSquare, Store, type LucideIcon } from 'lucide-react';
+import { services, servicesSection, type IconName, type PillarIcon } from '../config/site';
 import { revealStep } from '../lib/style';
 import Section, { SectionHeader } from './ui/Section';
 import WhatsAppButton from './ui/WhatsAppButton';
@@ -10,16 +10,23 @@ const icons: Record<IconName, LucideIcon> = {
   megaphone: Megaphone,
 };
 
+const pillarIcons: Record<PillarIcon, LucideIcon> = {
+  tecnologia: Cpu,
+  comunicacion: MessagesSquare,
+  estrategia: Compass,
+};
+
 /**
  * Servicios: tres tarjetas con una línea de descripción, qué recibís, para
  * quién es y un CTA propio a WhatsApp con su mensaje. Plazos y presupuesto
- * se responden en las preguntas frecuentes. Debajo, la franja de compromisos.
+ * se responden en las preguntas frecuentes. Debajo, los tres pilares
+ * (Tecnología, Comunicación, Estrategia), que reemplazan a la franja de compromisos.
  */
 export default function Services() {
   const s = servicesSection;
 
   return (
-    <Section id="servicios" labelledBy="servicios-title">
+    <Section id="servicios" labelledBy="servicios-title" divider>
       <SectionHeader id="servicios-title" title={s.title} intro={s.intro} layout="split" />
 
       <ul className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-3">
@@ -82,16 +89,32 @@ export default function Services() {
         })}
       </ul>
 
-      {/* Franja de compromisos (solo los dos confirmados) */}
-      <div data-reveal className="mt-12 rounded-lg border border-line px-6 py-6 sm:px-9">
-        <h3 className="sr-only">{s.commitmentsLabel}</h3>
-        <ul className="flex flex-col gap-4 sm:flex-row sm:gap-12">
-          {s.commitments.map((item) => (
-            <li key={item} className="flex items-center gap-3 font-display text-[1.125rem] font-bold tracking-[-0.01em] text-ink">
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-accent" />
-              {item}
-            </li>
-          ))}
+      {/* Pilares: cómo pensamos cada proyecto */}
+      <div className="mt-16 lg:mt-20">
+        <h3 className="eyebrow text-muted">{s.pillarsTitle}</h3>
+        <ul className="mt-5 grid border-t border-line md:grid-cols-3 md:gap-8">
+          {s.pillars.map((pillar, index) => {
+            const Icon = pillarIcons[pillar.icon];
+            return (
+              <li
+                key={pillar.title}
+                data-reveal
+                style={revealStep(index)}
+                className="group flex items-start gap-5 border-b border-line py-6 md:flex-col md:gap-4 md:border-b-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-accent transition-colors duration-300 group-hover:border-accent"
+                >
+                  <Icon className="size-5" strokeWidth={1.5} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[1.25rem] leading-snug font-bold tracking-[-0.015em]">{pillar.title}</p>
+                  <p className="mt-1.5 text-muted">{pillar.description}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </Section>

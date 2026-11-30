@@ -1,41 +1,34 @@
 import { MapPin } from 'lucide-react';
-import { contact, contactSection } from '../config/site';
+import { contact, contactSection, hero } from '../config/site';
+import { useMotion } from '../lib/motion';
 import { revealStep } from '../lib/style';
+import ContactOrbit from './ContactOrbit';
 import CopyEmail from './ui/CopyEmail';
 import InstagramSpot from './ui/InstagramSpot';
 import PrivacyNote from './ui/PrivacyNote';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 export default function Contact() {
+  // Mismo estado global que el hero: pausar acá o allá pausa toda la página.
+  const { userPaused, still, toggle } = useMotion();
+
   return (
     <section id="contacto" aria-labelledby="contacto-title" data-inview="" className="relative overflow-hidden">
       <div className="container-site">
         <div className="contact-panel relative isolate overflow-hidden rounded-lg border border-line bg-surface px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-28">
-          {/* Protagonista de la sección: resplandor que respira (desde 768 px) */}
+          {/* Resplandor que respira (--fx-orbit-glow-duration), en todos los anchos */}
           <div
             aria-hidden="true"
-            className="fx-ambient fx-ambient--breathe fx-ambient-glow -top-48 -right-40 size-[30rem] md:size-[38rem]"
+            className="contact-glow fx-ambient fx-ambient--breathe fx-ambient-glow -top-48 -right-40 size-[30rem] md:size-[38rem]"
           />
-          {/* Móvil: filete superior violeta que se desvanece (los arcos taparían el texto) */}
+          {/* Móvil: filete superior violeta que se desvanece */}
           <span
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-accent via-accent/40 to-transparent md:hidden"
           />
 
-          {/* Escritorio y tablet: arcos decorativos a la derecha, fuera del bloque de texto */}
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 600 600"
-            data-reveal
-            className="contact-arcs pointer-events-none absolute -z-10 hidden opacity-90 md:-right-[26rem] md:-bottom-72 md:block md:w-[36rem] lg:-right-20 lg:-bottom-40 lg:w-[40rem]"
-          >
-            <circle cx="300" cy="300" r="290" fill="none" className="stroke-line" />
-            <circle cx="300" cy="300" r="220" fill="none" className="stroke-line" strokeDasharray="2 8" />
-            <path d="M 10 300 A 290 290 0 0 1 300 10" fill="none" className="stroke-accent" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M 80 300 A 220 220 0 0 1 145 145" fill="none" className="stroke-accent-strong" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="300" cy="10" r="5" className="fill-accent" />
-          </svg>
+          {/* Órbita decorativa, detrás del texto y fuera de su recorrido (ver ContactOrbit) */}
+          <ContactOrbit />
 
           <div className="max-w-3xl">
             <h2 id="contacto-title" data-reveal className="max-w-[16ch] text-h2">
@@ -77,6 +70,20 @@ export default function Contact() {
               </div>
             </dl>
           </div>
+
+          {/* Pausa del movimiento (oculta hasta recibir el foco, como en el hero) */}
+          {!still && (
+            <div className="contact-pause">
+              <button
+                type="button"
+                onClick={toggle}
+                aria-pressed={userPaused}
+                className="sr-only-focusable inline-flex min-h-11 items-center rounded-md border border-line bg-bg px-4 text-[0.875rem] font-semibold text-ink"
+              >
+                {userPaused ? hero.resumeLabel : hero.pauseLabel}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

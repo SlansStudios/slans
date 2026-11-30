@@ -1,5 +1,5 @@
 /**
- * SANS Studio — configuración central.
+ * Slans Studio — configuración central (el nombre se define en brand.name).
  *
  * Todo el contenido editable de la landing vive en este archivo:
  * textos, servicios, proceso, preguntas frecuentes, contacto e identidad.
@@ -80,29 +80,42 @@ export interface Project {
 export interface LogoAsset {
   /** Ruta dentro de /public. */
   src: string;
+  /** Opcional: versión al doble de resolución (srcset 2x). Sin ella, `src` ya viene al doble. */
+  src2x?: string;
   /** Medidas en pantalla (1x). El archivo tiene el doble para pantallas nítidas. */
   width: number;
   height: number;
 }
 
 export const brand = {
-  /** Nombre visible y accesible de la marca. */
-  name: 'SANS Studio',
+  /**
+   * NOMBRE DE LA MARCA: único lugar donde se escribe. Lo leen la página, el
+   * <title> y las etiquetas para compartir de index.html y privacidad/, y el
+   * manifest (vite.config.ts los completa al compilar).
+   */
+  name: 'Slans Studio',
+  /** Versión corta (íconos de la pantalla de inicio del celular). */
+  shortName: 'Slans',
   slogan: 'Web, ecommerce y publicidad. Con identidad propia.',
   footerLine: 'Diseño, comunicación y estrategia.',
   /** Texto alternativo del logo (y texto que se muestra si la imagen no carga). */
-  logoAlt: 'SANS Studio',
+  get logoAlt() {
+    return this.name;
+  },
   /**
    * Variantes del logo. Se generan desde los originales de assets-origen/
    * con `npm run logos`, que imprime las medidas para copiar acá.
-   * - symbol:     la firma "S." sola (header, junto al nombre en texto)
-   * - horizontal: "S." + STUDIO (footer)
-   * - vertical:   "S." + SANS STUDIO (Quiénes somos y footer en celular; también en og.png)
+   * Para cambiar un logo: reemplazá su PNG en assets-origen/ (mismo nombre)
+   * y corré `npm run logos`; las rutas de acá no cambian.
+   * - symbol:     la firma "S." sola (header en celular)        ← logo.png
+   * - horizontal: "S." + STUDIO (header y footer en escritorio)  ← logohorizontal.png
+   * - vertical:   "S." + SLANS STUDIO (Quiénes somos, footer en celular y og.png) ← logovertical.png
+   *   (src2x: versión para pantallas de alta densidad)
    */
   logos: {
     symbol: { src: '/brand/logo-symbol.webp', width: 38, height: 48 },
     horizontal: { src: '/brand/logo-horizontal.webp', width: 146, height: 80 },
-    vertical: { src: '/brand/logo-vertical.webp', width: 197, height: 240 },
+    vertical: { src: '/brand/logo-vertical.webp', src2x: '/brand/logo-vertical@2x.webp', width: 200, height: 240 },
   } satisfies Record<string, LogoAsset>,
 };
 
@@ -122,7 +135,7 @@ export const legal = {
   /** Domicilio. Por ahora solo la localidad (sin calle). */
   address: 'La Plata, Argentina',
   /** Correo de contacto para consultas de privacidad. */
-  email: 'neoncontact@gmail.com',
+  email: 'slanscontacto@gmail.com',
   /** Localidad que se muestra en la página y en la política. */
   location: 'La Plata, Argentina',
   /** Proveedor de hosting (p. ej. 'Netlify'). Vacío = texto general sin nombrar a nadie. */
@@ -189,7 +202,7 @@ export const contact = {
   /** Mensaje inicial general de WhatsApp. Cada servicio tiene el suyo (services[].whatsappMessage). */
   defaultMessage: 'Hola, quiero consultar por un proyecto.',
   /** Correo de contacto general (se puede copiar con un clic en Contacto). */
-  email: 'Neonstudio@gmail.com',
+  email: 'slanscontacto@gmail.com',
   /**
    * URL del perfil de Instagram. Vacío = la fila de Instagram no se muestra
    * (ni en Contacto ni en el footer). Al cargarla, aparece sola como enlace.
@@ -231,9 +244,21 @@ export const projects: Project[] = [];
 /* ------------------------------------------------------------------ */
 
 export const seo = {
-  title: 'SANS Studio',
+  title: `${brand.name} | Más allá de lo digital`,
   description:
     'Web, ecommerce y publicidad con identidad propia. Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio.',
+};
+
+/**
+ * Las dos vistas de la página (ruteo por hash, ver src/lib/route.ts):
+ * - Inicio (#/): solo el banner.
+ * - Sitio (#/sitio): Quiénes somos, Servicios, Proceso, Preguntas y Contacto.
+ *   Cada sección tiene su enlace directo: #/sitio/servicios, #/sitio/contacto…
+ * title: lo que muestra la pestaña del navegador en cada vista.
+ */
+export const views = {
+  inicio: { title: seo.title },
+  sitio: { title: `Quiénes somos y servicios | ${brand.name}` },
 };
 
 /* ------------------------------------------------------------------ */
@@ -246,9 +271,9 @@ export const seo = {
  * Proyectos se suma solo cuando showProjects está activo.
  */
 export const nav: NavItem[] = [
+  { label: 'Quiénes somos', target: 'quienes-somos' },
   { label: 'Servicios', target: 'servicios' },
   { label: 'Proceso', target: 'proceso' },
-  { label: 'Quiénes somos', target: 'quienes-somos' },
   ...(showProjects && projects.length > 0 ? [{ label: 'Proyectos', target: 'proyectos' }] : []),
   { label: 'Preguntas', target: 'preguntas' },
   { label: 'Contacto', target: 'contacto' },
@@ -270,16 +295,17 @@ export const skipLinkLabel = 'Saltar al contenido';
 
 export const hero = {
   /** El título se arma como: titleStart + titleAccent (en violeta de marca). */
-  titleStart: 'Web, ecommerce y publicidad.',
+  titleStart: 'Tu web, ecommerce y publicidad',
   titleAccent: 'Con identidad propia.',
   subtitle: 'Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio.',
-  /** Etiqueta chica, arriba y centrada. */
-  eyebrow: 'SANS STUDIO',
+  /** Etiqueta chica, arriba y centrada. Se escribe normal: las mayúsculas las pone el CSS (.hero-eyebrow). */
+  eyebrow: brand.name,
   /** Nombre accesible de la firma 3D (role="img"). */
-  signatureLabel: 'Firma de SANS Studio',
-  /** SIN USO: el banner quedó solo con "Ver servicios". Si vuelve, abría WhatsApp con contact.defaultMessage. */
+  signatureLabel: `Firma de ${brand.name}`,
+  /** SIN USO: el banner quedó solo con "Información y servicios". Si vuelve, abría WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
-  secondaryCta: 'Ver servicios',
+  /** Botón del Inicio: lleva al resto del sitio (#/sitio), que empieza en Quiénes somos. */
+  secondaryCta: 'Información y servicios',
   /** Botón de pausa de la firma (oculto hasta recibir el foco; Escape también pausa). */
   pauseLabel: 'Pausar animación',
   resumeLabel: 'Reanudar animación',
@@ -294,9 +320,29 @@ export const servicesSection = {
   intro: 'Podés contratar cada servicio por separado o combinarlos.',
   includesLabel: 'Qué recibís',
   audienceLabel: 'Para quién es',
-  /** Franja de compromisos debajo de las tarjetas. Solo estos dos. */
+  /** Debajo de las tarjetas: los tres pilares (reemplazan a la franja de compromisos). */
+  pillarsTitle: 'Cómo pensamos cada proyecto',
+  pillars: [
+    {
+      title: 'Tecnología',
+      description: 'Sitios y tiendas que funcionan bien en cualquier pantalla y son fáciles de mantener.',
+      icon: 'tecnologia',
+    },
+    {
+      title: 'Comunicación',
+      description: 'Mensajes claros que cuentan qué hacés y para quién, con una identidad coherente.',
+      icon: 'comunicacion',
+    },
+    {
+      title: 'Estrategia',
+      description: 'Objetivos definidos antes de diseñar, para que cada decisión tenga un porqué.',
+      icon: 'estrategia',
+    },
+  ] as Pillar[],
+  /* SIN USO: la franja de compromisos se reemplazó por los pilares.
   commitmentsLabel: 'Nuestros compromisos',
   commitments: ['Respondemos todos los días.', 'Ajustes sin compromiso.'],
+  */
 };
 
 export const services: Service[] = [
@@ -361,24 +407,38 @@ export const whoSection = {
   ],
   cta: 'Contanos tu idea',
   whatsappMessage: 'Hola, quiero contarles una idea.',
-  pillarsTitle: 'Cómo pensamos cada proyecto',
-  pillars: [
-    {
-      title: 'Tecnología',
-      description: 'Sitios y tiendas que funcionan bien en cualquier pantalla y son fáciles de mantener.',
-      icon: 'tecnologia',
-    },
-    {
-      title: 'Comunicación',
-      description: 'Mensajes claros que cuentan qué hacés y para quién, con una identidad coherente.',
-      icon: 'comunicacion',
-    },
-    {
-      title: 'Estrategia',
-      description: 'Objetivos definidos antes de diseñar, para que cada decisión tenga un porqué.',
-      icon: 'estrategia',
-    },
-  ] as Pillar[],
+  /*
+   * PÁRRAFOS SOBRE FREELANCERS (en pausa, no se muestran). Para retomarlos,
+   * descomentá y agregalos a `paragraphs`. Ya están sin "reclutar", sin
+   * promesas y sin credenciales:
+   *
+   * 'También acompañamos a quienes están por dar el primer paso: personas que quieren lanzarse como freelancers, mostrar lo que hacen y ordenar su propuesta antes de salir a ofrecerla.',
+   * 'Si tenés un proyecto o una idea, o querés colaborar con el estudio, escribinos y lo conversamos.',
+   */
+
+  /**
+   * Video "así funciona el estudio" (a la derecha del texto, 16:9).
+   * Mientras `src` esté vacío se muestra un marcador "Próximamente".
+   * Para activarlo: copiá los archivos a public/video/ y completá las rutas
+   * (empiezan con "/", p. ej. '/video/estudio.mp4'). No hace falta tocar código.
+   */
+  video: {
+    /** Archivo principal (mp4 H.264 recomendado). */
+    src: '',
+    /** Alternativa opcional (webm); vacío si no hay. */
+    srcWebm: '',
+    /** Imagen que se ve antes de reproducir (jpg o webp, 16:9). */
+    poster: '',
+    /** Subtítulos WebVTT opcionales, p. ej. '/video/estudio.es.vtt'. */
+    captions: '',
+    captionsLabel: 'Español',
+    /** Texto completo del video. Si está vacío, no aparece "Leer transcripción". */
+    transcript: '',
+    /** Nombre accesible del video y texto del marcador. */
+    title: `Así funciona ${brand.name}`,
+    placeholder: `Próximamente: así funciona ${brand.name}`,
+    transcriptLabel: 'Leer transcripción',
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -443,7 +503,7 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Trabajan con emprendimientos pequeños?',
     answer:
-      'Sí. SANS Studio está pensado tanto para quienes están dando sus primeros pasos como para negocios que buscan seguir creciendo.',
+      `Sí. ${brand.name} está pensado tanto para quienes están dando sus primeros pasos como para negocios que buscan seguir creciendo.`,
   },
   {
     question: '¿Cuánto cuesta desarrollar una web o una tienda?',

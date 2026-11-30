@@ -1,19 +1,19 @@
 import { cssVar } from '../lib/style';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { headerCta, headerCtaStyle, nav } from '../config/site';
+import { brand, headerCta, headerCtaStyle, nav } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { inicioHref, sitioHref } from '../lib/route';
 import Logo from './Logo';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const navIds = nav.map((item) => item.target);
 
-export default function Header() {
+/** Header del sitio (#/sitio). En el Inicio no hay header: el banner va solo. */
+export default function Header({ className = '' }: { className?: string }) {
   const [scrolled, setScrolled] = useState(false);
-  // Mientras el hero (#inicio) está en pantalla, el header queda oculto.
-  const [overHero, setOverHero] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -26,23 +26,6 @@ export default function Header() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // El header aparece recién cuando el hero terminó de salir por arriba
-  // (su borde inferior pasa por debajo del alto del header).
-  useEffect(() => {
-    const heroEl = document.getElementById('inicio');
-    if (!heroEl || !('IntersectionObserver' in window)) {
-      setOverHero(false);
-      return;
-    }
-    const headerH = headerRef.current?.offsetHeight ?? 72;
-    const io = new IntersectionObserver(([entry]) => setOverHero(entry.isIntersecting), {
-      rootMargin: `-${headerH}px 0px 0px 0px`,
-      threshold: 0,
-    });
-    io.observe(heroEl);
-    return () => io.disconnect();
   }, []);
 
   const closeMenu = useCallback((returnFocus: boolean) => {
@@ -81,7 +64,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`site-header fixed inset-x-0 top-0 z-50 ${overHero && !menuOpen ? 'is-hidden' : ''}`}
+      className={`site-header fixed inset-x-0 top-0 z-50 ${className}`}
     >
       {/* Fondo separado: el blur no puede estar en <header> porque
           convertiría al panel fijo del menú en hijo de un bloque contenedor. */}
@@ -92,11 +75,12 @@ export default function Header() {
 
       <div className="container-site flex h-(--header-h) items-center justify-between gap-6">
         <a
-          href="#inicio"
+          href={inicioHref}
+          aria-label={`${brand.name}, ir al inicio`}
           className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1"
           onClick={() => menuOpen && closeMenu(false)}
         >
-          {/* Escritorio: firma + STUDIO; celular: solo la firma. El alt "SANS Studio" es el nombre del enlace. */}
+          {/* Escritorio: firma + STUDIO; celular: solo la firma. Lleva al Inicio (#/). */}
           <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
         </a>
 
@@ -105,7 +89,7 @@ export default function Header() {
             {nav.map((item) => (
               <li key={item.target}>
                 <a
-                  href={`#${item.target}`}
+                  href={sitioHref(item.target)}
                   aria-current={activeId === item.target ? 'location' : undefined}
                   className="nav-link relative inline-flex min-h-11 items-center rounded-md px-3 text-[0.875rem] font-semibold text-muted hover:text-ink aria-[current=location]:text-ink"
                 >
@@ -157,7 +141,7 @@ export default function Header() {
             {nav.map((item, index) => (
               <li key={item.target} className="mobile-menu__item border-b border-line" style={cssVar('--i', index)}>
                 <a
-                  href={`#${item.target}`}
+                  href={sitioHref(item.target)}
                   onClick={() => closeMenu(false)}
                   className="flex min-h-16 items-center justify-between font-display text-[1.625rem] font-bold tracking-[-0.02em] text-ink transition-colors hover:text-accent"
                 >

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { brand } from '../config/site';
+import { brand, type LogoAsset } from '../config/site';
 
 export type LogoVariant = keyof typeof brand.logos;
 
@@ -21,13 +21,15 @@ interface LogoProps {
 const DESKTOP_MEDIA = '(min-width: 48rem)';
 
 function size(variant: LogoVariant, height?: number) {
-  const a = brand.logos[variant];
+  const a: LogoAsset = brand.logos[variant];
   const h = height ?? a.height;
-  return { src: a.src, w: Math.round((a.width / a.height) * h), h };
+  // Con versión 2x: el navegador elige según la densidad de la pantalla.
+  const srcSet = a.src2x ? `${a.src} 1x, ${a.src2x} 2x` : a.src;
+  return { src: a.src, srcSet, w: Math.round((a.width / a.height) * h), h };
 }
 
 /**
- * Logo de SANS Studio: único lugar donde se define.
+ * Logo de la marca (brand.name): único lugar donde se define.
  * Rutas y medidas en `brand.logos` (src/config/site.ts).
  * Con `mobileVariant`, un <picture> sirve una imagen distinta en celular y el
  * navegador descarga solo la que corresponde a su ancho.
@@ -56,6 +58,7 @@ export default function Logo({ variant = 'symbol', height, mobileVariant, mobile
     return (
       <img
         src={desktop.src}
+        srcSet={desktop.srcSet}
         alt={alt}
         width={desktop.w}
         height={desktop.h}
@@ -81,9 +84,10 @@ export default function Logo({ variant = 'symbol', height, mobileVariant, mobile
     // block (no "contents"): conserva la misma línea base que un <img> suelto
     // dentro de los enlaces inline-flex; con "contents" el footer se corría 7 px.
     <picture className="block shrink-0">
-      <source media={DESKTOP_MEDIA} srcSet={desktop.src} width={desktop.w} height={desktop.h} />
+      <source media={DESKTOP_MEDIA} srcSet={desktop.srcSet} width={desktop.w} height={desktop.h} />
       <img
         src={mobile.src}
+        srcSet={mobile.srcSet}
         alt={alt}
         width={mobile.w}
         height={mobile.h}

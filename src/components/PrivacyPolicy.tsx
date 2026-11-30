@@ -4,7 +4,7 @@ import { hasWhatsapp } from '../lib/whatsapp';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
- * Política de privacidad de SANS Studio.
+ * Política de privacidad de la marca (brand.name).
  * Refleja lo que el sitio hace realmente (auditado): sin formularios, sin
  * cookies, sin analítica ni recursos de terceros, sin almacenamiento local;
  * contacto solo por WhatsApp.

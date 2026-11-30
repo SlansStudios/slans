@@ -3,6 +3,9 @@
  * originales en assets-origen/ (logo.png, logohorizontal.png, logovertical.png).
  *
  * Uso:  npm run logos
+ *       npm run logos -- --only=vertical,og   (solo esas salidas: symbol,
+ *       horizontal, vertical, icons, og). Los originales nunca se modifican:
+ *       se leen y se procesan en memoria.
  *
  * Procesa las imágenes dentro de Chrome (canvas), con el playwright-core que
  * trae el playwright-cli global: no agrega dependencias al proyecto.
@@ -42,6 +45,12 @@ function loadChromium() {
   }
   throw new Error('No encontré playwright-core. Instalá: npm install -g @playwright/cli');
 }
+
+// --only=a,b: limitar las salidas (por defecto, todas)
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const ONLY = onlyArg ? new Set(onlyArg.slice(7).split(',')) : null;
+const want = (k) => !ONLY || ONLY.has(k);
+const MAX_LOGO_BYTES = 40 * 1024;
 
 const dataUrl = (file) => `data:image/png;base64,${readFileSync(path.join(SRC, file)).toString('base64')}`;
 
@@ -103,31 +112,43 @@ try {
 
   // Medir cada original (una imagen por vez: la máquina tiene poca memoria).
   const sources = {};
+  const needs = { symbol: want('symbol') || want('icons'), horizontal: want('horizontal'), vertical: want('vertical') || want('og') };
   for (const [key, file] of [['symbol', 'logo.png'], ['horizontal', 'logohorizontal.png'], ['vertical', 'logovertical.png']]) {
+    if (!needs[key]) continue;
     const src = dataUrl(file);
     const box = await page.evaluate(async (s) => bbox(await loadImg(s)), src);
     if (box.cornerAlpha !== 0) console.warn(`Aviso: ${file} no parece tener fondo transparente (alfa en la esquina = ${box.cornerAlpha}).`);
     sources[key] = { src, box, ratio: box.sw / box.sh };
   }
 
-  // Versiones web a 2x del tamaño en pantalla, recortadas al contenido.
-  //   symbol:     header, hasta 48 px de alto  -> 96 px
-  //   horizontal: footer, 80 px de alto        -> 160 px
-  //   vertical:   Quiénes somos, hasta 240 px  -> 480 px (también footer en celular)
+  // Versiones web recortadas al contenido.
+  //   symbol:     header, hasta 48 px de alto  -> un archivo a 2x (96 px)
+  //   horizontal: footer, 80 px de alto        -> un archivo a 2x (160 px)
+  //   vertical:   Quiénes somos, hasta 240 px  -> 1x (240 px) y @2x (480 px), con srcset
+  //               (también footer en celular y og.png)
+  // [nombre, alto del primer archivo, [[sufijo, multiplicador], ...]]
   const web = [
-    ['symbol', 'symbol', 96],
-    ['horizontal', 'horizontal', 160],
-    ['vertical', 'vertical', 480],
+    ['symbol', 96, [['', 1]]],
+    ['horizontal', 160, [['', 1]]],
+    ['vertical', 240, [['', 1], ['@2x', 2]]],
   ];
-  for (const [name, key, h] of web) {
-    const { src, box, ratio } = sources[key];
-    const w = 2 * Math.round((h * ratio) / 2); // par: la medida en pantalla (1x) queda entera
-    const url = await page.evaluate(([s, b, o]) => render(s, b, o), [src, box, { w, h, pad: 0, quality: 0.9 }]);
-    const file = `brand/logo-${name}.webp`;
-    report.push({ archivo: `public/${file}`, px: `${w}x${h}`, pantalla: `${w / 2}x${h / 2}`, bytes: save(file, url) });
+  for (const [name, h1, densities] of web) {
+    if (!want(name)) continue;
+    const { src, box, ratio } = sources[name];
+    const w1 = 2 * Math.round((h1 * ratio) / 2); // par: la mitad también queda entera
+    for (const [suffix, k] of densities) {
+      const w = w1 * k, h = h1 * k;
+      const url = await page.evaluate(([s, b, o]) => render(s, b, o), [src, box, { w, h, pad: 0, quality: 0.9 }]);
+      const file = `brand/logo-${name}${suffix}.webp`;
+      const bytes = save(file, url);
+      if (bytes > MAX_LOGO_BYTES) console.warn(`Aviso: ${file} pesa ${bytes} bytes (más de 40 KB).`);
+      const pantalla = densities.length === 1 ? `${w / 2}x${h / 2}` : `${w1}x${h1}`;
+      report.push({ archivo: `public/${file}`, px: `${w}x${h}`, pantalla, bytes });
+    }
   }
 
   // Favicons desde el símbolo, sobre fondo oscuro (el púrpura contrasta con #101014).
+  if (want('icons')) {
   const sym = sources.symbol;
   const icons = [
     // Recorte cerrado: a 16-32 px cada píxel de la "S" cuenta.
@@ -144,8 +165,10 @@ try {
     ]);
     report.push({ archivo: `public/${ic.name}`, px: `${ic.size}x${ic.size}`, bytes: save(ic.name, url) });
   }
+  }
 
   // og.png 1200x630: logo vertical centrado sobre #101014.
+  if (want('og')) {
   const v = sources.vertical;
   const og = await page.evaluate(([s, b, o]) => render(s, b, o), [
     v.src,
@@ -153,6 +176,7 @@ try {
     { w: 1200, h: 630, pad: 105, bg: BG, type: 'image/png' },
   ]);
   report.push({ archivo: 'public/og.png', px: '1200x630', bytes: save('og.png', og) });
+  }
 } finally {
   await browser.close();
 }

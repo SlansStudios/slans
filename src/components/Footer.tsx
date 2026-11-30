@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { brand, contact, footer, nav, privacy, services } from '../config/site';
+import { inicioHref, sitioHref } from '../lib/route';
 import Logo from './Logo';
 import InstagramSpot from './ui/InstagramSpot';
 import WhatsAppButton from './ui/WhatsAppButton';
@@ -9,7 +10,7 @@ const linkClass =
   'inline-flex min-h-11 min-w-11 items-center text-muted transition-colors duration-200 hover:text-ink lg:min-h-9';
 
 interface FooterProps {
-  /** Prefijo de las anclas: '' en la landing, '/' en otras páginas (lleva a /#sección). */
+  /** Prefijo de los enlaces: '' en la página principal, '/' en otras páginas (lleva a /#/sitio/sección). */
   base?: '' | '/';
 }
 
@@ -21,7 +22,7 @@ export default function Footer({ base = '' }: FooterProps) {
       <div className="container-site">
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="sm:col-span-2 lg:col-span-4">
-            <a href={`${base}#inicio`} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
+            <a href={`${base}${inicioHref}`} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
               <Logo variant="horizontal" height={80} mobileVariant="vertical" mobileHeight={160} />
             </a>
             <p className="mt-4 font-display text-[1.25rem] font-bold tracking-[-0.015em]">{brand.slogan}</p>
@@ -34,7 +35,7 @@ export default function Footer({ base = '' }: FooterProps) {
             <ul className="mt-4">
               {nav.map((item) => (
                 <li key={item.target}>
-                  <a href={`${base}#${item.target}`} className={linkClass}>
+                  <a href={`${base}${sitioHref(item.target)}`} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -47,7 +48,7 @@ export default function Footer({ base = '' }: FooterProps) {
             <ul className="mt-4">
               {services.map((service) => (
                 <li key={service.id}>
-                  <a href={`${base}#servicio-${service.id}`} className={linkClass}>
+                  <a href={`${base}${sitioHref(`servicio-${service.id}`)}`} className={linkClass}>
                     {service.title}
                   </a>
                 </li>

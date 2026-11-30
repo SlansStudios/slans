@@ -2,7 +2,7 @@
 @import 'tailwindcss' source('../');
 
 /* ==================================================================
-   SANS Studio — tokens de diseño
+   Slans Studio — tokens de diseño
    Paleta y tipografía del brief (BRIEF.md §3). Espaciado y radios
    tomados como referencia estructural de _archivo/DESIGN.md (escala de 8 px,
    radios chicos).
@@ -96,6 +96,12 @@
   --fx-press: 0.97; /* escala al presionar un botón */
   --fx-ambient: 0.85; /* intensidad de los resplandores de fondo (0 a 1) */
   --fx-ambient-duration: 26s; /* ciclo del movimiento lento de esos resplandores */
+  /* Órbita de contacto (ContactOrbit.tsx). Duración = una vuelta completa.
+     Valores sin múltiplos comunes para que las capas nunca se sincronicen. */
+  --fx-orbit-dot-duration: 56s; /* punto violeta y su estela (horario) */
+  --fx-orbit-ring-duration: 150s; /* círculo punteado (antihorario) */
+  --fx-orbit-inner-duration: 83s; /* arco interior (horario) */
+  --fx-orbit-glow-duration: 8s; /* respiración del resplandor detrás */
 }
 
 /* Niveles del interruptor general (html[data-fx]) */
@@ -108,6 +114,9 @@ html[data-fx='bajo'] {
   --fx-shine: 0;
   --fx-ambient: 0.5;
   --fx-ambient-duration: 40s;
+  /* La órbita queda quieta en "bajo", como la firma del hero; el
+     resplandor respira más lento. */
+  --fx-orbit-glow-duration: 9s;
 }
 html[data-fx='alto'] {
   --fx-reveal-distance: 22px;
@@ -118,6 +127,10 @@ html[data-fx='alto'] {
   --fx-shine: 1;
   --fx-ambient: 1;
   --fx-ambient-duration: 18s;
+  --fx-orbit-dot-duration: 46s;
+  --fx-orbit-ring-duration: 120s;
+  --fx-orbit-inner-duration: 67s;
+  --fx-orbit-glow-duration: 7s;
 }
 
 @media (min-width: 48rem) {
@@ -347,13 +360,13 @@ html[data-fx='alto'] {
     transition: none;
   }
 
-  /* Arcos de contacto: aparecen con opacidad y escala (compuestas en GPU) */
-  .reveal-ready .contact-arcs[data-reveal]:not(.is-visible) {
+  /* Órbita de contacto: aparece con opacidad y escala (compuestas en GPU) */
+  .reveal-ready .contact-orbit[data-reveal]:not(.is-visible) {
     opacity: 0;
     translate: none;
     scale: 0.96;
   }
-  .reveal-ready .contact-arcs[data-reveal] {
+  .reveal-ready .contact-orbit[data-reveal] {
     transition:
       opacity 1.2s var(--ease-out-soft) 0.15s,
       scale 1.2s var(--ease-out-soft) 0.15s;
@@ -454,6 +467,54 @@ html[data-fx='alto'] {
     .is-inview .fx-ambient {
       animation-play-state: running;
     }
+  }
+
+  /* --- Órbita de contacto (ContactOrbit.tsx) ---------------------------
+     Cada capa gira entera con transform (en GPU). Arranca pausada en su
+     pose inicial y corre solo con la sección en pantalla (.is-inview).
+     En "bajo" queda quieta, como la firma del hero. */
+  @keyframes fx-orbit {
+    from {
+      transform: rotate(var(--orbit-from, 0deg));
+    }
+    to {
+      transform: rotate(calc(var(--orbit-from, 0deg) + 360deg));
+    }
+  }
+  @keyframes fx-orbit-back {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  html:not([data-fx='bajo']) .contact-orbit__layer {
+    animation: fx-orbit var(--fx-orbit-dot-duration) linear infinite paused;
+  }
+  html:not([data-fx='bajo']) .contact-orbit__ring {
+    animation-name: fx-orbit-back;
+    animation-duration: var(--fx-orbit-ring-duration);
+  }
+  html:not([data-fx='bajo']) .contact-orbit__inner {
+    animation-duration: var(--fx-orbit-inner-duration);
+  }
+  html:not([data-fx='bajo']) .is-inview .contact-orbit__layer {
+    animation-play-state: running;
+  }
+
+  /* Resplandor de contacto: respira en todos los anchos (el resto de los
+     resplandores solo desde 768 px), con su propia duración. */
+  .contact-panel .contact-glow {
+    animation: fx-breathe var(--fx-orbit-glow-duration) ease-in-out infinite paused;
+  }
+  .is-inview .contact-panel .contact-glow {
+    animation-play-state: running;
+  }
+
+  /* Pausa global (botón "Pausar animación" o Escape, src/lib/motion.ts):
+     frena todo lo que se mueve en bucle, en todas las secciones. */
+  html[data-motion='paused'] .is-inview .contact-orbit__layer,
+  html[data-motion='paused'] .is-inview .contact-panel .contact-glow,
+  html[data-motion='paused'] .fx-ambient {
+    animation-play-state: paused;
   }
 
   /* --- Botón principal: brillo que lo recorre al pasar el mouse ------ */
@@ -591,19 +652,156 @@ html[data-fx='alto'] {
   opacity: var(--fx-ambient);
 }
 
-/* Header: la capa translúcida aparece con opacidad (no se anima el blur) */
-/* Header oculto mientras el hero está en pantalla (Header.tsx: overHero).
-   Solo transform y opacidad. Sigue en el orden de tabulación: si recibe el
-   foco con el teclado, aparece. */
-.site-header {
-  transition:
-    translate 0.3s var(--ease-out-soft),
-    opacity 0.3s var(--ease-out-soft);
-}
-.site-header.is-hidden:not(:focus-within) {
-  translate: 0 -100%;
-  opacity: 0;
+/* Órbita de contacto: posición y tamaño (ContactOrbit.tsx).
+   Hasta 1279 px: el centro de la órbita está en la esquina inferior
+   derecha del recuadro, así solo se ve un cuarto, en la zona libre a la
+   derecha de "Ubicación"; nunca pasa por el texto ni el botón.
+   Escritorio (≥ 1280 px): la composición de siempre, a la derecha (a
+   1024 px esa composición cruzaba el aviso de privacidad).
+   --orbit-from: ángulo de partida del punto (en celular lo bajamos a las
+   10 y media para que arranque dentro del cuarto visible). */
+.contact-orbit {
+  --orbit-size: 17rem; /* a 360 px deja ≥ 20 px libres hasta "Ubicación" */
+  position: absolute;
+  z-index: -10;
+  right: calc(var(--orbit-size) / -2);
+  bottom: calc(var(--orbit-size) / -2);
+  width: var(--orbit-size);
+  aspect-ratio: 1;
   pointer-events: none;
+  opacity: 0.9;
+}
+.contact-orbit__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.contact-orbit__dot {
+  --orbit-from: -45deg;
+  transform: rotate(var(--orbit-from));
+}
+/* Hasta 1279 px la órbita se dibuja más chica: el punto crece en unidades
+   del SVG para verse igual (≈ 4 px de radio). Los trazos no escalan
+   (vector-effect en ContactOrbit). */
+@media (max-width: 79.99rem) {
+  .contact-orbit__point {
+    r: 9px;
+  }
+  .contact-orbit__halo {
+    r: 20px;
+  }
+}
+/* Celular: solo el círculo exterior y el punto */
+.contact-orbit__ring,
+.contact-orbit__inner {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .contact-orbit {
+    --orbit-size: 25rem;
+  }
+  .contact-orbit__ring,
+  .contact-orbit__inner {
+    display: block;
+  }
+}
+@media (min-width: 64rem) {
+  .contact-orbit {
+    --orbit-size: 30rem;
+  }
+}
+@media (min-width: 80rem) {
+  .contact-orbit {
+    --orbit-size: 40rem;
+    right: -5rem;
+    bottom: -10rem;
+  }
+  .contact-orbit__dot {
+    --orbit-from: 0deg;
+  }
+}
+
+/* Botón de pausa de contacto: aparece abajo a la derecha al recibir el foco */
+.contact-pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+}
+
+/* Header: la capa translúcida aparece con opacidad (no se anima el blur).
+   Solo existe en la vista Sitio (#/sitio); en el Inicio no hay header. */
+
+/* ==================================================================
+   Cambio de vista Inicio ⇄ Sitio (App.tsx, src/lib/route.ts)
+   La vista nueva entra con un fundido y un leve desplazamiento hacia
+   arriba. Solo opacity y translate; fill "backwards" para que, al
+   terminar, no quede ningún transform aplicado. Sin nada con
+   "reducir movimiento".
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @keyframes view-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .view-enter {
+    animation: view-in 0.45s var(--ease-out-soft) backwards;
+  }
+  .view-fade {
+    animation: view-fade 0.45s var(--ease-out-soft) backwards;
+  }
+}
+
+/* Primera sección del sitio: deja lugar al header fijo */
+.who-first {
+  padding-top: var(--header-h);
+}
+
+/* --- Video de Quiénes somos (StudioVideo.tsx) ---------------------- */
+.studio-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background-color: #000;
+  object-fit: contain;
+}
+.studio-video--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  background:
+    radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    var(--color-surface);
+  text-align: center;
+}
+.studio-video__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-strong);
+}
+.studio-video__label {
+  max-width: 22em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .header-backdrop {
@@ -679,26 +877,16 @@ html.page-privacy {
 
 /* ==================================================================
    Hero con la firma 3D (boceto: assets-origen/nuevo_inicio.pdf)
-   Fondo negro, la firma enorme detrás del texto y recortada por el
-   hero. En los últimos 120 px el negro pasa a --color-bg.
+   Fondo --color-bg (igual al resto), la firma enorme detrás del texto
+   y recortada por el hero.
    ================================================================== */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  min-height: 100vh; /* respaldo */
   min-height: 100svh;
-  background-color: #000;
-}
-/* Fundido al fondo de la sección siguiente (sin costura) */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 120px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0), var(--color-bg));
+  background-color: var(--color-bg); /* mismo fondo que Servicios: continuo, sin degradado */
 }
 
 /* Marco de la composición: centrado y con ancho máximo, así en
@@ -710,6 +898,65 @@ html.page-privacy {
   margin-inline: auto;
   pointer-events: none;
 }
+/* Celular: el hero es una columna del alto exacto de la pantalla.
+   1. .hero-content (texto y botón) con su alto natural, arriba.
+   2. .hero-frame ocupa el resto: es la zona de la firma y un "container"
+      de CSS, así --sig-size se calcula con 100cqh (su alto) y la firma
+      entra entera, centrada en esa zona, sin JavaScript.
+   Si el texto solo ya no entrara (celular acostado), el hero crece y la
+   zona de la firma queda en 0: el botón siempre se ve.
+   Los costados del trazo se desvanecen (máscara estática); arriba y abajo
+   no hay recorte porque la firma cabe. Desde 768 px no cambia nada. */
+@supports (height: 100svh) {
+  :root {
+    --hero-alto-movil: 100svh;
+  }
+}
+@media (max-width: 47.99rem) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--hero-alto-movil);
+  }
+  .hero .hero-content {
+    order: 0;
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: var(--firma-espacio-boton);
+  }
+  .hero .hero-acciones {
+    margin-top: var(--hero-espacio-boton-movil);
+  }
+  .hero .hero-frame {
+    order: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-bottom: var(--firma-margen-inferior);
+    container-type: size;
+    --fundido-lados: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--firma-fundido-lados),
+      #000 calc(100% - var(--firma-fundido-lados)),
+      transparent
+    );
+    -webkit-mask-image: var(--fundido-lados);
+    mask-image: var(--fundido-lados);
+  }
+  /* El trazo, centrado en el alto de la zona (descontando el aire propio de la caja) */
+  .hero .sig {
+    top: calc((100cqh - var(--sig-size) * var(--firma-ocupa)) / 2 - var(--sig-size) * var(--firma-vacio-arriba));
+  }
+  /* Botón de pausa (aparece con el foco): al principio de la zona de la firma */
+  .hero .hero-pause {
+    top: calc(100% + 0.25rem);
+    bottom: auto;
+  }
+}
 
 /* --- Firma ----------------------------------------------------------
    --sig-size: lado de la escena (cuadrada). --sig-x / --sig-y: dónde
@@ -720,6 +967,7 @@ html.page-privacy {
   aspect-ratio: 1;
   left: calc(var(--sig-x) - var(--sig-size) / 2);
   top: calc(var(--sig-y) - var(--sig-size) / 2);
+  scale: 1.08 1;
   opacity: var(--sig-opacity);
   pointer-events: none;
   user-select: none;
@@ -774,6 +1022,7 @@ html.page-privacy {
   position: relative;
   z-index: 2;
   max-width: var(--hero-frame);
+  min-height: 100vh; /* respaldo */
   min-height: 100svh;
   margin-inline: auto;
   padding-inline: var(--hero-pad-x);
@@ -793,6 +1042,7 @@ html.page-privacy {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.3em;
+  text-transform: uppercase; /* el HTML dice "Slans Studio": así lo lee el lector de pantalla */
   color: var(--color-accent);
   text-shadow: 0 0 10px rgb(0 0 0 / 0.9);
 }
@@ -832,21 +1082,39 @@ html.page-privacy {
   --sig-edge: #6532ac; /* = filter del borde de banner.html, medido en pantalla con Chrome */
   --sig-face: #141414; /* = brightness(0) invert(8%) */
 
-  /* Celular */
-  --sig-size: min(118vw, 74svh);
-  --sig-x: 50%;
-  --sig-y: 62%;
-  --sig-opacity: 0.6;
+  /* Celular (hasta 767 px): el hero es exactamente el primer pantallazo.
+     Arriba el texto (tamaño fijo, nunca se achica); debajo, la firma ocupa
+     el alto que queda y se escala para entrar ENTERA (ver el bloque
+     max-width: 47.99rem junto a .hero-frame). AJUSTES RÁPIDOS: */
+  --hero-alto-movil: 100vh; /* 100svh donde existe (ver @supports más abajo) */
+  --hero-subir-texto-movil: 2.75rem; /* cuánto sube el bloque de texto (44 px) */
+  --hero-espacio-boton-movil: 1.5rem; /* aire entre subtítulo y botón (antes 2rem) */
+  --firma-escala-movil: 1.3; /* tope por ancho: la firma nunca supera 118vw × esto */
+  --firma-espacio-boton: 1rem; /* aire entre el botón del banner y el trazo */
+  --firma-margen-inferior: 0.75rem; /* aire entre el trazo y el final del hero */
+  --firma-fundido-lados: 2.5rem; /* desvanecido del trazo contra los costados */
+  --sig-x: 56%; /* un poco a la derecha */
+  --sig-y: 74%; /* (solo escritorio y tablet) */
+  --sig-opacity: 0.8;
+  /* Parte de la caja de la firma sin trazo, arriba y abajo, contando la
+     oscilación del movimiento (medido: 6,7 % y 10,6 %; con margen).
+     Si se reemplaza public/brand/firma.svg, volver a medir. */
+  --firma-vacio-arriba: 0.055;
+  --firma-vacio-abajo: 0.09;
+  --firma-ocupa: calc(1 - var(--firma-vacio-arriba) - var(--firma-vacio-abajo));
+  /* Lado de la caja: lo que permita el alto libre (100cqh = alto de la zona
+     de la firma, .hero-frame), con tope por ancho. */
+  --sig-size: min(calc(100cqh / var(--firma-ocupa)), calc(118vw * var(--firma-escala-movil)));
   --hero-pad-x: var(--gutter);
-  --hero-text-top: calc(var(--header-h) + 4.25rem);
+  --hero-text-top: calc(var(--header-h) + 4.25rem - var(--hero-subir-texto-movil));
   --hero-title-size: clamp(2rem, 1.2rem + 3.6vw, 2.5rem);
   --hero-sub-size: 1rem;
 }
 @media (min-width: 48rem) {
   :root {
-    --sig-size: min(96vw, 110svh);
+    --sig-size: min(104vw, 92svh);
     --sig-x: 50%;
-    --sig-y: 46%;
+    --sig-y: 56%;
     --sig-opacity: 0.7;
     --hero-pad-x: 6vw;
     --hero-text-top: max(30svh, calc(var(--header-h) + 5rem));
@@ -858,11 +1126,27 @@ html.page-privacy {
 }
 @media (min-width: 64rem) {
   :root {
-    --sig-size: min(66vw, 112svh, 80rem);
-    --sig-x: 47%;
-    --sig-y: 55%;
+    /* Figma (Portada): firma más grande, en la mitad derecha, recortada
+       arriba y abajo por el borde de la pantalla */
+    --sig-size: min(78vw, 150svh, 110rem);
+    --sig-x: 68%;
+    --sig-y: 50%;
     --sig-opacity: 1;
-    --hero-text-top: max(33svh, calc(var(--header-h) + 4rem));
+    --hero-text-top: max(22svh, calc(var(--header-h) + 4rem));
+  }
+}
+/* Pantallas muy bajas y anchas (celular acostado): el texto sube y se
+   achica un poco para que el Inicio siga entrando en un pantallazo */
+@media (min-width: 48rem) and (max-height: 32rem) {
+  :root {
+    --hero-text-top: 3.75rem;
+    --hero-title-size: clamp(1.625rem, 7.5svh, 2.25rem);
+  }
+  .hero .hero-acciones {
+    margin-top: 1.25rem;
+  }
+  .hero .hero-content {
+    padding-bottom: 1.5rem;
   }
 }
 /* Con movimiento reducido: nada se anima ni queda oculto. La firma del

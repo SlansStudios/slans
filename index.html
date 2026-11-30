@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SANS Studio</title>
+    <!-- %BRAND_NAME%, %SEO_TITLE% y %SEO_DESCRIPTION% salen de src/config/site.ts (vite.config.ts) -->
+    <title>%SEO_TITLE%</title>
     <meta
       name="description"
-      content="Web, ecommerce y publicidad con identidad propia. Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio."
+      content="%SEO_DESCRIPTION%"
     />
     <meta name="theme-color" content="#101014" />
     <meta name="color-scheme" content="dark" />
@@ -18,24 +19,24 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="SANS Studio" />
-    <meta property="og:title" content="SANS Studio" />
+    <meta property="og:site_name" content="%BRAND_NAME%" />
+    <meta property="og:title" content="%SEO_TITLE%" />
     <meta
       property="og:description"
-      content="Web, ecommerce y publicidad con identidad propia. Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio."
+      content="%SEO_DESCRIPTION%"
     />
     <!-- Cuando haya dominio, pasar esta ruta a URL absoluta y agregar og:url -->
     <meta property="og:image" content="/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Logo de SANS Studio: la S manuscrita con las palabras SANS STUDIO." />
+    <meta property="og:image:alt" content="Logo de %BRAND_NAME%: la S manuscrita con el nombre debajo." />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SANS Studio" />
+    <meta name="twitter:title" content="%SEO_TITLE%" />
     <meta
       name="twitter:description"
-      content="Web, ecommerce y publicidad con identidad propia. Diseñamos páginas web, tiendas Shopify y campañas Meta para tu negocio."
+      content="%SEO_DESCRIPTION%"
     />
     <meta name="twitter:image" content="/og.png" />
   </head>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 /**
  * Apariciones discretas al entrar en pantalla.
@@ -8,9 +8,12 @@ import { useEffect } from 'react';
  *   los elementos [data-reveal]. Sin JS o con movimiento reducido, todo
  *   se ve desde el inicio.
  * - Cada elemento aparece una sola vez y deja de observarse.
+ * - `key` (la vista actual): al cambiar, se buscan los elementos de la vista nueva.
+ *   Corre antes de pintar: lo que ya está en pantalla se muestra de entrada
+ *   y entra con el fundido de la vista (si no, el cambio se vería vacío).
  */
-export function useReveal() {
-  useEffect(() => {
+export function useReveal(key?: string) {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced.matches || !('IntersectionObserver' in window)) return;
@@ -30,7 +33,12 @@ export function useReveal() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
-    elements.forEach((el) => observer.observe(el));
+    const limit = window.innerHeight * 0.92;
+    elements.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > 0) el.classList.add('is-visible');
+      else observer.observe(el);
+    });
 
     // Si la persona activa "reducir movimiento" con la página abierta,
     // se muestra todo de inmediato.
@@ -47,5 +55,5 @@ export function useReveal() {
       reduced.removeEventListener('change', onReducedChange);
       root.classList.remove('reveal-ready');
     };
-  }, []);
+  }, [key]);
 }

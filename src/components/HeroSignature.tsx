@@ -15,9 +15,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
  * Para cambiar la firma alcanza con reemplazar public/brand/firma.svg
  * (lienzo 440 × 440, fondo transparente). El color del SVG no importa.
  *
- * Movimiento: copiado tal cual de banner.html (fase π cada 18 s, ±8° en Y,
- * ±2° en X, ±1° en Z, parallax con inercia 0.045). El puntero se escucha en
- * todo el hero (`pointerRef`), no solo sobre la escena.
+ * El puntero se escucha en todo el hero (`pointerRef`).
  */
 
 /** Profundidad total del borde, en px (igual que el original). */
@@ -28,11 +26,14 @@ const EDGE_LAYERS_LITE = 8;
 const LITE_QUERY = '(pointer: coarse), (max-width: 47.99rem)';
 /** Inercia del parallax (banner.html: .045). */
 const EASE = 0.045;
-/**
- * La fase avanza π cada 18 000 ms (fórmula de banner.html): media oscilación
- * en 18 s, el ciclo completo en 36 s.
- */
 const PHASE_MS = 18000;
+const MOTION_AMPLITUDE = 1.15;
+const MOTION_SPEED = 1.20;
+/** Celular/táctil: la oscilación se multiplica por esto (allí se notaba poco y no hay mouse). */
+const MOBILE_AMPLITUDE_BOOST = 1.7;
+/** Escritorio: "respiración" de la firma (acerca y aleja). ±ZOOM_AMOUNT, un ciclo cada ~ZOOM_CYCLE_MS. */
+const ZOOM_AMOUNT = 0.06;
+const ZOOM_CYCLE_MS = 12000;
 
 interface Props {
   /** Elemento que escucha el puntero (el hero completo). */
@@ -87,7 +88,7 @@ export default function HeroSignature({ pointerRef, running, still, label }: Pro
     };
   }, [pointerRef]);
 
-  // Bucle (mismas fórmulas que banner.html).
+  // Bucle de oscilación y parallax.
   useEffect(() => {
     const el = sculptureRef.current;
     if (!el) return;
@@ -99,17 +100,24 @@ export default function HeroSignature({ pointerRef, running, still, label }: Pro
     let frame = 0;
     let last = 0;
     const m = motion.current;
+    const amplitude = MOTION_AMPLITUDE * (lite ? MOBILE_AMPLITUDE_BOOST : 1);
+    // Fase del zoom derivada de la fase general (sigue la misma pausa).
+    const zoomRatio = (2 * PHASE_MS) / (MOTION_SPEED * ZOOM_CYCLE_MS);
     const draw = (now: number) => {
-      if (last) m.phase += ((now - last) * Math.PI) / PHASE_MS;
+      if (last) m.phase += ((now - last) * Math.PI * MOTION_SPEED) / PHASE_MS;
       last = now;
       m.dx += (m.x - m.dx) * EASE;
       m.dy += (m.y - m.dy) * EASE;
-      el.style.transform = `translateY(${-0.4 * Math.cos(m.phase)}%) rotateX(${6 + 2 * Math.sin(m.phase) + m.dy * 2}deg) rotateY(${-8 + 8 * Math.sin(m.phase) + m.dx * 3}deg) rotateZ(${-3 + Math.cos(m.phase)}deg)`;
+      const swing = Math.sin(m.phase) * amplitude;
+      const drift = Math.cos(m.phase) * amplitude;
+      // Solo escritorio: zoom suave (en celular la firma tiene que entrar entera).
+      const zoom = lite ? 1 : 1 + ZOOM_AMOUNT * Math.sin(m.phase * zoomRatio);
+      el.style.transform = `scale(${zoom.toFixed(4)}) translateY(${-0.4 * drift}%) rotateX(${6 + 2 * swing + m.dy * 2}deg) rotateY(${-8 + 8 * swing + m.dx * 3}deg) rotateZ(${-3 + drift}deg)`;
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [running, still]);
+  }, [running, still, lite]);
 
   const edges = [];
   for (let i = layers; i > 0; i--) {

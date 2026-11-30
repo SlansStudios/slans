@@ -2,13 +2,16 @@ import { ArrowDown } from 'lucide-react';
 import { useRef } from 'react';
 import { hero } from '../config/site';
 import { useSignatureMotion } from '../hooks/useSignatureMotion';
+import { sitioHref } from '../lib/route';
 import HeroSignature from './HeroSignature';
 import { ButtonLink } from './ui/Button';
 
 /**
- * Hero según el boceto (assets-origen/nuevo_inicio.pdf): fondo negro, la
- * etiqueta "SANS STUDIO" arriba al centro, el titular abajo a la izquierda y
- * la firma 3D enorme detrás, recortada por el hero.
+ * Inicio (vista #/): el banner solo, del alto exacto de la pantalla.
+ * Según el Figma (assets-origen/figma-inicio.png.png): fondo negro, la
+ * etiqueta con el nombre (brand.name, en mayúsculas por CSS) arriba y
+ * centrada, el titular a la izquierda y la firma 3D enorme detrás.
+ * "Información y servicios" lleva al resto del sitio (#/sitio).
  * La firma reacciona al puntero en todo el hero. Se pausa con el botón
  * "Pausar animación" (oculto hasta recibir el foco) o con Escape, y sola
  * fuera de pantalla o con la pestaña oculta. Con "reducir movimiento" o
@@ -35,8 +38,8 @@ export default function Hero() {
 
           <p className="hero-subtitle">{hero.subtitle}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <ButtonLink href="#servicios" variant="secondary" className="w-full sm:w-auto">
+          <div className="hero-acciones mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <ButtonLink href={sitioHref()} variant="secondary" className="w-full sm:w-auto">
               {hero.secondaryCta}
               <ArrowDown
                 aria-hidden="true"
