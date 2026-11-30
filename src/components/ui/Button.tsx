@@ -5,8 +5,10 @@ import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type 
  * - secondary: contorno gris claro, texto blanco.
  * - ghost:     contorno fino violeta, fondo transparente, texto violeta claro (header).
  * - link:      enlace de texto violeta claro con flecha (alternativa del header).
+ * - glass:     vidrio translúcido con desenfoque (clase .btn-glass y tokens
+ *              --glass-* en index.css). CTA de WhatsApp, "Ver plan", etc.
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'glass';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 // Movimiento: solo translate/scale (GPU). Los cambios de color del hover son
@@ -29,6 +31,8 @@ const variants: Record<ButtonVariant, string> = {
   ghost:
     'rounded-sm border border-accent text-accent-strong hover:border-accent-strong hover:bg-accent/12',
   // Enlace de texto: violeta claro 8,63:1, subrayado que aparece en hover.
+  // Todo el estilo vive en .btn-glass (index.css): un solo lugar para ajustarlo.
+  glass: 'btn-glass', // todo el estilo (reposo e interacción) en .btn-glass, index.css
   link: 'rounded-sm text-accent-strong underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-accent-strong',
 };
 

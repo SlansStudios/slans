@@ -58,7 +58,7 @@ export default function Process() {
         <p className="max-w-[28ch] font-display text-[1.5rem] leading-tight font-bold tracking-[-0.02em] text-ink sm:max-w-none">
           {processSection.closing}
         </p>
-        <WhatsAppButton variant="secondary" icon className="w-full shrink-0 sm:w-auto">
+        <WhatsAppButton variant="glass" icon className="w-full shrink-0 sm:w-auto">
           {processSection.closingCta}
         </WhatsAppButton>
       </div>

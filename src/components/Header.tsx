@@ -101,7 +101,7 @@ export default function Header({ className = '' }: { className?: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Desde 768 px: CTA discreto (ghost o enlace, ver headerCtaStyle).
+          {/* Desde 768 px: CTA de vidrio (o ghost / enlace, ver headerCtaStyle).
               En celular no va en el header: está al final del menú desplegable.
               Con el menú abierto se oculta, porque el panel ya tiene el suyo. */}
           <div className={`hidden md:flex ${menuOpen ? 'invisible' : ''}`}>
@@ -150,10 +150,10 @@ export default function Header({ className = '' }: { className?: string }) {
               </li>
             ))}
           </ul>
-          {/* Último elemento del menú: "Hablemos" bien visible, con contorno
-              (el relleno queda reservado a la acción principal del hero y de contacto). */}
+          {/* Último elemento del menú: "Hablemos" bien visible, de vidrio
+              como el resto de los CTA. */}
           <div className="mobile-menu__item mt-auto pt-10" style={cssVar('--i', nav.length)}>
-            <WhatsAppButton variant="ghost" size="lg" icon className="w-full" onActivate={() => setMenuOpen(false)}>
+            <WhatsAppButton variant="glass" size="lg" icon className="w-full" onActivate={() => setMenuOpen(false)}>
               {headerCta}
             </WhatsAppButton>
           </div>

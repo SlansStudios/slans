@@ -32,9 +32,18 @@ export interface Service {
   /** "Para quién es". */
   audience: string;
   icon: IconName;
-  /** Texto del botón de la tarjeta. */
-  cta: string;
-  /** Mensaje inicial de WhatsApp de este servicio. */
+  /**
+   * PDF del plan (en public/planes/), escrito con asset('/planes/archivo.pdf')
+   * para que funcione en tu compu y en GitHub Pages (/slans/).
+   * Vacío ('') = la tarjeta no muestra "Ver plan" (nunca un enlace roto).
+   */
+  planPdf: string;
+  /**
+   * Peso del PDF, solo si pasa de 1 MB (p. ej. '2,4 MB'): se muestra junto a
+   * "Ver plan". Vacío = no se muestra.
+   */
+  planPdfSize: string;
+  /** Mensaje inicial de WhatsApp de este servicio (enlace secundario "¿Dudas?"). */
   whatsappMessage: string;
   /**
    * Precio "desde", opcional. Vacío ('') = no se muestra nada y la tarjeta
@@ -64,6 +73,27 @@ export interface Pillar {
   title: string;
   description: string;
   icon: PillarIcon;
+}
+
+export type WorkType = 'Web' | 'Shopify' | 'Campaña Meta' | 'Otro';
+
+export interface Work {
+  title: string;
+  type: WorkType;
+  /** Una o dos líneas. */
+  description: string;
+  /**
+   * Imagen en public/trabajos/, escrita con asset('/trabajos/archivo.webp').
+   * WebP 1280 × 800 (16:10), idealmente < 150 KB: `npm run trabajos` la
+   * genera desde assets-origen/trabajos/ (ver scripts/build-trabajos.mjs).
+   */
+  image: string;
+  /** Texto alternativo de la imagen: qué se ve en la captura. */
+  imageAlt: string;
+  /** Sitio en vivo (opcional). Sin él, no aparece "Ver sitio". */
+  url?: string;
+  /** PDF del caso en public/trabajos/ (opcional), con asset(). Sin él, no aparece "Ver caso (PDF)". */
+  casePdf?: string;
 }
 
 export interface Project {
@@ -295,11 +325,12 @@ export const nav: NavItem[] = [
 export const headerCta = 'Hablemos';
 /**
  * Estilo del "Hablemos" del header desde 768 px:
- * - 'ghost': contorno fino violeta, fondo transparente (recomendado).
+ * - 'glass': vidrio translúcido con desenfoque (actual, como el resto de los CTA).
+ * - 'ghost': contorno fino violeta, fondo transparente.
  * - 'link':  enlace de texto violeta claro con flecha fina.
  * En celular no aparece en el header: está al final del menú desplegable.
  */
-export const headerCtaStyle: 'ghost' | 'link' = 'ghost';
+export const headerCtaStyle: 'glass' | 'ghost' | 'link' = 'glass';
 export const skipLinkLabel = 'Saltar al contenido';
 
 /* ------------------------------------------------------------------ */
@@ -331,6 +362,11 @@ export const hero = {
 export const servicesSection = {
   title: 'Soluciones digitales que impulsan ideas.',
   intro: 'Podés contratar cada servicio por separado o combinarlos.',
+  /** Botón de cada plan: abre su PDF (services[].planPdf) en una pestaña nueva. */
+  planCta: 'Ver plan',
+  /** Enlace secundario debajo de "Ver plan": abre WhatsApp con el mensaje del servicio. */
+  planQuestion: '¿Dudas?',
+  planWhatsapp: 'Consultanos por WhatsApp',
   includesLabel: 'Qué recibís',
   audienceLabel: 'Para quién es',
   /** Debajo de las tarjetas: los tres pilares (reemplazan a la franja de compromisos). */
@@ -371,7 +407,8 @@ export const services: Service[] = [
     ],
     audience: 'Emprendedores y profesionales que necesitan comenzar a construir su presencia digital.',
     icon: 'code',
-    cta: 'Consultar por una web',
+    planPdf: asset('/planes/planweb.pdf'),
+    planPdfSize: '',
     whatsappMessage: 'Hola, quiero consultar por una web.',
     priceFrom: '',
   },
@@ -387,7 +424,8 @@ export const services: Service[] = [
     ],
     audience: 'Negocios que quieren dar el paso hacia las ventas online.',
     icon: 'store',
-    cta: 'Consultar por una tienda',
+    planPdf: asset('/planes/planshopify.pdf'),
+    planPdfSize: '',
     whatsappMessage: 'Hola, quiero consultar por una tienda online.',
     priceFrom: '',
   },
@@ -403,7 +441,8 @@ export const services: Service[] = [
     ],
     audience: 'Marcas que quieren crecer a través de publicidad digital.',
     icon: 'megaphone',
-    cta: 'Consultar por publicidad',
+    planPdf: asset('/planes/planmeta.pdf'),
+    planPdfSize: '',
     whatsappMessage: 'Hola, quiero consultar por publicidad en Meta.',
     priceFrom: '',
   },
@@ -418,7 +457,9 @@ export const whoSection = {
   paragraphs: [
     'Somos un estudio digital independiente con base en La Plata. Trabajamos con emprendedores y negocios. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
   ],
-  cta: 'Contanos tu idea',
+  /** Botón de la sección: abre la ventana con los trabajos (works, más abajo). */
+  cta: 'Ver nuestros trabajos',
+  /** Mensaje de WhatsApp del estado "portafolio en armado" de esa ventana. */
   whatsappMessage: 'Hola, quiero contarles una idea.',
   /*
    * PÁRRAFOS SOBRE FREELANCERS (en pausa, no se muestran). Para retomarlos,
@@ -453,6 +494,45 @@ export const whoSection = {
     transcriptLabel: 'Leer transcripción',
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* Trabajos (ventana "Ver nuestros trabajos" de Quiénes somos)         */
+/* ------------------------------------------------------------------ */
+
+export const worksSection = {
+  title: 'Nuestros trabajos',
+  intro: 'Algunos proyectos que hicimos, con el detalle de cada caso.',
+  close: 'Cerrar',
+  visitLabel: 'Ver sitio',
+  caseLabel: 'Ver caso (PDF)',
+  /** Se muestra mientras `works` esté vacío. */
+  emptyTitle: 'Estamos armando nuestro portafolio.',
+  emptyText: 'Mientras tanto, contanos tu idea.',
+  emptyCta: 'Escribinos por WhatsApp',
+};
+
+/**
+ * Trabajos reales, en el orden en que se muestran. Vacío = la ventana
+ * muestra el estado "Estamos armando nuestro portafolio" con WhatsApp.
+ * Solo trabajos reales: nada de capturas, clientes ni testimonios inventados.
+ *
+ * Para agregar uno:
+ * 1. Poné la captura en assets-origen/trabajos/ (PNG o JPG, horizontal) y
+ *    corré `npm run trabajos`: deja public/trabajos/<nombre>.webp optimizada.
+ * 2. (Opcional) Copiá el PDF del caso a public/trabajos/.
+ * 3. Sumá un objeto acá. Ejemplo:
+ *
+ *   {
+ *     title: 'Nombre del proyecto',
+ *     type: 'Web', // 'Web' | 'Shopify' | 'Campaña Meta' | 'Otro'
+ *     description: 'Qué se hizo, en una o dos líneas.',
+ *     image: asset('/trabajos/nombre-del-proyecto.webp'),
+ *     imageAlt: 'Página de inicio de Nombre del proyecto en una computadora',
+ *     url: 'https://…',                                  // opcional
+ *     casePdf: asset('/trabajos/nombre-del-proyecto.pdf'), // opcional
+ *   },
+ */
+export const works: Work[] = [];
 
 /* ------------------------------------------------------------------ */
 /* Cómo trabajamos                                                     */

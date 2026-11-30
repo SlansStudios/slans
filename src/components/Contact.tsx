@@ -39,7 +39,7 @@ export default function Contact() {
             </p>
 
             <div data-reveal style={revealStep(2)} className="mt-12">
-              <WhatsAppButton variant="primary" size="lg" icon className="w-full sm:w-auto">
+              <WhatsAppButton variant="glass" size="lg" icon className="w-full sm:w-auto">
                 {contactSection.cta}
               </WhatsAppButton>
               <PrivacyNote className="mt-5" />

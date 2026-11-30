@@ -39,7 +39,7 @@ export default function Hero() {
           <p className="hero-subtitle">{hero.subtitle}</p>
 
           <div className="hero-acciones mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <ButtonLink href={sitioHref()} variant="secondary" className="w-full sm:w-auto">
+            <ButtonLink href={sitioHref()} variant="glass" className="w-full sm:w-auto">
               {hero.secondaryCta}
               <ArrowDown
                 aria-hidden="true"

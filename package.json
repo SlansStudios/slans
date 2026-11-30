@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "logos": "node scripts/build-logos.mjs"
+    "logos": "node scripts/build-logos.mjs",
+    "trabajos": "node scripts/build-trabajos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

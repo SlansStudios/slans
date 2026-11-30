@@ -102,6 +102,26 @@
   --fx-orbit-ring-duration: 150s; /* círculo punteado (antihorario) */
   --fx-orbit-inner-duration: 83s; /* arco interior (horario) */
   --fx-orbit-glow-duration: 8s; /* respiración del resplandor detrás */
+
+  /* --- Vidrio (glassmorphism): botón .btn-glass y ventana de trabajos ----
+     Referencia: glasstype/. Botón en reposo: transparente con borde fino
+     gris (sin interactuar.png). Al pasar el mouse, presionar o con foco:
+     el fondo se desenfoca con un violeta leve y borde y texto pasan a violeta.
+     CONTRASTE: reposo, texto ink sobre el fondo de la página (≥ 15:1) y
+     borde muted 7,5:1; activo (medido sobre la página real, peor caso), texto violeta claro sobre el vidrio
+     violeta ≥ 5,0:1 y borde violeta 5,5:1. Si cambiás valores, volvé a medir. */
+  --glass-border: var(--color-muted); /* borde en reposo */
+  --glass-active-color: var(--color-accent-strong); /* texto y borde al interactuar */
+  --glass-active-tint: color-mix(in srgb, var(--color-accent) 12%, transparent); /* violeta leve detrás */
+  --glass-blur: 20px;
+  --glass-saturate: 1.6;
+  /* Sin backdrop-filter (o con "reducir transparencia"): fondo casi opaco */
+  --glass-fallback: rgb(38 35 54 / 0.95); /* "reducir transparencia": violeta opaco al interactuar */
+  /* Ventana de trabajos: vidrio más denso y desenfoque más amplio */
+  --glass-panel-base: rgb(18 18 26 / 0.72);
+  --glass-panel-blur: 24px;
+  --glass-backdrop: rgb(10 10 14 / 0.62); /* fondo de la página detrás de la ventana */
+  --glass-backdrop-blur: 10px;
 }
 
 /* Niveles del interruptor general (html[data-fx]) */
@@ -131,6 +151,7 @@ html[data-fx='alto'] {
   --fx-orbit-ring-duration: 120s;
   --fx-orbit-inner-duration: 67s;
   --fx-orbit-glow-duration: 7s;
+  --firma-amplitud: 1.4;
 }
 
 @media (min-width: 48rem) {
@@ -291,10 +312,270 @@ html[data-fx='alto'] {
     visibility: visible;
   }
 
+  /* --- Botón de vidrio (variant="glass" de Button.tsx) ---------------
+     Reposo: transparente, borde fino gris, texto blanco.
+     Mouse encima, presionado o foco: el mismo efecto que las tarjetas de
+     servicios (.fx-card): resplandor violeta interno desde arriba (sobre
+     un vidrio desenfocado), borde violeta con halo y una leve elevación;
+     texto violeta claro. Resplandor y halo son capas que solo cambian su
+     opacidad; usan las mismas variables (--fx-glow, --fx-lift,
+     --fx-hover-duration), así siguen el interruptor bajo/medio/alto. */
+  .btn-glass {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-glass::before,
+  .btn-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0; /* por dentro del borde: el contorno nunca queda tapado */
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--fx-hover-duration) var(--ease-out-soft);
+    pointer-events: none;
+  }
+  /* Vidrio: resplandor violeta desde arriba + desenfoque del fondo.
+     El desenfoque existe SOLO mientras se interactúa: aun invisible
+     (opacidad 0), un backdrop-filter se recalcula en cada cuadro sobre lo
+     que se mueve detrás (la firma del hero) y en Lighthouse móvil subía
+     el TBT de ~20 a ~400 ms (medido). Al soltar, se desvanece. */
+  .btn-glass::before {
+    background:
+      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 75%),
+      var(--glass-active-tint);
+    transition:
+      opacity var(--fx-hover-duration) var(--ease-out-soft),
+      -webkit-backdrop-filter var(--fx-hover-duration) var(--ease-out-soft),
+      backdrop-filter var(--fx-hover-duration) var(--ease-out-soft);
+  }
+  .btn-glass:hover::before,
+  .btn-glass:active::before,
+  .btn-glass:focus-visible::before {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+  /* Halo violeta debajo, como el de las tarjetas */
+  .btn-glass::after {
+    box-shadow: 0 12px 32px -14px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+  .btn-glass:hover,
+  .btn-glass:active,
+  .btn-glass:focus-visible {
+    color: var(--glass-active-color);
+    border-color: var(--color-accent); /* contorno violeta sólido (5,5:1) */
+  }
+  .btn-glass:hover::before,
+  .btn-glass:hover::after,
+  .btn-glass:active::before,
+  .btn-glass:focus-visible::before,
+  .btn-glass:focus-visible::after {
+    opacity: var(--fx-glow);
+  }
+  /* Elevación: solo con mouse (como las tarjetas), la mitad que en ellas */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-glass:hover {
+      translate: 0 calc(var(--fx-lift) * -0.5);
+    }
+  }
+  /* Foco: el anillo violeta claro de siempre (2 px) con un halo oscuro
+     detrás, así mantiene ≥ 3:1 (8,6:1) sobre cualquier fondo. */
+  .btn-glass:focus-visible {
+    box-shadow: 0 0 0 6px rgb(16 16 20 / 0.92);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .btn-glass::before,
+    .btn-glass:hover::before,
+    .btn-glass:active::before,
+    .btn-glass:focus-visible::before {
+      background-color: var(--glass-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-glass:hover {
+      translate: none;
+    }
+  }
+
   /* --- Modal ------------------------------------------------------- */
   .contact-dialog {
     max-height: calc(100dvh - 2.5rem);
     overscroll-behavior: contain;
+  }
+
+  /* --- Ventana de trabajos (WorksModal.tsx) --------------------------
+     Panel de vidrio: base oscura translúcida (texto ≥ 4,5:1 sobre lo que
+     haya detrás, que además queda atenuado por el ::backdrop), desenfoque
+     amplio con saturación, borde fino con degradado y reflejo arriba. */
+  /* Ojo: sin position (el <dialog> modal tiene que seguir fixed) */
+  .glass-panel {
+    background-color: var(--glass-panel-base);
+    background-image:
+      radial-gradient(90% 60% at 0% 0%, rgb(255 255 255 / 0.07), transparent 60%),
+      radial-gradient(70% 60% at 100% 100%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%),
+      linear-gradient(color-mix(in srgb, var(--color-accent) 5%, transparent), color-mix(in srgb, var(--color-accent) 5%, transparent));
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-top-color: rgb(255 255 255 / 0.22);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 30px 80px -20px rgb(0 0 0 / 0.75),
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 12%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-panel-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--glass-panel-blur)) saturate(1.6);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-panel {
+      background-color: var(--glass-fallback);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-panel {
+      background-color: var(--glass-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .works-dialog {
+    /* Celular: hoja desde abajo, casi toda la pantalla */
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: 92dvh;
+    max-height: 92dvh;
+    padding: 0;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .works-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .works-dialog::backdrop {
+    background-color: var(--glass-backdrop);
+    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+    backdrop-filter: blur(var(--glass-backdrop-blur));
+  }
+  .works-dialog__inner {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .works-dialog__head {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .works-dialog__grabber {
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.25);
+    translate: -50% 0;
+  }
+  .works-dialog__close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .works-dialog__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  }
+  .works-dialog__body--empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @media (min-width: 48rem) {
+    .works-dialog {
+      margin: auto;
+      width: min(100% - 4rem, 68rem);
+      height: fit-content; /* auto lo estiraría a todo el alto (es fixed con inset 0) */
+      max-height: min(100dvh - 4rem, 52rem);
+      border-bottom: 1px solid rgb(255 255 255 / 0.12);
+      border-radius: var(--radius-lg);
+    }
+    .works-dialog__grabber {
+      display: none;
+    }
+    .works-dialog__head {
+      padding: 2rem 2rem 1.5rem;
+    }
+    .works-dialog__body {
+      padding: 1.75rem 2rem 2rem;
+    }
+  }
+
+  /* Tarjetas de trabajo */
+  .works-card {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius-lg);
+    background: rgb(27 27 34 / 0.7);
+  }
+  .works-card__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .works-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Estado vacío: honesto y centrado */
+  .works-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 34rem;
+    margin: 1.5rem auto;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background:
+      radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%),
+      rgb(27 27 34 / 0.6);
+  }
+  .works-empty__icon {
+    display: inline-flex;
+    width: 3.5rem;
+    height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    color: var(--color-accent-strong);
+  }
+
+  /* Con la ventana abierta, la página de fondo no scrollea */
+  html.scroll-locked {
+    overflow: hidden;
   }
 }
 
@@ -340,6 +621,58 @@ html[data-fx='alto'] {
   }
   .sig {
     animation: visual-in 1.4s var(--ease-out-soft) 0.1s both;
+  }
+
+  /* --- Firma del hero: movimiento continuo (solo transform/opacity) -
+     Cada capa con su ritmo y duraciones sin múltiplos comunes, para que
+     el conjunto nunca se repita igual. Ajustes: variables --firma-*. */
+  @keyframes sig-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(var(--firma-zoom));
+    }
+  }
+  @keyframes sig-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate3d(var(--_deriva), calc(var(--_deriva) * -0.6), 0) rotate(var(--_rotacion));
+    }
+    50% {
+      transform: translate3d(calc(var(--_deriva) * 0.3), calc(var(--_deriva) * 0.8), 0)
+        rotate(calc(var(--_rotacion) * -0.35));
+    }
+    75% {
+      transform: translate3d(calc(var(--_deriva) * -0.85), calc(var(--_deriva) * 0.15), 0)
+        rotate(calc(var(--_rotacion) * -1));
+    }
+  }
+  /* Solo dos animaciones, en envolturas 2D fuera de la escena 3D: así el
+     compositor no recompone las capas 3D enmascaradas en cada cuadro
+     (el balanceo 3D y las capas desfasadas costaban ~450 ms de TBT en
+     Lighthouse móvil; medido). */
+  .sig-float {
+    animation: sig-float var(--firma-deriva-duracion) ease-in-out infinite;
+  }
+  .sig-zoom {
+    animation: sig-zoom calc(var(--firma-duracion) / 2) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+  /* Pausa (botón/Escape, fuera de pantalla o pestaña oculta): todo se
+     congela donde está. */
+  .sig.is-paused *,
+  .sig.is-paused *::before,
+  html[data-motion='paused'] .sig *,
+  html[data-motion='paused'] .sig *::before {
+    animation-play-state: paused !important;
+  }
+  /* Quieta y completa ("bajo"): pose fija */
+  .sig.is-still *,
+  .sig.is-still *::before {
+    animation: none !important;
   }
 
   /* --- Apariciones al hacer scroll (solo con JS: html.reveal-ready) - */
@@ -574,6 +907,68 @@ html[data-fx='alto'] {
     .contact-dialog[open]::backdrop {
       opacity: 0;
     }
+  }
+}
+
+/* --- Ventana de trabajos: entrada y salida ---------------------------
+   Solo opacity y transform. El fondo se desenfoca "progresivamente":
+   el ::backdrop ya tiene el desenfoque y entra con un fundido (se anima
+   su opacidad, no el blur). Celular: la hoja sube desde abajo. Las
+   tarjetas aparecen escalonadas (--i). Sin nada con "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+  .works-dialog {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+    transition:
+      opacity 0.3s var(--ease-out-soft),
+      transform 0.45s var(--ease-out-soft),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  .works-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .works-dialog[open] {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+  @media (min-width: 48rem) {
+    .works-dialog {
+      transform: translate3d(0, 12px, 0) scale(0.94);
+    }
+    @starting-style {
+      .works-dialog[open] {
+        transform: translate3d(0, 12px, 0) scale(0.94);
+      }
+    }
+  }
+  .works-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.45s var(--ease-out-soft),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  .works-dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .works-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @keyframes works-card-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.97);
+    }
+  }
+  .works-dialog[open] .works-card {
+    animation: works-card-in 0.55s var(--ease-out-soft) both;
+    animation-delay: calc(0.18s + var(--i, 0) * 70ms);
   }
 }
 
@@ -987,12 +1382,35 @@ html.page-privacy {
   -webkit-mask-image: var(--fundido);
   mask-image: var(--fundido);
 }
+/* Valores efectivos del movimiento: variables de :root × intensidad */
+.sig {
+  --_deriva: calc(var(--firma-deriva) * var(--firma-amplitud));
+  --_rotacion: calc(var(--firma-rotacion) * var(--firma-amplitud));
+}
+/* Envolturas del movimiento (cada una anima UNA cosa, solo transform):
+   .sig-float (deriva + rotación) > .sig-zoom (zoom) > .sig-shift (puntero,
+   JS) > .sig-scene (perspectiva) > .sig-tilt (inclinación del puntero, JS)
+   > .sig-sculpture (pose 3D fija). */
+.sig-float,
+.sig-zoom,
+.sig-shift {
+  position: absolute;
+  inset: 0;
+}
+.sig-shift > .sig-scene {
+  position: relative;
+}
+.sig-tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
 .sig-sculpture {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transform: rotateX(10deg) rotateY(-20deg) rotateZ(-4deg);
+  transform: rotateX(7deg) rotateY(-10deg) rotateZ(-3deg); /* pose de la firma (quieta o en movimiento) */
 }
 /* Cada capa es la firma recortada (mask) y pintada con un color directo:
    reemplaza la cadena de filter del original, que era costosa. */
@@ -1082,6 +1500,17 @@ html.page-privacy {
   --sig-edge: #6532ac; /* = filter del borde de banner.html, medido en pantalla con Chrome */
   --sig-face: #141414; /* = brightness(0) invert(8%) */
 
+  /* MOVIMIENTO DE LA FIRMA (nivel "medio"; "alto" más abajo, "bajo" = quieta).
+     Todo con transform/opacity. Con "reducir movimiento", nada se mueve. */
+  --firma-zoom: 1.02; /* escala máxima del zoom (1 = sin zoom) */
+  --firma-duracion: 12s; /* ciclo completo del zoom (acerca y aleja) */
+  --firma-amplitud: 1; /* multiplica deriva y rotación (lo cambia el interruptor bajo/medio/alto) */
+  --firma-deriva: 3px; /* flotación en X/Y: 3 px en celular, 6 px desde 768 px */
+  --firma-deriva-duracion: 17s; /* ciclo de la flotación */
+  --firma-rotacion: 0.6deg; /* rotación en el plano (±) */
+  --firma-puntero: 12px; /* respuesta al mouse (±), solo escritorio */
+  --firma-puntero-giro: 2deg; /* inclinación con el mouse (±) */
+
   /* Celular (hasta 767 px): el hero es exactamente el primer pantallazo.
      Arriba el texto (tamaño fijo, nunca se achica); debajo, la firma ocupa
      el alto que queda y se escala para entrar ENTERA (ver el bloque
@@ -1096,11 +1525,12 @@ html.page-privacy {
   --sig-x: 56%; /* un poco a la derecha */
   --sig-y: 74%; /* (solo escritorio y tablet) */
   --sig-opacity: 0.8;
-  /* Parte de la caja de la firma sin trazo, arriba y abajo, contando la
-     oscilación del movimiento (medido: 6,7 % y 10,6 %; con margen).
-     Si se reemplaza public/brand/firma.svg, volver a medir. */
-  --firma-vacio-arriba: 0.055;
-  --firma-vacio-abajo: 0.09;
+  /* Parte de la caja de la firma sin trazo, arriba y abajo (medido: 6,7 %
+     y 10,6 %), menos lo que agregan el zoom (1 %), la deriva y la rotación,
+     con margen: así el trazo entra entero en cualquier momento del ciclo.
+     Si se reemplaza public/brand/firma.svg o se agranda el movimiento, volver a medir. */
+  --firma-vacio-arriba: 0.04;
+  --firma-vacio-abajo: 0.075;
   --firma-ocupa: calc(1 - var(--firma-vacio-arriba) - var(--firma-vacio-abajo));
   /* Lado de la caja: lo que permita el alto libre (100cqh = alto de la zona
      de la firma, .hero-frame), con tope por ancho. */
@@ -1113,6 +1543,7 @@ html.page-privacy {
 @media (min-width: 48rem) {
   :root {
     --sig-size: min(104vw, 92svh);
+    --firma-deriva: 6px;
     --sig-x: 50%;
     --sig-y: 56%;
     --sig-opacity: 0.7;
