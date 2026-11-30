@@ -10,8 +10,8 @@ const linkClass =
   'inline-flex min-h-11 min-w-11 items-center text-muted transition-colors duration-200 hover:text-ink lg:min-h-9';
 
 interface FooterProps {
-  /** Prefijo de los enlaces: '' en la página principal, '/' en otras páginas (lleva a /#/sitio/sección). */
-  base?: '' | '/';
+  /** Prefijo de los enlaces: '' en la página principal; en otras páginas, la carpeta de la página (BASE). */
+  base?: string;
 }
 
 export default function Footer({ base = '' }: FooterProps) {

@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { skipLinkLabel } from './config/site';
+import { BASE, skipLinkLabel } from './config/site';
 import { ContactProvider } from './context/ContactContext';
 import Footer from './components/Footer';
 import Logo from './components/Logo';
@@ -22,11 +22,11 @@ export default function PrivacyPage() {
 
       <header className="border-b border-line">
         <div className="container-site flex h-(--header-h) items-center justify-between gap-6">
-          <a href="/" className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1">
+          <a href={BASE} className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1">
             <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
           </a>
           <a
-            href="/"
+            href={BASE}
             className="group/back inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-[0.875rem] font-semibold text-accent-strong underline decoration-transparent underline-offset-[6px] hover:decoration-accent-strong"
           >
             <ArrowLeft
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <Footer base="/" />
+      <Footer base={BASE} />
       <ContactModal />
     </ContactProvider>
   );

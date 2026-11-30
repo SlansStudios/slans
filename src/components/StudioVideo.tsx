@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react';
-import { whoSection } from '../config/site';
+import { asset, whoSection } from '../config/site';
 
 const typeOf = (src: string) => (src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4');
 
@@ -13,7 +13,7 @@ const typeOf = (src: string) => (src.toLowerCase().endsWith('.webm') ? 'video/we
  */
 export default function StudioVideo() {
   const v = whoSection.video;
-  const src = v.src.trim();
+  const src = asset(v.src.trim());
   const transcript = v.transcript.trim();
 
   if (!src) {
@@ -34,15 +34,15 @@ export default function StudioVideo() {
         controls
         playsInline
         preload="none"
-        poster={v.poster.trim() || undefined}
+        poster={v.poster.trim() ? asset(v.poster.trim()) : undefined}
         aria-label={v.title}
         width={1920}
         height={1080}
       >
-        {v.srcWebm.trim() && <source src={v.srcWebm.trim()} type="video/webm" />}
+        {v.srcWebm.trim() && <source src={asset(v.srcWebm.trim())} type="video/webm" />}
         <source src={src} type={typeOf(src)} />
         {v.captions.trim() && (
-          <track kind="captions" src={v.captions.trim()} srcLang="es" label={v.captionsLabel} default />
+          <track kind="captions" src={asset(v.captions.trim())} srcLang="es" label={v.captionsLabel} default />
         )}
       </video>
 

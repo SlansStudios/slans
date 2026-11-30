@@ -87,6 +87,19 @@ export interface LogoAsset {
   height: number;
 }
 
+/**
+ * Carpeta donde está publicada la página ('/' en tu compu, '/slans/' en
+ * GitHub Pages). La define Vite (base en vite.config.ts).
+ */
+export const BASE: string = import.meta.env?.BASE_URL ?? '/';
+
+/**
+ * Convierte una ruta de public/ escrita desde la raíz ('/video/x.mp4') en la
+ * ruta real según dónde esté publicada la página. Las URLs completas
+ * (https://…) quedan igual.
+ */
+export const asset = (path: string) => (path.startsWith('/') && !path.startsWith('//') ? BASE + path.slice(1) : path);
+
 export const brand = {
   /**
    * NOMBRE DE LA MARCA: único lugar donde se escribe. Lo leen la página, el
@@ -113,9 +126,9 @@ export const brand = {
    *   (src2x: versión para pantallas de alta densidad)
    */
   logos: {
-    symbol: { src: '/brand/logo-symbol.webp', width: 38, height: 48 },
-    horizontal: { src: '/brand/logo-horizontal.webp', width: 146, height: 80 },
-    vertical: { src: '/brand/logo-vertical.webp', src2x: '/brand/logo-vertical@2x.webp', width: 200, height: 240 },
+    symbol: { src: asset('/brand/logo-symbol.webp'), width: 38, height: 48 },
+    horizontal: { src: asset('/brand/logo-horizontal.webp'), width: 146, height: 80 },
+    vertical: { src: asset('/brand/logo-vertical.webp'), src2x: asset('/brand/logo-vertical@2x.webp'), width: 200, height: 240 },
   } satisfies Record<string, LogoAsset>,
 };
 
@@ -144,7 +157,7 @@ export const legal = {
 
 export const privacy = {
   /** Ruta de la página. */
-  path: '/privacidad/',
+  path: asset('/privacidad/'),
   /** Fecha de la última actualización (AAAA-MM-DD). Cambiala cuando edites la política. */
   lastUpdated: '2026-11-23',
   footerLabel: 'Privacidad',
