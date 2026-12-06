@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// Fuentes autoalojadas (sin servicios externos). El navegador descarga
-// solo los subconjuntos que usa la página gracias a unicode-range.
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
+// Fuentes autoalojadas (sin servicios externos): Manrope variable (Inicio,
+// textos, botones y navegación) y Space Grotesk 700 (títulos de sección).
+// El navegador descarga solo los subconjuntos que usa la página gracias a unicode-range.
+import '@fontsource/space-grotesk/700.css';
 import '@fontsource-variable/manrope/wght.css';
 import './styles/index.css';
 

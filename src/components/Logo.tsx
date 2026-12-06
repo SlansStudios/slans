@@ -45,7 +45,7 @@ export default function Logo({ variant = 'symbol', height, mobileVariant, mobile
     return (
       <span
         translate="no"
-        className={`inline-flex items-center font-display text-[1.25rem] font-extrabold tracking-[-0.02em] text-ink ${className}`}
+        className={`inline-flex items-center font-sans text-[1.25rem] font-extrabold tracking-[-0.02em] text-ink ${className}`}
       >
         {brand.logoAlt}
       </span>

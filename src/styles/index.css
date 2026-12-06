@@ -26,16 +26,24 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* --- Tipografía ------------------------------------------------- */
-  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
-  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, sans-serif;
+  /* --- Tipografía -------------------------------------------------
+     ÚNICO lugar donde se eligen las familias (src/main.tsx las carga).
+     sans: Manrope variable — titular del Inicio, textos, botones,
+       navegación, preguntas y footer.
+     display: Space Grotesk 700 — títulos de sección y de tarjetas.
+     Cada una con su respaldo de métricas ajustadas (@font-face más abajo):
+     mientras la fuente carga, el texto ocupa casi lo mismo y no se corre. */
+  --font-display: 'Space Grotesk', 'Space Grotesk Respaldo', ui-sans-serif, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', 'Manrope Respaldo', ui-sans-serif, sans-serif;
 
   /* Escala fluida (mobile-first → escritorio) */
   --text-display: clamp(2.625rem, 1.35rem + 5.6vw, 5.75rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
 
-  --text-h2: clamp(2rem, 1.3rem + 2.9vw, 3.75rem);
+  /* Space Grotesk 700, 60 / 64,8 px y -1,8 px en escritorio (desde 1270 px);
+     28 px a 320 px: en Space Grotesk los títulos son más anchos */
+  --text-h2: clamp(1.75rem, 1.05rem + 3.4vw, 3.75rem);
   --text-h2--line-height: 1.08;
   --text-h2--letter-spacing: -0.03em;
 
@@ -71,6 +79,27 @@
 
   /* --- Movimiento ------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respaldos con las métricas de cada fuente (medidas sobre su subconjunto
+   latino frente a Arial): mismo ancho medio, misma altura de línea. Evitan
+   que el texto salte cuando llega la fuente (font-display: swap). */
+@font-face {
+  font-family: 'Manrope Respaldo';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto');
+  size-adjust: 102.2%;
+  ascent-override: 104.2%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Arial');
+  font-weight: 700;
+  size-adjust: 100.8%;
+  ascent-override: 97.6%;
+  descent-override: 29%;
+  line-gap-override: 0%;
 }
 
 /* Variables de layout usadas fuera de utilidades */
@@ -196,9 +225,9 @@ html[data-fx='alto'] {
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 750;
+    font-weight: 700; /* Space Grotesk se carga solo en 700 */
     text-wrap: balance;
-    }
+  }
 
 
   ::selection {
@@ -456,7 +485,7 @@ html[data-fx='alto'] {
   }
   .works-row__title {
     font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
   }
@@ -1370,12 +1399,6 @@ html.page-privacy {
   .hero .hero-content {
     padding-bottom: 4rem;
   }
-  .hero .hero-title {
-    max-width: 11em; /* "Tu web, ecommerce y / publicidad", como el boceto */
-  }
-  .hero .hero-title .text-accent {
-    max-width: 7.5em; /* "Con identidad / propia." */
-  }
   /* Botón: compacto, arriba a la izquierda (conserva 44 px de alto táctil) */
   .hero .hero-acciones {
     position: absolute;
@@ -1538,13 +1561,16 @@ html.page-privacy {
   text-shadow: 0 0 10px rgb(0 0 0 / 0.9);
 }
 .hero-title {
-  /* parte el texto como el boceto: "Web, ecommerce y / publicidad." y "Con identidad / propia." */
-  max-width: 9.7em;
-  font-family: var(--font-display);
+  /* Manrope 400 (Figma "tipografía", 1920 px: 65 / 77,5 px, -0,94 px).
+     Parte el texto como la referencia: "Tu web, ecommerce / y publicidad."
+     y "Con identidad / propia.". En Manrope, "Tu web, ecommerce" mide 8,93 em
+     y "Con identidad propia." 9,53 em: el ancho queda entre los dos. */
+  max-width: 9.2em;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--hero-title-size);
-  line-height: 1.24;
-  letter-spacing: -0.015em;
+  line-height: 1.192;
+  letter-spacing: -0.0145em;
   text-wrap: wrap;
 }
 .hero-title,
@@ -1611,9 +1637,10 @@ html.page-privacy {
     --sig-opacity: 0.7;
     --hero-pad-x: 6vw;
     --hero-text-top: max(30svh, calc(var(--header-h) + 5rem));
-    /* 3,8 vw como el boceto, pero también limitado por el alto: en pantallas
-       bajas (notebooks, escalado de Windows) todo entra sin scrollear */
-    --hero-title-size: clamp(2.25rem, min(3.8vw, 6.8svh), 4.5rem);
+    /* 65 px a 1920 de ancho (3,385 vw, Figma), pero también limitado por el
+       alto: en pantallas bajas (notebooks, escalado de Windows) todo entra
+       sin scrollear */
+    --hero-title-size: clamp(2.25rem, min(3.385vw, 6.1svh), 4.0625rem);
     --hero-sub-size: clamp(1rem, 1.17vw, 1.25rem);
   }
 }

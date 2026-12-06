@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource/space-grotesk/700.css';
 import '@fontsource-variable/manrope/wght.css';
 import './styles/index.css';
 

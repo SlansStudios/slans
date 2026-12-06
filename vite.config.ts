@@ -89,13 +89,14 @@ function brandFromConfig(): Plugin {
 }
 
 /**
- * Precarga de las dos tipografías (solo al compilar: los nombres llevan hash).
+ * Precarga de las dos tipografías, solo su subconjunto latino: Manrope variable
+ * y Space Grotesk 700 (solo al compilar: los nombres llevan hash).
  * Así el texto se pinta con su fuente final y no se corre al cargarla (CLS),
  * algo que se notaba con la pantalla de bienvenida (el Inicio se pinta debajo
  * de la bienvenida mientras carga).
  */
 function preloadFonts(): Plugin {
-  const fuentes = [/plus-jakarta-sans-latin-wght-normal-[\w-]+\.woff2$/, /manrope-latin-wght-normal-[\w-]+\.woff2$/];
+  const fuentes = [/space-grotesk-latin-700-normal-[\w-]+\.woff2$/, /manrope-latin-wght-normal-[\w-]+\.woff2$/];
   return {
     name: 'preload-fonts',
     transformIndexHtml: {

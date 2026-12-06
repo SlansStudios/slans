@@ -15,7 +15,7 @@ export default function Contact() {
   return (
     <section id="contacto" aria-labelledby="contacto-title" data-inview="" className="relative overflow-hidden">
       <div className="container-site">
-        <div className="contact-panel relative isolate overflow-hidden rounded-lg border border-line bg-surface px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-28">
+        <div className="contact-panel relative isolate overflow-hidden rounded-lg border border-line bg-surface px-5 py-16 min-[23.5rem]:px-6 sm:px-12 sm:py-20 lg:px-20 lg:py-28">
           {/* Resplandor que respira (--fx-orbit-glow-duration), en todos los anchos */}
           <div
             aria-hidden="true"

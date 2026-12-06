@@ -143,7 +143,7 @@ export default function Header({ className = '' }: { className?: string }) {
                 <a
                   href={sitioHref(item.target)}
                   onClick={() => closeMenu(false)}
-                  className="flex min-h-16 items-center justify-between font-display text-[1.625rem] font-bold tracking-[-0.02em] text-ink transition-colors hover:text-accent"
+                  className="flex min-h-16 items-center justify-between font-sans text-[1.625rem] font-bold tracking-[-0.02em] text-ink transition-colors hover:text-accent"
                 >
                   {item.label}
                 </a>

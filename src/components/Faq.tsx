@@ -24,13 +24,13 @@ export default function Faq() {
   return (
     <Section id="preguntas" labelledBy="preguntas-title" divider>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-6">
           <h2 id="preguntas-title" data-reveal className="max-w-[14ch] text-h2 lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
             {faqSection.title}
           </h2>
         </div>
 
-        <div className="border-t border-line lg:col-span-7">
+        <div className="border-t border-line lg:col-span-6">
           {faqs.map((item, index) => {
             const isOpen = open.has(index);
             const buttonId = `faq-boton-${index}`;
@@ -44,7 +44,7 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(index)}
-                    className="group flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[1.125rem] leading-snug font-bold tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-accent sm:text-[1.25rem]"
+                    className="group flex w-full items-center justify-between gap-6 py-6 text-left font-sans text-[1.125rem] leading-snug font-bold tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-accent sm:text-[1.25rem]"
                   >
                     <span>{item.question}</span>
                     <span
