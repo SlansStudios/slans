@@ -234,16 +234,41 @@ export const effects = {
 export type SplashFrecuencia = 'sesion' | 'siempre';
 
 /**
- * Telón con la firma que se abre al entrar por el Inicio (#/): la firma del
- * telón crece hacia la del hero y el Inicio nace desde su centro.
- * - Se omite con "reducir movimiento", con effects.intensity = 'bajo', al
- *   entrar directo a otra ruta y (con 'sesion') si ya se vio en la pestaña.
- * - Se saltea con cualquier tecla o clic.
+ * Etapas de la bienvenida, en orden (src/lib/splash.ts las recorre):
+ * - 'apertura': pantalla violeta con la firma sólida (oscura) grande y
+ *   centrada y el nombre arriba (Figma "splash screen 1").
+ * - 'cierre': el violeta se achica como un cuadrado hacia el centro de la
+ *   firma; afuera queda el fondo del sitio y la firma sólida, del mismo
+ *   color, se funde con él. El nombre pasa a violeta.
+ * - 'bienvenida': el cuadrado y el relleno se desvanecen, aparecen los
+ *   contornos de la firma y la firma va a la izquierda; entra el mensaje
+ *   (Figma "splash screen").
+ * - 'pausa': quieto.
+ * - 'inicio': la firma va a su lugar del Inicio, se va lo que quede de la
+ *   bienvenida y entran título, descripción y botón ('entrada': desde la
+ *   izquierda o desde abajo).
+ */
+export type SplashEtapa =
+  | { tipo: 'apertura'; ms: number }
+  | { tipo: 'cierre'; ms: number }
+  | { tipo: 'bienvenida'; ms: number }
+  | { tipo: 'pausa'; ms: number }
+  | { tipo: 'inicio'; ms: number; entrada: 'izquierda' | 'abajo' };
+
+/**
+ * Pantalla de bienvenida al entrar por el Inicio (#/). La firma es UNA sola
+ * en toda la secuencia: la firma 3D del hero (HeroSignature), que durante la
+ * bienvenida se dibuja encima del violeta; solo cambian la opacidad de su
+ * relleno sólido, la de sus contornos y su posición/escala (transform).
+ * - Se omite con "reducir movimiento", con effects.intensity = 'bajo', con la
+ *   animación pausada, al entrar directo a otra ruta y (con 'sesion') si ya
+ *   se vio en la pestaña.
+ * - Se saltea con cualquier tecla (Escape, Enter…), clic o toque.
  * - Para verla de nuevo mientras se trabaja: agregar ?splash=1 a la URL
  *   (por ejemplo http://localhost:5173/?splash=1#/).
- * El marcado y su CSS mínimo están en index.html (se ven desde el primer
- * pintado); la lógica, en src/lib/splash.ts. vite.config.ts copia estos
- * valores a index.html al compilar.
+ * El fondo violeta y los textos están en index.html (se ven desde el primer
+ * pintado; vite.config.ts copia estos valores); la lógica, en
+ * src/lib/splash.ts.
  */
 export const splash = {
   /** false = nunca se muestra. */
@@ -254,12 +279,45 @@ export const splash = {
    * 'siempre': en cada carga del Inicio.
    */
   frecuencia: 'sesion' as SplashFrecuencia,
-  /** Firma quieta antes de abrirse, en milisegundos. */
-  pausaMs: 800,
-  /** Apertura del telón y entrada del Inicio, en milisegundos. */
-  expansionMs: 1350,
-  /** Color del telón. */
-  fondo: '#101014', // = --color-bg del sitio (src/styles/index.css)
+  /** Violeta de la apertura (fill del frame "splash screen 1" de Figma). Oscuro encima: 5,44:1. */
+  violeta: '#9374f2',
+  /** Fondo oscuro del sitio (= --color-bg en src/styles/index.css): color de la firma sólida y del nombre. */
+  fondo: '#101014',
+  /** Celular: el mismo corte que usa el resto del sitio (hasta 767 px). */
+  celular: '(max-width: 47.99rem)',
+  /** Etapas en escritorio y en celular (tiempos en milisegundos). */
+  etapas: {
+    escritorio: [
+      { tipo: 'apertura', ms: 700 },
+      { tipo: 'cierre', ms: 900 },
+      { tipo: 'bienvenida', ms: 650 },
+      { tipo: 'pausa', ms: 1200 },
+      { tipo: 'inicio', ms: 850, entrada: 'izquierda' },
+    ],
+    celular: [
+      { tipo: 'apertura', ms: 700 },
+      { tipo: 'cierre', ms: 900 },
+      { tipo: 'inicio', ms: 900, entrada: 'abajo' },
+    ],
+  } satisfies Record<'escritorio' | 'celular', SplashEtapa[]>,
+  /** Curva de todos los movimientos. */
+  curva: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  /** Cambio de color del nombre (oscuro → violeta) durante el cierre. */
+  nombreMs: 300,
+  /** Desvanecer el cuadrado y aparecer los contornos. */
+  fundidoMs: 300,
+  /** Entrada del texto (cada elemento) y demora entre uno y otro. */
+  textoMs: 550,
+  cascadaMs: 80,
+  /** Firma sólida: alto respecto de la pantalla (Figma: 745 / 920) y ancho máximo en celular. */
+  firmaAlto: 0.81,
+  firmaAnchoMax: 0.84,
+  /** Lado del cuadrado, respecto del alto de la firma. */
+  cuadrado: 0.35,
+  /** Mensaje de la bienvenida (solo escritorio). */
+  mensaje: ['Diseñamos', 'tu personalidad.'] as const,
+  /** Si la página tardó más que esto en dibujar la firma, no se espera: va directo al Inicio. */
+  limiteCargaMs: 2500,
 };
 
 /* ------------------------------------------------------------------ */

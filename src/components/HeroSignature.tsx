@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { firmaCapas } from '../lib/firmaCaja';
+import { firmaCaja, firmaCapas } from '../lib/firmaCaja';
 
 /**
  * Firma 3D del hero. Reproduce assets-origen/motion/banner.html en React,
@@ -22,19 +22,35 @@ import { firmaCapas } from '../lib/firmaCaja';
  * - still (reducir movimiento o efectos en "bajo"): .is-still, sin
  *   animaciones, la firma quieta y completa en su pose fija.
  *
+ * PANTALLA DE BIENVENIDA (src/lib/splash.ts): esta misma firma es la única
+ * de toda la secuencia. Para eso tiene, además:
+ * - .sig-viaje: envoltura exterior que la lleva (transform) de la pantalla
+ *   violeta a la bienvenida y al Inicio.
+ * - .sig-solida: la S rellena (public/brand/firma-solida.svg, mismo lienzo y
+ *   mismo path que firma.svg), en el plano de la cara, con la misma pose. Solo
+ *   se ve en la apertura violeta; fuera de la bienvenida tiene opacidad 0.
+ *   Está fuera de .sig-scene para que su opacidad y la de los contornos
+ *   (.sig-scene entera, así no se ve una capa a través de otra) cambien por
+ *   separado.
+ * - .sig-trazo: caja vacía e invisible sobre el trazo, en el plano de la cara:
+ *   su getBoundingClientRect() da dónde se ve la S en pantalla.
+ *
  * Para cambiar la firma alcanza con reemplazar public/brand/firma.svg
- * (lienzo 440 × 440, fondo transparente). El color del SVG no importa.
+ * (lienzo 440 × 440, fondo transparente; luego `npm run firma-solida` y
+ * src/lib/firmaCaja.ts). El color del SVG no importa.
  */
 
 /**
  * Profundidad total del borde (18 px, igual que el original) y capas: 18
- * como el original; 8 en pantallas táctiles o angostas. En src/lib/firmaCaja.ts
- * porque el splash (index.html) arma su firma con los mismos valores.
+ * como el original; 8 en pantallas táctiles o angostas (src/lib/firmaCaja.ts).
  */
 const EDGE_DEPTH = firmaCapas.profundidad;
 const EDGE_LAYERS = firmaCapas.capas;
 const EDGE_LAYERS_LITE = firmaCapas.capasLite;
 const LITE_QUERY = firmaCapas.liteQuery;
+/** Caja de la S en el lienzo (.sig-trazo; la mide src/lib/splash.ts). */
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+const TRAZO = { left: pct(firmaCaja.x), top: pct(firmaCaja.y), width: pct(firmaCaja.ancho), height: pct(firmaCaja.alto) };
 /** Puntero: solo con mouse/trackpad. */
 const POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 /** Suavizado del puntero (0–1 por cuadro: más chico = más lento). */
@@ -151,18 +167,22 @@ export default function HeroSignature({ pointerRef, running, still, label }: Pro
 
   return (
     <div ref={rootRef} className={`sig${state}`} role="img" aria-label={label}>
-      <div className="sig-float">
-        <div className="sig-zoom">
-          <div ref={shiftRef} className="sig-shift">
-            <div className="sig-scene">
-              <div ref={tiltRef} className="sig-tilt">
-                <div className="sig-sculpture">
-                  {edges}
-                  <div aria-hidden="true" className="sig-face">
-                    <div className="sig-layer" />
+      <div className="sig-viaje">
+        <div className="sig-float">
+          <div className="sig-zoom">
+            <div ref={shiftRef} className="sig-shift">
+              <div className="sig-scene">
+                <div ref={tiltRef} className="sig-tilt">
+                  <div className="sig-sculpture">
+                    {edges}
+                    <div aria-hidden="true" className="sig-face">
+                      <div className="sig-layer" />
+                    </div>
+                    <div aria-hidden="true" className="sig-trazo" style={TRAZO} />
                   </div>
                 </div>
               </div>
+              <div aria-hidden="true" className="sig-solida" />
             </div>
           </div>
         </div>

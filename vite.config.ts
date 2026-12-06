@@ -1,9 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { readFileSync } from 'node:fs';
 import { brand, effects, seo, splash } from './src/config/site.ts';
-import { firmaCaja, firmaCapas } from './src/lib/firmaCaja.ts';
 
 /**
  * Carpeta donde se publica la página. '/' en tu compu y en un dominio propio;
@@ -15,64 +13,24 @@ const base = process.env.BASE_PATH || '/';
 
 /**
  * Pantalla de bienvenida (index.html): valores de splash y effects en
- * src/config/site.ts, y la firma de public/brand/firma.svg copiada en línea
- * (sin pedido aparte: se ve en el primer pintado y sigue al archivo si cambia).
+ * src/config/site.ts. La firma no va acá: es la del hero (src/lib/splash.ts).
  */
 function splashValues(): Record<string, string> {
-  const svg = readFileSync(new URL('./public/brand/firma.svg', import.meta.url), 'utf8');
-  const grupo = /<g\b[^>]*>[\s\S]*<\/g>/.exec(svg)?.[0] ?? '';
-  const firma = grupo
-    .replace(/\s(id|style)="[^"]*"/g, '')
-    .replace('<g', '<g id="splash-firma"')
-    .replace(/>\s+</g, '><');
-  const fondo = /^#[0-9a-fA-F]{3,8}$/.test(splash.fondo) ? splash.fondo : '#101014';
-  // Los degradados del telón (userSpaceOnUse) se miden en las coordenadas del
-  // trazo, que en firma.svg está dentro de un <g transform="matrix(...)">: se
-  // pasan los bordes del lienzo (x 0 y 440) a esas coordenadas.
-  const m = /transform="matrix\(([^)]*)\)"/.exec(grupo)?.[1].split(/[\s,]+/).map(Number);
-  const [escala, , , , dx] = m && m.length === 6 && m.every(Number.isFinite) ? m : [1, 0, 0, 1, 0, 0];
-  const gx = (x: number) => ((x - dx) / escala).toFixed(2);
-  // Capas del borde, de la más profunda (i = capas) a la más cercana, como el
-  // hero; las que sobran en pantallas táctiles o angostas llevan splash-extra.
-  const capas = Array.from({ length: firmaCapas.capas }, (_, j) => {
-    const i = firmaCapas.capas - j;
-    const extra = i > firmaCapas.capasLite ? ' splash-extra' : '';
-    return `<use href="#splash-firma" class="splash-capa splash-borde${extra}" style="--i:${i}" />`;
-  }).join('');
-  // Fundido hacia la derecha (= máscara de .sig-scene): proporción del color
-  // (--t) y opacidad (--a) en cada parada; ver .splash-g en index.html.
-  const paradas = [
-    [0.3, 1],
-    [0.5, 0.94],
-    [0.7, 0.76],
-    [1, 0.5],
-  ]
-    .map(([o, t]) => `<stop offset="${o}" style="--t:${Math.round(t * 100)}%;--a:${t}" />`)
-    .join('');
-  const degradados = ['borde', 'cara', 'brillo']
-    .map(
-      (n) =>
-        `<linearGradient id="splash-g-${n}" class="splash-g" x1="${gx(0)}" x2="${gx(440)}" y1="0" y2="0" gradientUnits="userSpaceOnUse">${paradas}</linearGradient>`,
-    )
-    .join('');
+  const color = (c: string, otro: string) => (/^#[0-9a-fA-F]{3,8}$/.test(c) ? c : otro);
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return {
     SPLASH_CONFIG: JSON.stringify({
       enabled: splash.enabled,
       frecuencia: splash.frecuencia,
       fx: effects.intensity,
+      limite: splash.limiteCargaMs,
+      solida: `${base}brand/firma-solida.svg`,
     }),
-    SPLASH_FONDO: fondo,
-    SPLASH_EXPANSION: `${Math.max(0, Math.round(splash.expansionMs))}ms`,
-    SPLASH_FIRMA: firma,
-    SPLASH_ANCHO: String(firmaCaja.ancho),
-    SPLASH_CX: String(firmaCaja.cx),
-    SPLASH_CY: String(firmaCaja.cy),
-    SPLASH_CAPAS: capas,
-    SPLASH_DEGRADADOS: degradados,
-    SPLASH_CAPAS_N: String(firmaCapas.capas),
-    SPLASH_CAPAS_LITE: String(firmaCapas.capasLite),
-    SPLASH_PROFUNDIDAD: String(firmaCapas.profundidad),
-    SPLASH_LITE: firmaCapas.liteQuery,
+    SPLASH_VIOLETA: color(splash.violeta, '#9374f2'),
+    SPLASH_FONDO: color(splash.fondo, '#101014'),
+    SPLASH_CELULAR: /^\([a-z-]+:\s*[\d.]+(rem|px|em)\)$/.test(splash.celular) ? splash.celular : '(max-width: 47.99rem)',
+    SPLASH_MENSAJE_1: esc(splash.mensaje[0]),
+    SPLASH_MENSAJE_2: esc(splash.mensaje[1]),
   };
 }
 
@@ -134,7 +92,7 @@ function brandFromConfig(): Plugin {
  * Precarga de las dos tipografías (solo al compilar: los nombres llevan hash).
  * Así el texto se pinta con su fuente final y no se corre al cargarla (CLS),
  * algo que se notaba con la pantalla de bienvenida (el Inicio se pinta debajo
- * del telón mientras carga).
+ * de la bienvenida mientras carga).
  */
 function preloadFonts(): Plugin {
   const fuentes = [/plus-jakarta-sans-latin-wght-normal-[\w-]+\.woff2$/, /manrope-latin-wght-normal-[\w-]+\.woff2$/];

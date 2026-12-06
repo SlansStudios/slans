@@ -654,35 +654,53 @@ html[data-fx='alto'] {
   }
 
   /* --- Pantalla de bienvenida (index.html, src/lib/splash.ts) -------
-     El texto del hero nace desde el centro del telón (0,28 → 1, con la
-     curva del telón). La firma 3D se oculta mientras la del telón viaja
-     hasta su lugar (animarla debajo costaba ~1,2 s de TBT en Lighthouse
-     móvil), y reaparece en ese mismo lugar al retirarse el telón. Su
-     propia entrada (data-enter, visual-in) se omite en esa carga, y el
-     movimiento continuo arranca recién entonces. */
-  @keyframes hero-nace {
-    from {
-      /* 1 % y no 0: el navegador registra que el texto empieza a verse en
-         ese momento (LCP) y no recién al terminar la animación. */
-      opacity: 0.01;
-      transform: scale(var(--nace-desde, 0.28));
-    }
-  }
-  html[data-splash='expand'] .hero > .hero-content {
-    transform-origin: var(--nace-x, 50%) var(--nace-y, 50%);
-    animation: hero-nace var(--expansion, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  /* El texto va por encima de la firma también durante la apertura (en el
-     celular se superponen): sube por encima del telón (#splash, z-index 1000),
-     para lo cual el hero deja de aislar su contexto de apilado mientras tanto. */
+     La firma del hero es la única de la secuencia: mientras dura
+     (html[data-splash]) se dibuja por encima del violeta (#splash,
+     z-index 1000), quieta, opaca y con su relleno sólido visible y los
+     contornos ocultos; splash.ts la lleva (.sig-viaje) y cambia esas dos
+     opacidades con la Web Animations API. El texto del Inicio queda debajo
+     del violeta al 1 % (así el navegador registra su pintado, LCP, sin que
+     se vea) hasta que entra. Al terminar se quitan el atributo y las animaciones: todo
+     vuelve a estos valores de reposo, que coinciden con el último cuadro.
+     Su propia entrada (data-enter, visual-in) se omite en esa carga. */
   html[data-splash] .hero {
     isolation: auto;
   }
-  html[data-splash] .hero > .hero-content {
+  html[data-splash] .hero-frame {
     z-index: 1001;
   }
-  html[data-splash='expand'] .hero .sig {
-    visibility: hidden; /* quieta y tapada por el telón antes; oculta mientras la del telón viaja */
+  /* El texto queda debajo del violeta (tapado: al 1 % su sombra oscura se
+     notaba sobre el violeta) y pasa por encima de la firma recién cuando
+     entra (etapa 'inicio'; en el celular se superponen). */
+  html[data-splash='inicio'] .hero > .hero-content {
+    z-index: 1002;
+  }
+  html[data-splash] .hero-text > * {
+    opacity: 0.01; /* 1 % y no 0: cuenta como pintado (LCP) */
+  }
+  /* Y del color del fondo, sin sombra, hasta que entra: al 1 % la sombra
+     oscura todavía se distinguía (1–3 niveles) sobre el fondo. */
+  html[data-splash]:not([data-splash='inicio']) :is(.hero-title, .hero-title *, .hero-subtitle) {
+    color: var(--color-bg) !important;
+    text-shadow: none !important;
+  }
+  html[data-splash] .hero-acciones {
+    opacity: 0; /* el botón no cuenta para el LCP */
+  }
+  html[data-splash] .hero-eyebrow {
+    opacity: 0;
+  }
+  html[data-splash] .sig {
+    opacity: 1; /* la opacidad del hero la llevan los contornos (.sig-scene) */
+  }
+  html[data-splash] .sig-scene {
+    opacity: 0;
+  }
+  html[data-splash] .sig-solida {
+    display: block;
+  }
+  html[data-splash] .sig-viaje {
+    will-change: transform;
   }
   .hero--desde-splash .sig,
   .hero--desde-splash [data-enter] > * {
@@ -690,11 +708,6 @@ html[data-fx='alto'] {
   }
   html[data-splash] .sig * {
     animation: none !important;
-  }
-  /* Continúa la flotación y el zoom que traía la firma del telón */
-  .hero--desde-splash .sig-float,
-  .hero--desde-splash .sig-zoom {
-    animation-delay: var(--splash-desfase, 0s);
   }
 
   /* --- Firma del hero: movimiento continuo (solo transform/opacity) -
@@ -1429,6 +1442,7 @@ html.page-privacy {
    .sig-float (deriva + rotación) > .sig-zoom (zoom) > .sig-shift (puntero,
    JS) > .sig-scene (perspectiva) > .sig-tilt (inclinación del puntero, JS)
    > .sig-sculpture (pose 3D fija). */
+.sig-viaje,
 .sig-float,
 .sig-zoom,
 .sig-shift {
@@ -1471,6 +1485,27 @@ html.page-privacy {
 }
 .sig-face > .sig-layer {
   background-color: var(--sig-face);
+}
+/* Bienvenida (src/lib/splash.ts): la S rellena del color del fondo, en el
+   plano de la cara y con la misma pose (= perspectiva de .sig-scene, pose de
+   .sig-sculpture y translateZ de .sig-face). Solo existe mientras dura la
+   bienvenida (html[data-splash] la muestra). */
+.sig-solida {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--color-bg);
+  -webkit-mask: url('/brand/firma-solida.svg') center / 100% 100% no-repeat;
+  mask: url('/brand/firma-solida.svg') center / 100% 100% no-repeat;
+  transform: perspective(1000px) rotateX(7deg) rotateY(-10deg) rotateZ(-3deg) translateZ(1px);
+}
+/* Caja invisible sobre la S, en el plano de la cara: splash.ts la mide.
+   Posición y tamaño: src/lib/firmaCaja.ts (HeroSignature.tsx). */
+.sig-trazo {
+  position: absolute;
+  transform: translateZ(1px);
+  pointer-events: none;
 }
 
 /* --- Texto ------------------------------------------------------------ */

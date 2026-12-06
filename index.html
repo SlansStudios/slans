@@ -41,11 +41,13 @@
     <meta name="twitter:image" content="%BASE%og.png" />
 
     <!--
-      Pantalla de bienvenida (splash). Valores en src/config/site.ts (splash);
-      la firma es public/brand/firma.svg copiada en línea al compilar, así se ve
-      en el primer pintado sin otro pedido. Este script decide antes de pintar
-      si se muestra (marca <html data-splash="on">); la apertura y el retiro
-      los maneja src/lib/splash.ts. Para verla de nuevo: ?splash=1 en la URL.
+      Pantalla de bienvenida (splash). Valores en src/config/site.ts (splash).
+      Acá está lo que se ve desde el primer pintado: el fondo violeta, el
+      nombre y el mensaje de la bienvenida. La firma NO está acá: es la firma
+      3D del hero (src/components/HeroSignature.tsx), la misma en toda la
+      secuencia, que src/lib/splash.ts dibuja encima del violeta y mueve.
+      Este script decide antes de pintar si se muestra (marca
+      <html data-splash="on">). Para verla de nuevo: ?splash=1 en la URL.
     -->
     <script>
       (function (c) {
@@ -66,9 +68,16 @@
           if (c.fx === 'bajo' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           if (!forzar && (!inicio || visto)) return;
           d.setAttribute('data-splash', 'on');
-          // Red de seguridad: si la página no llegara a cargar, el telón se retira solo.
+          // La firma sólida de la apertura, pedida ya (solo si hay bienvenida).
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.href = c.solida;
+          document.head.appendChild(l);
+          // Red de seguridad: si la página no llega a arrancar la secuencia
+          // (splash.ts cambia "on" por "run"), el violeta se retira solo.
           setTimeout(function () {
-            if (!d.hasAttribute('data-splash')) return;
+            if (d.getAttribute('data-splash') !== 'on') return;
             d.removeAttribute('data-splash');
             var s = document.getElementById('splash');
             if (s) s.remove();
@@ -76,7 +85,7 @@
               e.inert = false;
               e.removeAttribute('data-splash-inert');
             });
-          }, 5000);
+          }, c.limite + 500);
         } catch (e) {}
       })(%SPLASH_CONFIG%);
     </script>
@@ -86,251 +95,78 @@
       }
       html[data-splash] {
         overflow: hidden; /* scroll bloqueado mientras corre (el Inicio ocupa una pantalla: no hay salto) */
-        --expansion: %SPLASH_EXPANSION%; /* también la usa el hero (index.css) */
-        --curva: cubic-bezier(0.22, 1, 0.36, 1);
       }
       html[data-splash] #splash {
         display: block;
         position: fixed;
         inset: 0;
         z-index: 1000;
-        --ancho: clamp(105px, 14vw, 165px); /* ancho del trazo */
-        --lienzo: calc(var(--ancho) / %SPLASH_ANCHO%); /* lado del lienzo de firma.svg */
-      }
-      .splash-fondo {
-        position: absolute;
-        inset: 0;
-        background: %SPLASH_FONDO%;
-      }
-      /* Mientras el telón está quieto, el texto del Inicio (debajo) no se pinta:
-         así el cambio de tipografía al cargar no cuenta como corrimiento (CLS). */
-      html[data-splash='on'] .hero-content {
-        opacity: 0;
-      }
-      /* La firma del telón está construida como la del hero (HeroSignature.tsx,
-         .sig* en index.css): las mismas capas de public/brand/firma.svg (borde
-         con relieve y cara), los mismos colores (--sig-edge, --sig-face), el
-         mismo fundido hacia la derecha y la misma opacidad (--sig-opacity)
-         desde el primer cuadro. Al terminar la apertura, la del hero la
-         reemplaza en el mismo lugar sin cambio de color ni de brillo.
-         Cambia solo la técnica, por rendimiento: todo en UNA sola SVG con la
-         pose 3D, sin máscaras (una máscara sobre una capa que crece costaba
-         300–1100 ms de TBT en Lighthouse móvil, y una capa 3D por cada capa
-         del relieve, hasta 3 s).
-         Tamaño: la caja mide siempre lo que la caja de la firma del hero
-         (--base = lado del hero / --lienzo; lo calcula el script que sigue al
-         telón, antes del primer pintado, y splash.ts lo confirma) y se dibuja
-         reducida 1/base. Así el relieve y la perspectiva son los del hero en
-         píxeles reales, y el navegador no agranda una imagen chica. El centro
-         del trazo queda en el centro de la pantalla. */
-      .splash-mueve {
-        --caja: calc(var(--lienzo) * var(--base, 1));
-        position: absolute;
-        width: var(--caja);
-        height: var(--caja);
-        left: calc(50% - var(--caja) * %SPLASH_CX%);
-        top: calc(50% - var(--caja) * %SPLASH_CY%);
-        transform-origin: calc(var(--caja) * %SPLASH_CX%) calc(var(--caja) * %SPLASH_CY%);
-        transform: scale(calc(1 / var(--base, 1)));
-      }
-      .splash-flota,
-      .splash-zoom {
-        position: absolute;
-        inset: 0;
-      }
-      /* = .sig (estirada 8 % a lo ancho, con su opacidad) > .sig-scene
-         (perspectiva) > .sig-sculpture (pose) */
-      .splash-logo {
-        display: block;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        opacity: var(--sig-opacity, 1);
-        transform: scale(1.08, 1) perspective(calc(var(--p) * 1px)) rotateX(7deg) rotateY(-10deg) rotateZ(-3deg);
-      }
-      /* Relieve: en el hero, cada capa del borde está translateZ(-z) detrás de
-         la cara. Vista en perspectiva, una capa paralela se ve igual que la
-         cara escalada alrededor del punto donde la perpendicular desde el ojo
-         toca el plano (proyección central entre planos paralelos: exacto, sin
-         aproximar). Con la pose de arriba, esa perpendicular es
-         (0,16574; 0,13072; 0,97747) en el plano de la firma (fila 3 de la
-         rotación; si cambia la pose, recalcular). En unidades del SVG (440 =
-         lado del hero, --l px):
-           punto fijo = 220 + p · (0,16574; 0,13072) · 440 / l
-           escala     = p · 0,97747 / (p · 0,97747 + z)              */
-      #splash {
-        --p: 1000; /* perspectiva de .sig-scene, px (splash.ts la confirma) */
-        --l: 1000; /* lado de la firma del hero, px (script de abajo y splash.ts) */
-        --capas: %SPLASH_CAPAS_N%;
-      }
-      .splash-capa {
-        transform-origin: calc((220 + var(--p) * 0.16574 * 440 / var(--l)) * 1px)
-          calc((220 + var(--p) * 0.13072 * 440 / var(--l)) * 1px);
-        transform: scale(calc(var(--p) * 0.97747 / (var(--p) * 0.97747 + var(--z))));
-      }
-      /* Borde: de la capa más profunda a la más cercana, como el hero */
-      .splash-borde {
-        --z: calc(var(--i) * %SPLASH_PROFUNDIDAD% / var(--capas));
-        fill: url(#splash-g-borde);
-      }
-      /* Pantallas táctiles o angostas: menos capas, como el hero */
-      @media %SPLASH_LITE% {
-        #splash {
-          --capas: %SPLASH_CAPAS_LITE%;
-        }
-        .splash-extra {
-          display: none;
-        }
-      }
-      /* Cara oscura 1 px por delante, con el reflejo claro del borde: en el hero
-         es un drop-shadow de 0,7 px al 48 % sobre la cara; acá, una copia clara
-         corrida arriba a la izquierda, debajo de la cara (--brillo en unidades
-         del SVG). */
-      .splash-cara {
-        --z: -1;
-        fill: url(#splash-g-cara);
-      }
-      .splash-brillo {
-        --z: -1;
-        fill: url(#splash-g-brillo);
-        transform: scale(calc(var(--p) * 0.97747 / (var(--p) * 0.97747 + var(--z))))
-          translate(calc(var(--brillo, 1.2px) * -1), calc(var(--brillo, 1.2px) * -1));
-      }
-      /* = máscara --fundido de .sig-scene (hacia la derecha: 100 % hasta el
-         30 % del ancho, 94 % al 50, 76 % al 70 y 50 % al final), aplicada al
-         conjunto y no capa por capa (eso dejaba ver el borde a través de la
-         cara): como el fondo es liso, cada color opaco se mezcla con el fondo
-         en esa proporción; el reflejo, semitransparente, baja su opacidad.
-         Fuera del trazo no se pinta nada (una capa encima que fundiera hacia
-         el fondo dejaba bandas de ±1 nivel). */
-      .splash-g > stop {
-        stop-color: color-mix(in srgb, var(--color) var(--t), %SPLASH_FONDO%);
-      }
-      #splash-g-borde {
-        --color: var(--sig-edge, #6532ac);
-      }
-      #splash-g-cara {
-        --color: var(--sig-face, #141414);
-      }
-      #splash-g-brillo > stop {
-        stop-color: #f8f5ff;
-        stop-opacity: calc(0.48 * var(--a));
-      }
-      /* Resplandor del mismo violeta (--sig-edge), detrás de la firma, solo
-         mientras está chica: la hace legible sobre el telón y se apaga en la
-         primera mitad del viaje, así al llegar es idéntica a la del hero.
-         Son contornos semitransparentes cada vez más anchos (--grosor en
-         unidades del trazo de firma.svg), no un filtro de desenfoque: el
-         filtro, sobre una capa del tamaño de la firma del hero, retrasaba
-         ~150 ms el LCP en Lighthouse móvil (medido). */
-      .splash-resplandor {
-        --z: calc(%SPLASH_PROFUNDIDAD% / 2);
-        fill: var(--sig-edge, #6532ac);
-        stroke: var(--sig-edge, #6532ac);
-        stroke-linejoin: round;
-      }
-      .splash-resplandor > use {
-        stroke-width: var(--grosor);
-        opacity: var(--opacidad);
-      }
-      /* Mismo movimiento continuo que la firma del hero (.sig-float y .sig-zoom,
-         keyframes en index.css), desde que empieza el viaje. La deriva se divide
-         por la escala final para que, ya crecida, mida lo mismo que en el hero.
-         Al reemplazarla, la firma 3D sigue en el mismo punto del ciclo. */
-      .splash-flota {
-        --_deriva: calc(var(--firma-deriva, 3px) * var(--firma-amplitud, 1) * var(--base, 1) / var(--hacia-escala, 1));
-        --_rotacion: calc(var(--firma-rotacion, 0.6deg) * var(--firma-amplitud, 1));
-      }
-      html[data-splash='expand'] .splash-flota {
-        animation: sig-float var(--firma-deriva-duracion, 17s) ease-in-out infinite;
-      }
-      html[data-splash='expand'] .splash-zoom {
-        animation: sig-zoom calc(var(--firma-duracion, 12s) / 2) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-      }
-      /* Apertura: el fondo se desvanece y la firma viaja hasta el lugar y el
-         tamaño de la firma del hero (--hacia-*: src/lib/splash.ts), que la
-         reemplaza al terminar. La opacidad ya es la del hero desde el principio
-         (--hacia-opacidad = --sig-opacity: no cambia). Sin medidas: crece 2,8 y
-         se desvanece. */
-      html[data-splash='expand'] #splash {
         pointer-events: none;
       }
-      html[data-splash='expand'] .splash-fondo {
-        animation: splash-fondo var(--expansion) var(--curva) forwards;
+      /* Apertura: el violeta a pantalla completa. En el cierre se achica
+         (transform: scale) hasta un cuadrado centrado en la firma
+         (--cx/--cy: src/lib/splash.ts); afuera queda el fondo del sitio. */
+      .splash-violeta {
+        position: absolute;
+        inset: 0;
+        background: %SPLASH_VIOLETA%;
+        transform-origin: var(--cx, 50%) var(--cy, 54.5%);
+        will-change: transform;
       }
-      html[data-splash='expand'] .splash-mueve {
-        animation: splash-mueve var(--expansion) var(--curva) forwards;
+      /* El nombre, oscuro sobre el violeta (5,44:1), en el mismo lugar y con
+         la misma letra que el del Inicio (.hero-eyebrow en index.css), que lo
+         reemplaza en escritorio. */
+      .splash-nombre {
+        position: absolute;
+        top: calc(4.5svh - 0.2em);
+        left: 50%;
+        translate: -50% 0;
+        margin: 0;
+        padding-left: 0.3em;
+        white-space: nowrap;
+        font-family: var(--font-sans, sans-serif);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: %SPLASH_FONDO%;
       }
-      html[data-splash='expand'] .splash-logo {
-        animation: splash-logo var(--expansion) var(--curva) forwards;
+      /* Mensaje de la bienvenida (solo escritorio; Figma "splash screen"):
+         a la derecha, aparece después del cierre. */
+      .splash-mensaje {
+        display: none;
       }
-      html[data-splash='expand'] .splash-resplandor {
-        animation: splash-fondo calc(var(--expansion) * 0.5) var(--curva) forwards;
-      }
-      @keyframes splash-logo {
-        to {
-          opacity: var(--hacia-opacidad, 0);
+      @media not all and %SPLASH_CELULAR% {
+        .splash-mensaje {
+          display: block;
+          position: absolute;
+          left: 58.4%;
+          top: 45%;
+          translate: 0 -50%;
+          margin: 0;
+          font-family: var(--font-display, sans-serif);
+          font-weight: 400;
+          font-size: clamp(2rem, min(3.4vw, 7svh), 4.25rem);
+          line-height: 1.2;
+          letter-spacing: -0.015em;
+          color: var(--color-ink, #f7f7f8);
         }
-      }
-      @keyframes splash-fondo {
-        to {
+        .splash-mensaje > span {
+          display: block;
           opacity: 0;
         }
-      }
-      @keyframes splash-mueve {
-        to {
-          transform: translate(var(--hacia-x, 0px), var(--hacia-y, 0px)) scale(calc(var(--hacia-escala, 2.8) / var(--base, 1)));
+        .splash-mensaje > span + span {
+          color: var(--color-accent, #907ae8);
         }
       }
     </style>
   </head>
   <body>
     <div id="splash" aria-hidden="true">
-      <div class="splash-fondo"></div>
-      <div class="splash-mueve">
-        <div class="splash-flota">
-          <div class="splash-zoom">
-            <svg class="splash-logo" viewBox="0 0 440 440" focusable="false">
-              <defs>
-                %SPLASH_FIRMA%
-                <!-- Fundido hacia la derecha (ver .splash-g) -->
-                %SPLASH_DEGRADADOS%
-              </defs>
-              <g class="splash-capa splash-resplandor">
-                <use href="#splash-firma" style="--grosor: 9; --opacidad: 0.12" />
-                <use href="#splash-firma" style="--grosor: 5; --opacidad: 0.22" />
-                <use href="#splash-firma" style="--grosor: 2.5; --opacidad: 0.4" />
-              </g>
-              %SPLASH_CAPAS%
-              <use href="#splash-firma" class="splash-capa splash-brillo" />
-              <use href="#splash-firma" class="splash-capa splash-cara" />
-            </svg>
-          </div>
-        </div>
-      </div>
+      <div class="splash-violeta"></div>
+      <p class="splash-nombre">%BRAND_NAME%</p>
+      <p class="splash-mensaje"><span>%SPLASH_MENSAJE_1%</span><span>%SPLASH_MENSAJE_2%</span></p>
     </div>
-    <script>
-      // Antes del primer pintado (la hoja de estilos ya cargó): la caja del
-      // telón toma el tamaño de la firma del hero (--sig-size) y su reflejo,
-      // los 0,7 px del hero. src/lib/splash.ts hace la misma cuenta con la
-      // firma ya dibujada (en desarrollo el CSS llega después).
-      (function () {
-        try {
-          if (!document.documentElement.hasAttribute('data-splash')) return;
-          var m = document.querySelector('#splash .splash-mueve');
-          var p = document.createElement('div');
-          p.style.cssText = 'position:absolute;width:var(--sig-size,0px)';
-          m.parentNode.appendChild(p);
-          var lado = p.getBoundingClientRect().width;
-          p.remove();
-          var lienzo = m.getBoundingClientRect().height;
-          if (!(lado > 0 && lienzo > 0)) return;
-          m.style.setProperty('--base', (lado / lienzo).toFixed(4));
-          m.style.setProperty('--l', lado.toFixed(1));
-          m.style.setProperty('--brillo', ((0.7 * 440) / lado).toFixed(3) + 'px');
-        } catch (e) {}
-      })();
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

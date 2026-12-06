@@ -1,51 +1,41 @@
-import { useEffect, useState } from 'react';
-import { splash as config } from '../config/site';
-import { firmaCaja } from './firmaCaja';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { splash as config, type SplashEtapa } from '../config/site';
 
 /**
- * Pantalla de bienvenida (splash). El telón y su CSS mínimo están en
- * index.html y se ven desde el primer pintado; su script marca
+ * Pantalla de bienvenida (splash). El fondo violeta, el nombre y el mensaje
+ * están en index.html y se ven desde el primer pintado; su script marca
  * <html data-splash="on"> solo si corresponde (primera carga de la sesión
  * por #/, sin "reducir movimiento" ni efectos en "bajo"; ver splash en
- * src/config/site.ts). Acá se maneja el resto:
+ * src/config/site.ts). Acá se recorre la lista de etapas (escritorio o
+ * celular, según el ancho al empezar).
  *
- * 1. 'wait': la firma quieta hasta completar splash.pausaMs desde la carga.
- *    Mientras corre, lo enfocable queda inert (bloquearFoco) y el scroll
- *    está bloqueado (index.html).
- * 2. 'expand': el fondo del telón se desvanece y su firma viaja y crece
- *    hasta el lugar exacto de la firma 3D del hero, que mientras tanto está
- *    oculta; el texto del hero nace desde el centro del telón
- *    (html[data-splash="expand"], CSS en index.html e index.css).
- *    La firma del telón está armada igual que la del hero (mismo relieve,
- *    colores, fundido y opacidad; ver index.html), pero en una sola SVG sin
- *    máscaras: animar la firma 3D del hero en este tramo costaba ~1,2 s de
- *    TBT en Lighthouse móvil, y una capa 3D por capa del relieve, hasta 3 s
- *    (medido).
- * 3. 'done': la firma 3D toma el lugar de la del telón (misma posición,
- *    tamaño, opacidad y aspecto: el cambio no se ve), se retira el telón del
- *    DOM y se quita inert. La del
- *    telón ya venía haciendo la flotación y el zoom de la firma desde que se
- *    abrió: la 3D los continúa en el mismo punto del ciclo (--splash-desfase),
- *    así no hay un momento quieto ni un arranque. El foco queda al principio.
+ * LA FIRMA ES UNA SOLA: la firma 3D del hero (HeroSignature), que mientras
+ * dura se dibuja encima del violeta. Lo único que cambia entre etapas es:
+ * - la opacidad de su relleno sólido (.sig-solida),
+ * - la opacidad de sus contornos (.sig-scene: borde violeta y cara, con los
+ *   colores del hero; solo aparecen o desaparecen, nunca cambian de color),
+ * - la posición y la escala de su envoltura exterior (.sig-viaje, transform).
+ * Todo con la Web Animations API, solo transform y opacity (y el color del
+ * nombre). Al terminar se cancelan las animaciones y se quita el atributo:
+ * todo vuelve a su reposo del CSS, que coincide con el último cuadro.
  *
- * Cualquier tecla o clic lo saltea (la tecla no llega a otros atajos: Escape
- * no pausa la firma). Volver al Inicio dentro del sitio no lo repite.
+ * Mientras corre, lo enfocable queda inert y el scroll bloqueado (index.html).
+ * Cualquier tecla, clic o toque lo saltea (la tecla no llega a otros atajos:
+ * Escape no pausa la firma). Si la pantalla cruza el corte de celular en
+ * medio, también se saltea: el Inicio queda armado por el CSS.
  */
 
-export type SplashPhase = 'none' | 'wait' | 'expand' | 'done';
-
-/** Si la página tardó más que esto en cargar, no se espera: se retira el telón. */
-const LIMITE_CARGA_MS = 2500;
+export type SplashPhase = 'none' | 'run' | 'done';
 
 let pendiente = typeof document !== 'undefined' && document.documentElement.dataset.splash === 'on';
 
-/**
- * Mientras corre, lo enfocable de la página queda inert: Tab no llega al
- * Inicio. El resto del contenido (título, texto) sigue disponible para los
- * lectores de pantalla; el telón es aria-hidden.
- */
 const ENFOCABLES = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 
+/**
+ * Lo enfocable de la página queda inert: Tab no llega al Inicio. El resto
+ * del contenido (título, texto) sigue disponible para los lectores de
+ * pantalla; la bienvenida es aria-hidden.
+ */
 function bloquearFoco(bloquear: boolean) {
   if (bloquear) {
     document.querySelectorAll<HTMLElement>(`#root :is(${ENFOCABLES})`).forEach((el) => {
@@ -61,85 +51,326 @@ function bloquearFoco(bloquear: boolean) {
   }
 }
 
-/** Momento (performance.now) en que empezó la apertura: fase del movimiento. */
-let inicioApertura = 0;
+/** Posiciones de la firma (fracciones de la pantalla; Figma 1904 × 920). */
+const APERTURA = { cx: 0.5, cy: 0.545 };
+const BIENVENIDA = { cx: 0.247, cy: 0.507, alto: 1.146 };
 
-/** Escala desde la que nace el Inicio (como el original de referencia). */
-const NACE_DESDE = 0.28;
-
-/**
- * La caja de la firma del telón pasa a medir lo que la del hero y se dibuja
- * reducida 1/base (ver .splash-mueve en index.html): así su relieve y su
- * perspectiva son los del hero en píxeles reales (--l: lado, --p: perspectiva). El script que
- * sigue al telón en index.html hace esta cuenta antes del primer pintado;
- * acá se repite con la firma ya dibujada. Devuelve la escala final (k).
- */
-function ajustarFirma(mueve: HTMLElement, sig: HTMLElement) {
-  const lienzo = mueve.getBoundingClientRect().height;
-  const lado = sig.getBoundingClientRect().height;
-  if (!(lienzo > 0 && lado > 0)) return 0;
-  const k = lado / lienzo;
-  mueve.style.setProperty('--base', k.toFixed(4));
-  mueve.style.setProperty('--l', lado.toFixed(1));
-  // Reflejo de la cara: 0,7 px en la firma del hero (drop-shadow de .sig-face),
-  // expresado en unidades del lienzo del SVG (440); ver .splash-brillo.
-  mueve.style.setProperty('--brillo', `${((0.7 * 440) / lado).toFixed(3)}px`);
-  // Perspectiva de la escena del hero, en px sin unidad (la usa el relieve).
-  const perspectiva = parseFloat(getComputedStyle(sig.querySelector('.sig-scene') ?? sig).perspective);
-  if (Number.isFinite(perspectiva)) mueve.style.setProperty('--p', perspectiva.toFixed(1));
-  return k;
+interface Piezas {
+  sig: HTMLElement;
+  viaje: HTMLElement;
+  trazo: HTMLElement;
+  solida: HTMLElement;
+  contornos: HTMLElement;
+  violeta: HTMLElement;
+  nombre: HTMLElement;
+  mensaje: HTMLElement[];
+  texto: HTMLElement[];
+  eyebrow: HTMLElement | null;
 }
 
-function prepararApertura(hero: HTMLElement) {
-  const mueve = document.querySelector<HTMLElement>('#splash .splash-mueve');
-  if (!mueve) return;
-  const sig = hero.querySelector<HTMLElement>('.sig');
-  const k = sig ? ajustarFirma(mueve, sig) : 0;
-  const lienzo = mueve.getBoundingClientRect();
-  const cx = lienzo.left + lienzo.width * firmaCaja.cx;
-  const cy = lienzo.top + lienzo.height * firmaCaja.cy;
+function piezas(): Piezas | null {
+  const hero = document.getElementById('inicio');
+  const splash = document.getElementById('splash');
+  const sig = hero?.querySelector<HTMLElement>('.sig');
+  const viaje = sig?.querySelector<HTMLElement>('.sig-viaje');
+  const trazo = sig?.querySelector<HTMLElement>('.sig-trazo');
+  const solida = sig?.querySelector<HTMLElement>('.sig-solida');
+  const contornos = sig?.querySelector<HTMLElement>('.sig-scene');
+  const violeta = splash?.querySelector<HTMLElement>('.splash-violeta');
+  const nombre = splash?.querySelector<HTMLElement>('.splash-nombre');
+  if (!hero || !sig || !viaje || !trazo || !solida || !contornos || !violeta || !nombre) return null;
+  return {
+    sig,
+    viaje,
+    trazo,
+    solida,
+    contornos,
+    violeta,
+    nombre,
+    mensaje: Array.from(splash!.querySelectorAll<HTMLElement>('.splash-mensaje > span')),
+    texto: Array.from(hero.querySelectorAll<HTMLElement>('.hero-text > *')),
+    eyebrow: hero.querySelector<HTMLElement>('.hero-eyebrow'),
+  };
+}
 
-  // El texto nace desde el centro de la firma del telón.
-  const content = hero.querySelector<HTMLElement>('.hero-content');
-  if (content) {
-    const r = content.getBoundingClientRect();
-    content.style.setProperty('--nace-x', `${(cx - r.left).toFixed(1)}px`);
-    content.style.setProperty('--nace-y', `${(cy - r.top).toFixed(1)}px`);
-    content.style.setProperty('--nace-desde', String(NACE_DESDE));
+/**
+ * Geometría, medida con la firma en su lugar del Inicio (sin transform):
+ * dónde se ve la S (.sig-trazo) y el centro de la firma, que es el origen
+ * de la escala de .sig-viaje. .sig está estirada a lo ancho (scale 1.08 1),
+ * así que el desplazamiento horizontal se divide por ese estiramiento.
+ */
+interface Medidas {
+  ancho: number;
+  alto: number;
+  s: DOMRect;
+  ox: number;
+  oy: number;
+  estiramiento: number;
+}
+
+function medir(p: Piezas): Medidas {
+  const anterior = p.viaje.style.transform;
+  p.viaje.style.transform = 'none';
+  const caja = p.sig.getBoundingClientRect();
+  const s = p.trazo.getBoundingClientRect();
+  p.viaje.style.transform = anterior;
+  const estiramiento = parseFloat(getComputedStyle(p.sig).scale) || 1;
+  return {
+    ancho: window.innerWidth,
+    alto: window.innerHeight,
+    s,
+    ox: caja.left + caja.width / 2,
+    oy: caja.top + caja.height / 2,
+    estiramiento,
+  };
+}
+
+/** Pose de la firma: centro de la S en (cx, cy) px y alto de la S h px. */
+interface Pose {
+  transform: string;
+  cx: number;
+  cy: number;
+  alto: number;
+}
+
+function pose(m: Medidas, cx: number, cy: number, alto: number): Pose {
+  const k = alto / m.s.height;
+  const px = m.s.left + m.s.width / 2;
+  const py = m.s.top + m.s.height / 2;
+  const tx = (cx - m.ox - k * (px - m.ox)) / m.estiramiento;
+  const ty = cy - m.oy - k * (py - m.oy);
+  return { transform: `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${k.toFixed(4)})`, cx, cy, alto };
+}
+
+/** Apertura: S grande y centrada, sin pasarse del ancho en celular. */
+function poseApertura(m: Medidas): Pose {
+  const proporcion = m.s.height / m.s.width;
+  const alto = Math.min(config.firmaAlto * m.alto, config.firmaAnchoMax * m.ancho * proporcion);
+  const cy = Math.max(APERTURA.cy * m.alto, 0.08 * m.alto + alto / 2);
+  return pose(m, APERTURA.cx * m.ancho, cy, alto);
+}
+
+/** Inicio: la firma en su lugar (sin transform). */
+function poseInicio(m: Medidas): Pose {
+  return { transform: 'none', cx: m.s.left + m.s.width / 2, cy: m.s.top + m.s.height / 2, alto: m.s.height };
+}
+
+function poseBienvenida(m: Medidas): Pose {
+  return pose(m, BIENVENIDA.cx * m.ancho, BIENVENIDA.cy * m.alto, BIENVENIDA.alto * m.alto);
+}
+
+/** Curva cubic-bezier (la de config.curva) para calcular en qué momento pasa algo. */
+function curva(def: string) {
+  const n = /cubic-bezier\(([^)]*)\)/.exec(def)?.[1].split(',').map(Number);
+  const [x1, y1, x2, y2] = n && n.length === 4 && n.every(Number.isFinite) ? n : [0.22, 1, 0.36, 1];
+  const b = (t: number, a1: number, a2: number) => 3 * a1 * t * (1 - t) ** 2 + 3 * a2 * t * t * (1 - t) + t ** 3;
+  /** Fracción del tiempo en que la curva alcanza el avance y (0–1). */
+  return (y: number) => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 30; i++) {
+      const t = (lo + hi) / 2;
+      if (b(t, y1, y2) < y) lo = t;
+      else hi = t;
+    }
+    return b((lo + hi) / 2, x1, x2);
+  };
+}
+
+/**
+ * Corre la secuencia. Devuelve una función que la corta. `fin` se llama al
+ * terminar la última etapa.
+ */
+function secuencia(p: Piezas, etapas: SplashEtapa[], fin: () => void) {
+  const animaciones: Animation[] = [];
+  const timers: number[] = [];
+  const easing = config.curva;
+  const sigOpacidad = getComputedStyle(p.sig).getPropertyValue('--sig-opacity').trim() || '1';
+  const m = medir(p);
+
+  const anim = (el: Element, frames: Keyframe[], opciones: KeyframeAnimationOptions) => {
+    const a = el.animate(frames, { easing, fill: 'both', ...opciones });
+    animaciones.push(a);
+    return a;
+  };
+
+  // Estado actual (lo que cada etapa toma como punto de partida).
+  let firma = poseApertura(m);
+  let cuadradoVisible = true;
+  /** Escala del violeta al cerrarse en cuadrado (1, 1 = pantalla completa). */
+  let cuadro = { sx: 1, sy: 1 };
+  let mensajeVisible = false;
+
+  // Apertura: la firma sólida, grande y centrada; el violeta, con su origen
+  // en el centro de la S (para que el cuadrado se cierre sobre ella).
+  p.viaje.style.transform = firma.transform;
+  p.violeta.style.setProperty('--cx', `${firma.cx.toFixed(1)}px`);
+  p.violeta.style.setProperty('--cy', `${firma.cy.toFixed(1)}px`);
+
+  const etapa: Record<SplashEtapa['tipo'], (e: SplashEtapa) => number> = {
+    apertura: (e) => e.ms,
+    pausa: (e) => e.ms,
+
+    cierre: (e) => {
+      const lado = config.cuadrado * firma.alto;
+      cuadro = { sx: lado / m.ancho, sy: lado / m.alto };
+      const { sy } = cuadro;
+      anim(p.violeta, [{ transform: 'none' }, { transform: `scale(${cuadro.sx.toFixed(5)}, ${sy.toFixed(5)})` }], {
+        duration: e.ms,
+      });
+      // El nombre pasa a violeta cuando el borde del violeta (que baja
+      // desde arriba) llega a él: así queda claro sobre oscuro.
+      const r = p.nombre.getBoundingClientRect();
+      const avance = Math.min(1, r.bottom / firma.cy / (1 - sy));
+      const llega = curva(easing)(avance) * e.ms;
+      anim(
+        p.nombre,
+        [{ color: config.fondo }, { color: getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim() || '#907ae8' }],
+        { duration: config.nombreMs, delay: Math.max(0, llega - config.nombreMs / 2), easing: 'linear' },
+      );
+      return e.ms;
+    },
+
+    bienvenida: (e) => {
+      const destino = poseBienvenida(m);
+      fundirCuadrado(destino, e.ms);
+      anim(p.viaje, [{ transform: firma.transform }, { transform: destino.transform }], { duration: e.ms });
+      firma = destino;
+      p.mensaje.forEach((linea, i) =>
+        anim(linea, [{ opacity: 0, transform: 'translateX(32px)' }, { opacity: 1, transform: 'none' }], {
+          duration: config.textoMs,
+          delay: e.ms * 0.45 + i * config.cascadaMs,
+        }),
+      );
+      mensajeVisible = p.mensaje.length > 0;
+      return e.ms;
+    },
+
+    inicio: (e) => {
+      const entrada = e.tipo === 'inicio' ? e.entrada : 'izquierda';
+      document.documentElement.dataset.splash = 'inicio'; // el texto pasa por encima de la firma (index.css)
+      const destino = poseInicio(m);
+      fundirCuadrado(destino, e.ms);
+      anim(p.viaje, [{ transform: firma.transform }, { transform: 'none' }], { duration: e.ms });
+      firma = destino;
+      if (mensajeVisible) {
+        p.mensaje.forEach((linea) =>
+          anim(linea, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(48px)' }], {
+            duration: config.fundidoMs * 1.4,
+            easing: 'ease-in',
+          }),
+        );
+      }
+      // El nombre del Inicio: si está en el mismo lugar que el de la
+      // bienvenida (escritorio), lo reemplaza al terminar sin que se note;
+      // si no (celular: abajo a la derecha), entra con el texto.
+      const otroLugar = p.eyebrow && Math.abs(p.eyebrow.getBoundingClientRect().top - p.nombre.getBoundingClientRect().top) > 2;
+      const entran = otroLugar && p.eyebrow ? [...p.texto, p.eyebrow] : p.texto;
+      if (otroLugar) anim(p.nombre, [{ opacity: 1 }, { opacity: 0 }], { duration: config.fundidoMs });
+      const desde = entrada === 'abajo' ? 'translateY(24px)' : 'translateX(-48px)';
+      const inicioTexto = e.ms * 0.25;
+      entran.forEach((el, i) =>
+        anim(
+          el,
+          el === p.eyebrow
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0.01, transform: desde },
+                { opacity: 1, transform: 'none' },
+              ],
+          { duration: config.textoMs, delay: inicioTexto + i * config.cascadaMs },
+        ),
+      );
+      return Math.max(e.ms, inicioTexto + (entran.length - 1) * config.cascadaMs + config.textoMs);
+    },
+  };
+
+  /**
+   * El cuadrado y el relleno se desvanecen y aparecen los contornos, mientras
+   * la firma va hacia `destino` en `ms`: el cuadrado la acompaña (mismo
+   * movimiento y misma curva), así no queda fuera de la S.
+   */
+  function fundirCuadrado(destino: Pose, ms: number) {
+    if (!cuadradoVisible) return;
+    cuadradoVisible = false;
+    const r = destino.alto / firma.alto;
+    const dx = destino.cx - firma.cx;
+    const dy = destino.cy - firma.cy;
+    anim(
+      p.violeta,
+      [
+        { transform: `scale(${cuadro.sx.toFixed(5)}, ${cuadro.sy.toFixed(5)})` },
+        { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${(cuadro.sx * r).toFixed(5)}, ${(cuadro.sy * r).toFixed(5)})` },
+      ],
+      { duration: ms },
+    );
+    const opciones = { duration: config.fundidoMs, easing: 'linear' };
+    anim(p.violeta, [{ opacity: 1 }, { opacity: 0 }], opciones);
+    anim(p.solida, [{ opacity: 1 }, { opacity: 0 }], opciones);
+    anim(p.contornos, [{ opacity: 0 }, { opacity: sigOpacidad }], opciones);
   }
 
-  // La firma del telón se convierte en la del hero: viaja hasta su centro y
-  // crece hasta su tamaño. Su opacidad ya es la del hero (--sig-opacity) y se
-  // mantiene. Sin firma que medir, se expande y se desvanece (valores por
-  // defecto del CSS).
-  if (!sig || !k) return;
-  const s = sig.getBoundingClientRect();
-  mueve.style.setProperty('--hacia-x', `${(s.left + s.width * firmaCaja.cx - cx).toFixed(1)}px`);
-  mueve.style.setProperty('--hacia-y', `${(s.top + s.height * firmaCaja.cy - cy).toFixed(1)}px`);
-  mueve.style.setProperty('--hacia-escala', k.toFixed(4));
-  mueve.style.setProperty('--hacia-opacidad', getComputedStyle(sig).opacity);
+  let i = 0;
+  const siguiente = () => {
+    const e = etapas[i++];
+    if (!e) {
+      fin();
+      return;
+    }
+    timers.push(window.setTimeout(siguiente, etapa[e.tipo](e)));
+  };
+  siguiente();
+
+  return () => {
+    timers.forEach(clearTimeout);
+    animaciones.forEach((a) => a.cancel());
+    p.viaje.style.transform = '';
+  };
+}
+
+/** Espera a que la firma sólida esté lista para pintarse (o hasta `ms`). */
+function firmaLista(ms: number) {
+  const img = new Image();
+  img.src = `${import.meta.env.BASE_URL}brand/firma-solida.svg`;
+  return Promise.race([img.decode().catch(() => undefined), new Promise((r) => setTimeout(r, ms))]);
 }
 
 export function useSplash(): SplashPhase {
-  const [phase, setPhase] = useState<SplashPhase>(() => (pendiente ? 'wait' : 'none'));
+  const [phase, setPhase] = useState<SplashPhase>(() => (pendiente ? 'run' : 'none'));
+
+  // Antes del primer pintado de la firma: inert y la firma ya en su pose de
+  // apertura (si no, se vería un cuadro en su lugar del Inicio).
+  useLayoutEffect(() => {
+    if (phase !== 'run') return;
+    const p = piezas();
+    if (!p) return;
+    bloquearFoco(true);
+    const m = medir(p);
+    const a = poseApertura(m);
+    p.viaje.style.transform = a.transform;
+    p.violeta.style.setProperty('--cx', `${a.cx.toFixed(1)}px`);
+    p.violeta.style.setProperty('--cy', `${a.cy.toFixed(1)}px`);
+  }, [phase]);
 
   useEffect(() => {
-    if (phase !== 'wait' && phase !== 'expand') return;
+    if (phase !== 'run') return;
     const html = document.documentElement;
-    const timers: number[] = [];
+    const celular = window.matchMedia(config.celular);
+    let cortar = () => {};
+    let vivo = true;
 
     const terminar = () => {
       if (!pendiente) return;
       pendiente = false;
-      // La firma 3D continúa el movimiento en el punto del ciclo en que lo dejó
-      // la del telón (que lo empezó al abrirse), sin arrancar de cero.
-      const sig = document.querySelector<HTMLElement>('#inicio .sig');
-      if (sig && inicioApertura) {
-        sig.style.setProperty('--splash-desfase', `${-Math.round(performance.now() - inicioApertura)}ms`);
-      }
+      vivo = false;
       document.getElementById('splash')?.remove();
       delete html.dataset.splash;
+      cortar();
       bloquearFoco(false);
+      // El foco, al principio de la página.
+      if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+        document.activeElement.blur();
+      }
       setPhase('done');
     };
     const onKey = (event: KeyboardEvent) => {
@@ -150,38 +381,32 @@ export function useSplash(): SplashPhase {
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('pointerdown', terminar, true);
     window.addEventListener('hashchange', terminar);
+    celular.addEventListener('change', terminar);
 
-    if (phase === 'wait') {
-      bloquearFoco(true);
-      const mueve = document.querySelector<HTMLElement>('#splash .splash-mueve');
-      const sig = document.querySelector<HTMLElement>('#inicio .sig');
-      if (mueve && sig) ajustarFirma(mueve, sig);
-      const transcurrido = performance.now();
-      if (!document.getElementById('splash') || transcurrido > LIMITE_CARGA_MS) {
-        terminar();
-      } else {
-        timers.push(
-          window.setTimeout(
-            () => {
-              const hero = document.getElementById('inicio');
-              if (hero) prepararApertura(hero);
-              inicioApertura = performance.now();
-              html.dataset.splash = 'expand';
-              setPhase('expand');
-            },
-            Math.max(0, config.pausaMs - transcurrido),
-          ),
-        );
-      }
+    const p = piezas();
+    if (!p || html.dataset.motion === 'paused') {
+      terminar();
     } else {
-      timers.push(window.setTimeout(terminar, config.expansionMs + 50));
+      html.dataset.splash = 'run';
+      bloquearFoco(true);
+      firmaLista(config.limiteCargaMs).then(() => {
+        if (!vivo) return;
+        if (performance.now() > config.limiteCargaMs + 1000) {
+          terminar();
+          return;
+        }
+        const etapas: SplashEtapa[] = celular.matches ? config.etapas.celular : config.etapas.escritorio;
+        cortar = secuencia(p, etapas, terminar);
+      });
     }
 
     return () => {
-      timers.forEach(clearTimeout);
+      vivo = false;
+      cortar();
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('pointerdown', terminar, true);
       window.removeEventListener('hashchange', terminar);
+      celular.removeEventListener('change', terminar);
     };
   }, [phase]);
 

@@ -17,15 +17,15 @@ import { ButtonLink } from './ui/Button';
  * "Pausar animación" (oculto hasta recibir el foco) o con Escape, y sola
  * fuera de pantalla o con la pestaña oculta. Con "reducir movimiento" o
  * efectos en "bajo" queda quieta.
- * Con la pantalla de bienvenida (src/lib/splash.ts) el hero nace desde la
- * firma del telón: su propia entrada se omite y el movimiento de la firma
- * arranca recién cuando el telón se retira.
+ * Con la pantalla de bienvenida (src/lib/splash.ts) esta misma firma es la
+ * de la bienvenida: su propia entrada se omite, splash.ts la lleva hasta acá
+ * y su movimiento arranca recién al terminar.
  */
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const { userPaused, still, running, toggle } = useSignatureMotion(heroRef);
   const splash = useSplash();
-  const splashActivo = splash === 'wait' || splash === 'expand';
+  const splashActivo = splash === 'run';
 
   return (
     <section
