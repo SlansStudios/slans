@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { firmaCapas } from '../lib/firmaCaja';
 
 /**
  * Firma 3D del hero. Reproduce assets-origen/motion/banner.html en React,
@@ -25,12 +26,15 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
  * (lienzo 440 × 440, fondo transparente). El color del SVG no importa.
  */
 
-/** Profundidad total del borde, en px (igual que el original). */
-const EDGE_DEPTH = 18;
-/** Capas de borde: 18 como el original; 8 en pantallas táctiles o angostas. */
-const EDGE_LAYERS = 18;
-const EDGE_LAYERS_LITE = 8;
-const LITE_QUERY = '(pointer: coarse), (max-width: 47.99rem)';
+/**
+ * Profundidad total del borde (18 px, igual que el original) y capas: 18
+ * como el original; 8 en pantallas táctiles o angostas. En src/lib/firmaCaja.ts
+ * porque el splash (index.html) arma su firma con los mismos valores.
+ */
+const EDGE_DEPTH = firmaCapas.profundidad;
+const EDGE_LAYERS = firmaCapas.capas;
+const EDGE_LAYERS_LITE = firmaCapas.capasLite;
+const LITE_QUERY = firmaCapas.liteQuery;
 /** Puntero: solo con mouse/trackpad. */
 const POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 /** Suavizado del puntero (0–1 por cuadro: más chico = más lento). */

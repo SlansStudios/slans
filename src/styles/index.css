@@ -117,11 +117,6 @@
   --glass-saturate: 1.6;
   /* Sin backdrop-filter (o con "reducir transparencia"): fondo casi opaco */
   --glass-fallback: rgb(38 35 54 / 0.95); /* "reducir transparencia": violeta opaco al interactuar */
-  /* Ventana de trabajos: vidrio más denso y desenfoque más amplio */
-  --glass-panel-base: rgb(18 18 26 / 0.72);
-  --glass-panel-blur: 24px;
-  --glass-backdrop: rgb(10 10 14 / 0.62); /* fondo de la página detrás de la ventana */
-  --glass-backdrop-blur: 10px;
 }
 
 /* Niveles del interruptor general (html[data-fx]) */
@@ -409,145 +404,185 @@ html[data-fx='alto'] {
     overscroll-behavior: contain;
   }
 
-  /* --- Ventana de trabajos (WorksModal.tsx) --------------------------
-     Panel de vidrio: base oscura translúcida (texto ≥ 4,5:1 sobre lo que
-     haya detrás, que además queda atenuado por el ::backdrop), desenfoque
-     amplio con saturación, borde fino con degradado y reflejo arriba. */
-  /* Ojo: sin position (el <dialog> modal tiene que seguir fixed) */
-  .glass-panel {
-    background-color: var(--glass-panel-base);
-    background-image:
-      radial-gradient(90% 60% at 0% 0%, rgb(255 255 255 / 0.07), transparent 60%),
-      radial-gradient(70% 60% at 100% 100%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%),
-      linear-gradient(color-mix(in srgb, var(--color-accent) 5%, transparent), color-mix(in srgb, var(--color-accent) 5%, transparent));
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-top-color: rgb(255 255 255 / 0.22);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      0 30px 80px -20px rgb(0 0 0 / 0.75),
-      0 0 0 1px color-mix(in srgb, var(--color-accent) 12%, transparent);
-    -webkit-backdrop-filter: blur(var(--glass-panel-blur)) saturate(1.6);
-    backdrop-filter: blur(var(--glass-panel-blur)) saturate(1.6);
+  /* --- Trabajos (WorksPanel.tsx): parte más de la página, sin recuadro,
+     que se despliega bajo Quiénes somos. Las filas usan el mismo ancho que
+     el resto de la sección; solo las separan líneas finas. */
+  .works-panel {
+    margin-top: 4.5rem;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-panel {
-      background-color: var(--glass-fallback);
-    }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .glass-panel {
-      background-color: var(--glass-fallback);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
-
-  .works-dialog {
-    /* Celular: hoja desde abajo, casi toda la pantalla */
-    margin: auto 0 0;
-    width: 100%;
-    max-width: 100%;
-    height: 92dvh;
-    max-height: 92dvh;
-    padding: 0;
-    border-bottom: 0;
-    border-radius: 20px 20px 0 0;
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
-  .works-dialog[open] {
-    display: flex;
-    flex-direction: column;
-  }
-  .works-dialog::backdrop {
-    background-color: var(--glass-backdrop);
-    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
-    backdrop-filter: blur(var(--glass-backdrop-blur));
-  }
-  .works-dialog__inner {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    flex-direction: column;
-  }
-  .works-dialog__head {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.75rem 1.25rem 1.25rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  }
-  .works-dialog__grabber {
-    position: absolute;
-    top: 0.6rem;
-    left: 50%;
-    width: 2.5rem;
-    height: 4px;
-    border-radius: 9999px;
-    background: rgb(255 255 255 / 0.25);
-    translate: -50% 0;
-  }
-  .works-dialog__close {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-ink);
-  }
-  .works-dialog__body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
-  }
-  .works-dialog__body--empty {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .works-panel__head {
+    padding-bottom: 1.5rem;
   }
   @media (min-width: 48rem) {
-    .works-dialog {
-      margin: auto;
-      width: min(100% - 4rem, 68rem);
-      height: fit-content; /* auto lo estiraría a todo el alto (es fixed con inset 0) */
-      max-height: min(100dvh - 4rem, 52rem);
-      border-bottom: 1px solid rgb(255 255 255 / 0.12);
-      border-radius: var(--radius-lg);
-    }
-    .works-dialog__grabber {
-      display: none;
-    }
-    .works-dialog__head {
-      padding: 2rem 2rem 1.5rem;
-    }
-    .works-dialog__body {
-      padding: 1.75rem 2rem 2rem;
+    .works-panel {
+      margin-top: 6rem;
     }
   }
 
-  /* Tarjetas de trabajo */
+  /* Lista de trabajos: filas de ancho completo separadas por líneas finas.
+     Por defecto (táctil, teclado sin mouse, ventanas angostas) la captura se
+     ve siempre, a todo el ancho bajo el título. Con mouse en escritorio
+     (más abajo) pasa a la columna del medio y aparece al pasar o enfocar. */
+  .works-list {
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .works-row-item {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .works-row {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem 0.25rem 1.75rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  /* Tinte violeta de la fila activa: capa aparte, solo cambia su opacidad */
+  .works-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+    opacity: 0;
+  }
+  .works-row:focus-visible {
+    outline-offset: -2px; /* dentro de la fila: el cuerpo con scroll recortaría el de afuera */
+  }
+  .works-row:focus-visible::before {
+    opacity: 1;
+  }
+  .works-row__title {
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .works-row__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .works-row__media {
+    position: relative;
+  }
+  .works-row__media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .works-row__media img.is-active {
+    opacity: 1;
+  }
+  .works-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .works-row__logo {
+    width: auto;
+    height: 2.25rem;
+    margin-bottom: 0.35rem;
+    align-self: flex-start;
+  }
+  .works-row__type {
+    color: var(--color-accent-strong);
+  }
+  .works-row__desc {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .works-row__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+  .works-row:focus-visible .works-row__cta {
+    color: var(--color-ink);
+  }
+
+  /* Mouse en escritorio: en reposo cada fila es baja y muestra solo el
+     título; al pasar el mouse (o enfocar con teclado) se agranda y aparecen
+     las capturas y el logo, el tipo, la descripción y "Ver tienda". El texto sigue en
+     el nombre del enlace, así que el lector de pantalla lo lee igual. En
+     táctil se ve todo.
+     Capturas e info van en posición absoluta dentro de su columna de la
+     grilla: no empujan el alto, que pasa de --fila-baja a --fila-alta, y el
+     overflow recorta lo oculto para que no capte el mouse de otra fila. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+    .works-row {
+      --fila-baja: 6.5rem;
+      --fila-alta: 15rem; /* entra logo + tipo + 3 líneas + "Ver tienda" */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 17rem);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      column-gap: 2rem;
+      height: var(--fila-baja);
+      padding: 1.5rem 1.25rem;
+      overflow: hidden;
+    }
+    .works-row:is(:hover, :focus-visible) {
+      height: var(--fila-alta);
+    }
+    .works-row__title {
+      grid-area: 1 / 1;
+    }
+    .works-row__media {
+      position: absolute;
+      grid-area: 1 / 2 / 2 / 3; /* con línea final auto se estiraría hasta el borde */
+      inset: 0;
+      width: 15rem;
+      height: 9.375rem; /* 16:10 */
+      max-width: 100%;
+      margin: auto;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.92);
+      transform-origin: 50% 100%;
+      box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+    }
+    .works-row:is(:hover, :focus-visible)::before {
+      opacity: 1;
+    }
+    .works-row__info {
+      position: absolute;
+      grid-area: 1 / 3 / 2 / 4;
+      inset: 0;
+      justify-content: center;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    .works-row:is(:hover, :focus-visible) :is(.works-row__media, .works-row__info) {
+      opacity: 1;
+      transform: none;
+    }
+    .works-row:is(:hover, :focus-visible) .works-row__cta {
+      color: var(--color-ink);
+    }
+    /* Las demás filas se atenúan un poco (0,8 mantiene el gris ≥ 4,5:1) */
+    .works-list:has(.works-row:is(:hover, :focus-visible)) .works-row:not(:hover, :focus-visible) {
+      opacity: 0.8;
+    }
+  }
+
+  /* Tarjeta del estado vacío */
   .works-card {
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: var(--radius-lg);
     background: rgb(27 27 34 / 0.7);
-  }
-  .works-card__media {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--color-surface);
-  }
-  .works-card__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
   /* Estado vacío: honesto y centrado */
   .works-empty {
@@ -571,11 +606,6 @@ html[data-fx='alto'] {
     border-radius: 9999px;
     border: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
     color: var(--color-accent-strong);
-  }
-
-  /* Con la ventana abierta, la página de fondo no scrollea */
-  html.scroll-locked {
-    overflow: hidden;
   }
 }
 
@@ -621,6 +651,50 @@ html[data-fx='alto'] {
   }
   .sig {
     animation: visual-in 1.4s var(--ease-out-soft) 0.1s both;
+  }
+
+  /* --- Pantalla de bienvenida (index.html, src/lib/splash.ts) -------
+     El texto del hero nace desde el centro del telón (0,28 → 1, con la
+     curva del telón). La firma 3D se oculta mientras la del telón viaja
+     hasta su lugar (animarla debajo costaba ~1,2 s de TBT en Lighthouse
+     móvil), y reaparece en ese mismo lugar al retirarse el telón. Su
+     propia entrada (data-enter, visual-in) se omite en esa carga, y el
+     movimiento continuo arranca recién entonces. */
+  @keyframes hero-nace {
+    from {
+      /* 1 % y no 0: el navegador registra que el texto empieza a verse en
+         ese momento (LCP) y no recién al terminar la animación. */
+      opacity: 0.01;
+      transform: scale(var(--nace-desde, 0.28));
+    }
+  }
+  html[data-splash='expand'] .hero > .hero-content {
+    transform-origin: var(--nace-x, 50%) var(--nace-y, 50%);
+    animation: hero-nace var(--expansion, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* El texto va por encima de la firma también durante la apertura (en el
+     celular se superponen): sube por encima del telón (#splash, z-index 1000),
+     para lo cual el hero deja de aislar su contexto de apilado mientras tanto. */
+  html[data-splash] .hero {
+    isolation: auto;
+  }
+  html[data-splash] .hero > .hero-content {
+    z-index: 1001;
+  }
+  html[data-splash='expand'] .hero .sig {
+    visibility: hidden; /* quieta y tapada por el telón antes; oculta mientras la del telón viaja */
+  }
+  .hero--desde-splash .sig,
+  .hero--desde-splash [data-enter] > * {
+    animation: none;
+  }
+  html[data-splash] .sig * {
+    animation: none !important;
+  }
+  /* Continúa la flotación y el zoom que traía la firma del telón */
+  .hero--desde-splash .sig-float,
+  .hero--desde-splash .sig-zoom {
+    animation-delay: var(--splash-desfase, 0s);
   }
 
   /* --- Firma del hero: movimiento continuo (solo transform/opacity) -
@@ -910,65 +984,41 @@ html[data-fx='alto'] {
   }
 }
 
-/* --- Ventana de trabajos: entrada y salida ---------------------------
-   Solo opacity y transform. El fondo se desenfoca "progresivamente":
-   el ::backdrop ya tiene el desenfoque y entra con un fundido (se anima
-   su opacidad, no el blur). Celular: la hoja sube desde abajo. Las
-   tarjetas aparecen escalonadas (--i). Sin nada con "reducir movimiento". */
+/* --- Trabajos: entrada del bloque y cambio de captura -------------------
+   Solo opacity y transform. El bloque baja apenas y aparece; las filas
+   llegan escalonadas (--i). Las capturas se cruzan con un fundido. Con
+   "reducir movimiento" no hay nada de esto (y las capturas no rotan). */
 @media (prefers-reduced-motion: no-preference) {
-  .works-dialog {
-    opacity: 0;
-    transform: translate3d(0, 100%, 0);
-    transition:
-      opacity 0.3s var(--ease-out-soft),
-      transform 0.45s var(--ease-out-soft),
-      overlay 0.45s allow-discrete,
-      display 0.45s allow-discrete;
-  }
-  .works-dialog[open] {
-    opacity: 1;
-    transform: none;
-  }
-  @starting-style {
-    .works-dialog[open] {
-      opacity: 0;
-      transform: translate3d(0, 100%, 0);
-    }
-  }
-  @media (min-width: 48rem) {
-    .works-dialog {
-      transform: translate3d(0, 12px, 0) scale(0.94);
-    }
-    @starting-style {
-      .works-dialog[open] {
-        transform: translate3d(0, 12px, 0) scale(0.94);
-      }
-    }
-  }
-  .works-dialog::backdrop {
-    opacity: 0;
-    transition:
-      opacity 0.45s var(--ease-out-soft),
-      overlay 0.45s allow-discrete,
-      display 0.45s allow-discrete;
-  }
-  .works-dialog[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    .works-dialog[open]::backdrop {
-      opacity: 0;
-    }
-  }
   @keyframes works-card-in {
     from {
       opacity: 0;
       transform: translate3d(0, 16px, 0) scale(0.97);
     }
   }
-  .works-dialog[open] .works-card {
+  .works-panel:not([hidden]) {
+    animation: works-card-in 0.5s var(--ease-out-soft) both;
+  }
+  .works-panel:not([hidden]) :is(.works-card, .works-row-item) {
     animation: works-card-in 0.55s var(--ease-out-soft) both;
-    animation-delay: calc(0.18s + var(--i, 0) * 70ms);
+    animation-delay: calc(0.12s + var(--i, 0) * 70ms);
+  }
+  /* Filas: tinte, atenuado y vista previa con fundido y escalado */
+  .works-row::before {
+    transition: opacity 0.35s var(--ease-out-soft);
+  }
+  .works-row {
+    transition:
+      opacity 0.35s var(--ease-out-soft),
+      height 0.5s var(--ease-out-soft);
+  }
+  .works-row__media,
+  .works-row__info {
+    transition:
+      opacity 0.35s var(--ease-out-soft),
+      transform 0.5s var(--ease-out-soft);
+  }
+  .works-row__media img {
+    transition: opacity 0.6s var(--ease-out-soft);
   }
 }
 
@@ -1293,63 +1343,51 @@ html.page-privacy {
   margin-inline: auto;
   pointer-events: none;
 }
-/* Celular: el hero es una columna del alto exacto de la pantalla.
-   1. .hero-content (texto y botón) con su alto natural, arriba.
-   2. .hero-frame ocupa el resto: es la zona de la firma y un "container"
-      de CSS, así --sig-size se calcula con 100cqh (su alto) y la firma
-      entra entera, centrada en esa zona, sin JavaScript.
-   Si el texto solo ya no entrara (celular acostado), el hero crece y la
-   zona de la firma queda en 0: el botón siempre se ve.
-   Los costados del trazo se desvanecen (máscara estática); arriba y abajo
-   no hay recorte porque la firma cabe. Desde 768 px no cambia nada. */
-@supports (height: 100svh) {
-  :root {
-    --hero-alto-movil: 100svh;
-  }
-}
+/* Celular (boceto: assets-origen/figmaceluinicio.png): el hero es el
+   primer pantallazo, con la firma enorme detrás de todo, recortada por los
+   costados (marco absoluto, como en escritorio). El botón va compacto arriba
+   a la izquierda, el texto en el tercio superior, encima de la firma, y
+   "Slans Studio" abajo a la derecha. Medidas en :root (--sig-*, --hero-*).
+   Si el texto no entrara (celular acostado), el hero crece con él. */
 @media (max-width: 47.99rem) {
-  .hero {
-    display: flex;
-    flex-direction: column;
+  .hero,
+  .hero .hero-content {
     min-height: var(--hero-alto-movil);
   }
   .hero .hero-content {
-    order: 0;
-    flex: none;
-    width: 100%;
-    min-height: 0;
-    padding-bottom: var(--firma-espacio-boton);
+    padding-bottom: 4rem;
   }
+  .hero .hero-title {
+    max-width: 11em; /* "Tu web, ecommerce y / publicidad", como el boceto */
+  }
+  .hero .hero-title .text-accent {
+    max-width: 7.5em; /* "Con identidad / propia." */
+  }
+  /* Botón: compacto, arriba a la izquierda (conserva 44 px de alto táctil) */
   .hero .hero-acciones {
-    margin-top: var(--hero-espacio-boton-movil);
+    position: absolute;
+    top: var(--hero-boton-top-movil);
+    left: var(--hero-pad-x);
+    margin-top: 0;
   }
-  .hero .hero-frame {
-    order: 1;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    flex: 1 1 0;
-    min-height: 0;
-    margin-bottom: var(--firma-margen-inferior);
-    container-type: size;
-    --fundido-lados: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--firma-fundido-lados),
-      #000 calc(100% - var(--firma-fundido-lados)),
-      transparent
-    );
-    -webkit-mask-image: var(--fundido-lados);
-    mask-image: var(--fundido-lados);
+  .hero .hero-acciones > a {
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
   }
-  /* El trazo, centrado en el alto de la zona (descontando el aire propio de la caja) */
-  .hero .sig {
-    top: calc((100cqh - var(--sig-size) * var(--firma-ocupa)) / 2 - var(--sig-size) * var(--firma-vacio-arriba));
+  /* "Slans Studio": abajo a la derecha */
+  .hero .hero-eyebrow {
+    top: auto;
+    bottom: 0.625rem;
+    left: auto;
+    right: var(--hero-pad-x);
+    translate: none;
+    font-size: 0.8125rem;
   }
-  /* Botón de pausa (aparece con el foco): al principio de la zona de la firma */
+  /* Botón de pausa (aparece con el foco): abajo, sobre "Slans Studio" */
   .hero .hero-pause {
-    top: calc(100% + 0.25rem);
-    bottom: auto;
+    bottom: 3.5rem;
   }
 }
 
@@ -1511,34 +1549,23 @@ html.page-privacy {
   --firma-puntero: 12px; /* respuesta al mouse (±), solo escritorio */
   --firma-puntero-giro: 2deg; /* inclinación con el mouse (±) */
 
-  /* Celular (hasta 767 px): el hero es exactamente el primer pantallazo.
-     Arriba el texto (tamaño fijo, nunca se achica); debajo, la firma ocupa
-     el alto que queda y se escala para entrar ENTERA (ver el bloque
-     max-width: 47.99rem junto a .hero-frame). AJUSTES RÁPIDOS: */
-  --hero-alto-movil: 100vh; /* 100svh donde existe (ver @supports más abajo) */
-  --hero-subir-texto-movil: 2.75rem; /* cuánto sube el bloque de texto (44 px) */
-  --hero-espacio-boton-movil: 1.5rem; /* aire entre subtítulo y botón (antes 2rem) */
-  --firma-escala-movil: 1.3; /* tope por ancho: la firma nunca supera 118vw × esto */
-  --firma-espacio-boton: 1rem; /* aire entre el botón del banner y el trazo */
-  --firma-margen-inferior: 0.75rem; /* aire entre el trazo y el final del hero */
-  --firma-fundido-lados: 2.5rem; /* desvanecido del trazo contra los costados */
-  --sig-x: 56%; /* un poco a la derecha */
-  --sig-y: 74%; /* (solo escritorio y tablet) */
+  /* Celular (hasta 767 px), según assets-origen/figmaceluinicio.png. AJUSTES RÁPIDOS: */
+  --hero-alto-movil: 100vh; /* 100svh donde existe (@supports justo debajo) */
+  --sig-size: min(230vw, 118svh); /* lado de la caja de la firma: más de 2 anchos de pantalla */
+  --sig-x: 45%; /* centro de la firma (escritorio y tablet: más abajo) */
+  --sig-y: 57%;
   --sig-opacity: 0.8;
-  /* Parte de la caja de la firma sin trazo, arriba y abajo (medido: 6,7 %
-     y 10,6 %), menos lo que agregan el zoom (1 %), la deriva y la rotación,
-     con margen: así el trazo entra entero en cualquier momento del ciclo.
-     Si se reemplaza public/brand/firma.svg o se agranda el movimiento, volver a medir. */
-  --firma-vacio-arriba: 0.04;
-  --firma-vacio-abajo: 0.075;
-  --firma-ocupa: calc(1 - var(--firma-vacio-arriba) - var(--firma-vacio-abajo));
-  /* Lado de la caja: lo que permita el alto libre (100cqh = alto de la zona
-     de la firma, .hero-frame), con tope por ancho. */
-  --sig-size: min(calc(100cqh / var(--firma-ocupa)), calc(118vw * var(--firma-escala-movil)));
+  --hero-boton-top-movil: 0.75rem; /* botón arriba a la izquierda */
   --hero-pad-x: var(--gutter);
-  --hero-text-top: calc(var(--header-h) + 4.25rem - var(--hero-subir-texto-movil));
-  --hero-title-size: clamp(2rem, 1.2rem + 3.6vw, 2.5rem);
-  --hero-sub-size: 1rem;
+  --hero-text-top: max(18svh, 5.5rem); /* el titular, en el tercio superior */
+  --hero-title-size: clamp(1.75rem, 7.2vw, 2.25rem);
+  --hero-sub-size: 0.875rem;
+}
+/* Después del :root, para que gane donde el navegador lo entiende */
+@supports (height: 100svh) {
+  :root {
+    --hero-alto-movil: 100svh;
+  }
 }
 @media (min-width: 48rem) {
   :root {
@@ -1578,6 +1605,17 @@ html.page-privacy {
   }
   .hero .hero-content {
     padding-bottom: 1.5rem;
+  }
+}
+/* Celular acostado: el texto sube y se achica un poco para que el Inicio
+   entre en un pantallazo */
+@media (max-width: 47.99rem) and (max-height: 32rem) {
+  :root {
+    --hero-text-top: 4.25rem;
+    --hero-title-size: clamp(1.5rem, 8svh, 2rem);
+  }
+  .hero .hero-content {
+    padding-bottom: 2.25rem;
   }
 }
 /* Con movimiento reducido: nada se anima ni queda oculto. La firma del

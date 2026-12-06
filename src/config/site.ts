@@ -75,25 +75,34 @@ export interface Pillar {
   icon: PillarIcon;
 }
 
-export type WorkType = 'Web' | 'Shopify' | 'Campaña Meta' | 'Otro';
+export type WorkType = 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro';
 
 export interface Work {
+  /** Identificador corto (minúsculas y guiones): nombre de la imagen y de los id. */
+  slug: string;
+  /** Nombre del proyecto: el título grande de la fila. */
   title: string;
   type: WorkType;
-  /** Una o dos líneas. */
+  /** Una línea, dos como mucho. */
   description: string;
+  /** Sitio en vivo. La fila entera es este enlace (se abre en una pestaña nueva). */
+  url: string;
   /**
-   * Imagen en public/trabajos/, escrita con asset('/trabajos/archivo.webp').
-   * WebP 1280 × 800 (16:10), idealmente < 150 KB: `npm run trabajos` la
-   * genera desde assets-origen/trabajos/ (ver scripts/build-trabajos.mjs).
+   * Capturas en public/trabajos/, escritas con asset(); la primera es la
+   * home y se muestra primero. Rotan cada 1 s (ver WorksPanel). WebP
+   * 800 × 500 (16:10), < 80 KB: `npm run trabajos` las genera desde
+   * assets-origen/trabajos/ (ver scripts/build-trabajos.mjs).
+   * Sin texto alternativo a propósito: el enlace ya nombra la tienda, así
+   * que las capturas son decorativas (alt="") y el lector no repite el nombre.
    */
-  image: string;
-  /** Texto alternativo de la imagen: qué se ve en la captura. */
-  imageAlt: string;
-  /** Sitio en vivo (opcional). Sin él, no aparece "Ver sitio". */
-  url?: string;
-  /** PDF del caso en public/trabajos/ (opcional), con asset(). Sin él, no aparece "Ver caso (PDF)". */
-  casePdf?: string;
+  images: { src: string; width: number; height: number }[];
+  /**
+   * Logo de la tienda (opcional): public/trabajos/<slug>-logo.webp, recortado
+   * al contenido y de 96 px de alto (se ve a ~36 px, nítido en alta densidad).
+   * Aparece junto a la descripción: en escritorio, al pasar el mouse.
+   * Decorativo (alt=""): el nombre ya está en el enlace.
+   */
+  logo?: { src: string; width: number; height: number };
 }
 
 export interface Project {
@@ -189,7 +198,7 @@ export const privacy = {
   /** Ruta de la página. */
   path: asset('/privacidad/'),
   /** Fecha de la última actualización (AAAA-MM-DD). Cambiala cuando edites la política. */
-  lastUpdated: '2026-11-23',
+  lastUpdated: '2026-12-03',
   footerLabel: 'Privacidad',
   /** Línea discreta junto al contacto por WhatsApp (con número configurado). */
   whatsappNote: 'Al continuar se abre WhatsApp. Más información en nuestra',
@@ -216,6 +225,41 @@ export const effects = {
    * igual, sea cual sea este valor.
    */
   intensity: 'medio' as EffectsIntensity,
+};
+
+/* ------------------------------------------------------------------ */
+/* Pantalla de bienvenida (splash)                                     */
+/* ------------------------------------------------------------------ */
+
+export type SplashFrecuencia = 'sesion' | 'siempre';
+
+/**
+ * Telón con la firma que se abre al entrar por el Inicio (#/): la firma del
+ * telón crece hacia la del hero y el Inicio nace desde su centro.
+ * - Se omite con "reducir movimiento", con effects.intensity = 'bajo', al
+ *   entrar directo a otra ruta y (con 'sesion') si ya se vio en la pestaña.
+ * - Se saltea con cualquier tecla o clic.
+ * - Para verla de nuevo mientras se trabaja: agregar ?splash=1 a la URL
+ *   (por ejemplo http://localhost:5173/?splash=1#/).
+ * El marcado y su CSS mínimo están en index.html (se ven desde el primer
+ * pintado); la lógica, en src/lib/splash.ts. vite.config.ts copia estos
+ * valores a index.html al compilar.
+ */
+export const splash = {
+  /** false = nunca se muestra. */
+  enabled: true,
+  /**
+   * 'sesion': una vez por pestaña (guarda splash-visto=1 en sessionStorage,
+   * que se borra al cerrarla; ver la política de privacidad).
+   * 'siempre': en cada carga del Inicio.
+   */
+  frecuencia: 'sesion' as SplashFrecuencia,
+  /** Firma quieta antes de abrirse, en milisegundos. */
+  pausaMs: 800,
+  /** Apertura del telón y entrada del Inicio, en milisegundos. */
+  expansionMs: 1350,
+  /** Color del telón. */
+  fondo: '#101014', // = --color-bg del sitio (src/styles/index.css)
 };
 
 /* ------------------------------------------------------------------ */
@@ -457,9 +501,9 @@ export const whoSection = {
   paragraphs: [
     'Somos un estudio digital independiente con base en La Plata. Trabajamos con emprendedores y negocios. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
   ],
-  /** Botón de la sección: abre la ventana con los trabajos (works, más abajo). */
+  /** Botón de la sección: despliega debajo el bloque de trabajos (works, más abajo). */
   cta: 'Ver nuestros trabajos',
-  /** Mensaje de WhatsApp del estado "portafolio en armado" de esa ventana. */
+  /** Mensaje de WhatsApp del estado "portafolio en armado" de ese bloque. */
   whatsappMessage: 'Hola, quiero contarles una idea.',
   /*
    * PÁRRAFOS SOBRE FREELANCERS (en pausa, no se muestran). Para retomarlos,
@@ -501,10 +545,10 @@ export const whoSection = {
 
 export const worksSection = {
   title: 'Nuestros trabajos',
-  intro: 'Algunos proyectos que hicimos, con el detalle de cada caso.',
-  close: 'Cerrar',
-  visitLabel: 'Ver sitio',
-  caseLabel: 'Ver caso (PDF)',
+  intro: 'Tiendas online que hicimos.',
+  visitLabel: 'Ver tienda',
+  /** Se suma, solo para lectores de pantalla, al nombre de cada fila. */
+  newTab: 'se abre en una pestaña nueva',
   /** Se muestra mientras `works` esté vacío. */
   emptyTitle: 'Estamos armando nuestro portafolio.',
   emptyText: 'Mientras tanto, contanos tu idea.',
@@ -512,27 +556,63 @@ export const worksSection = {
 };
 
 /**
+ * Capturas de un trabajo: <slug>.webp (la home) y luego <slug>-2.webp,
+ * <slug>-3.webp… hasta `cantidad`. Tamaño: el que genera `npm run trabajos`.
+ */
+const capturasTrabajo = (slug: string, cantidad: number) =>
+  Array.from({ length: cantidad }, (_, i) => ({
+    src: asset(`/trabajos/${slug}${i === 0 ? '' : `-${i + 1}`}.webp`),
+    width: 800,
+    height: 500,
+  }));
+
+/**
  * Trabajos reales, en el orden en que se muestran. Vacío = la ventana
  * muestra el estado "Estamos armando nuestro portafolio" con WhatsApp.
  * Solo trabajos reales: nada de capturas, clientes ni testimonios inventados.
  *
  * Para agregar uno:
- * 1. Poné la captura en assets-origen/trabajos/ (PNG o JPG, horizontal) y
- *    corré `npm run trabajos`: deja public/trabajos/<nombre>.webp optimizada.
- * 2. (Opcional) Copiá el PDF del caso a public/trabajos/.
- * 3. Sumá un objeto acá. Ejemplo:
+ * 1. Capturá a 1440 × 900 la home (assets-origen/trabajos/<slug>.png) y
+ *    otras páginas (<slug>-2.png, <slug>-3.png…), sin popups.
+ * 2. Corré `npm run trabajos`: deja cada una en public/trabajos/ como WebP
+ *    (800 × 500, < 80 KB).
+ * 3. Sumá un objeto al final del arreglo. Ejemplo:
  *
  *   {
- *     title: 'Nombre del proyecto',
- *     type: 'Web', // 'Web' | 'Shopify' | 'Campaña Meta' | 'Otro'
- *     description: 'Qué se hizo, en una o dos líneas.',
- *     image: asset('/trabajos/nombre-del-proyecto.webp'),
- *     imageAlt: 'Página de inicio de Nombre del proyecto en una computadora',
- *     url: 'https://…',                                  // opcional
- *     casePdf: asset('/trabajos/nombre-del-proyecto.pdf'), // opcional
+ *     slug: 'nombre-de-la-tienda',
+ *     title: 'Nombre de la tienda',
+ *     type: 'Tienda Shopify', // 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro'
+ *     description: 'Qué es y qué vende, en una línea.',
+ *     url: 'https://…',
+ *     images: capturasTrabajo('nombre-de-la-tienda', 3), // home + 2 páginas
+ *     logo: { src: asset('/trabajos/nombre-de-la-tienda-logo.webp'), width: 96, height: 96 }, // opcional
  *   },
  */
-export const works: Work[] = [];
+export const works: Work[] = [
+  {
+    slug: 'tecnoherramientas',
+    title: 'Tecnoherramientas',
+    type: 'Tienda Shopify',
+    description: 'Tienda online de herramientas de Neuquén, con envíos a todo el país y descuento por transferencia.',
+    url: 'https://tecnoherramientasnqn-2.myshopify.com/',
+    // Home, colección "Herramientas a batería", producto "Llave de impacto TOTAL",
+    // colección "Kits", producto "Caja Dyllu 16″" y home más abajo ("Destacadas")
+    images: capturasTrabajo('tecnoherramientas', 6),
+    logo: { src: asset('/trabajos/tecnoherramientas-logo.webp'), width: 111, height: 96 },
+  },
+  {
+    slug: 'beauty-by-josefina',
+    title: 'Beauty By Josefina',
+    type: 'Tienda Shopify',
+    description: 'Tienda online de belleza: pestañas postizas en kits y sets.',
+    url: 'https://beautybyjosefina.myshopify.com/',
+    // Home, colección "Kit de pestañas", producto "Set 30D+40D+50D+60D",
+    // colección "Más vendidos", producto "Kit completo W02+40D" y home más abajo
+    // ("Empezá acá"; tiene una cuenta regresiva a Navidad: recapturar después)
+    images: capturasTrabajo('beauty-by-josefina', 6),
+    logo: { src: asset('/trabajos/beauty-by-josefina-logo.webp'), width: 95, height: 96 },
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Cómo trabajamos                                                     */

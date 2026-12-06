@@ -13,7 +13,12 @@ import { effects } from './config/site';
 // Interruptor general de efectos (src/config/site.ts), antes del primer render.
 document.documentElement.dataset.fx = effects.intensity;
 
-createRoot(document.getElementById('root')!).render(
+// Pantalla de bienvenida (index.html, src/lib/splash.ts): si no corresponde
+// en esta carga, su marcado se retira del DOM.
+const root = document.getElementById('root')!;
+if (!document.documentElement.dataset.splash) document.getElementById('splash')?.remove();
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,

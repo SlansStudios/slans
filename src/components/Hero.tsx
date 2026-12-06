@@ -2,6 +2,7 @@ import { ArrowDown } from 'lucide-react';
 import { useRef } from 'react';
 import { hero } from '../config/site';
 import { useSignatureMotion } from '../hooks/useSignatureMotion';
+import { useSplash } from '../lib/splash';
 import { sitioHref } from '../lib/route';
 import HeroSignature from './HeroSignature';
 import { ButtonLink } from './ui/Button';
@@ -16,15 +17,30 @@ import { ButtonLink } from './ui/Button';
  * "Pausar animación" (oculto hasta recibir el foco) o con Escape, y sola
  * fuera de pantalla o con la pestaña oculta. Con "reducir movimiento" o
  * efectos en "bajo" queda quieta.
+ * Con la pantalla de bienvenida (src/lib/splash.ts) el hero nace desde la
+ * firma del telón: su propia entrada se omite y el movimiento de la firma
+ * arranca recién cuando el telón se retira.
  */
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const { userPaused, still, running, toggle } = useSignatureMotion(heroRef);
+  const splash = useSplash();
+  const splashActivo = splash === 'wait' || splash === 'expand';
 
   return (
-    <section ref={heroRef} id="inicio" aria-labelledby="hero-title" className="hero">
+    <section
+      ref={heroRef}
+      id="inicio"
+      aria-labelledby="hero-title"
+      className={splash === 'none' ? 'hero' : 'hero hero--desde-splash'}
+    >
       <div className="hero-frame">
-        <HeroSignature pointerRef={heroRef} running={running} still={still} label={hero.signatureLabel} />
+        <HeroSignature
+          pointerRef={heroRef}
+          running={running && !splashActivo}
+          still={still}
+          label={hero.signatureLabel}
+        />
       </div>
 
       <div className="hero-content">

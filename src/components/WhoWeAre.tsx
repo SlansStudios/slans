@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { brand, founderName, founderPhoto, whoSection } from '../config/site';
 import { revealStep } from '../lib/style';
 import StudioVideo from './StudioVideo';
 import { Button } from './ui/Button';
 import Section from './ui/Section';
-import WorksModal from './ui/WorksModal';
+import WorksPanel from './ui/WorksPanel';
 
 /**
  * Quiénes somos: primera sección del sitio (#/sitio), así que su título es
  * el <h1> de la vista y recibe el foco al llegar desde el Inicio.
  * Según el Figma (assets-origen/figma-quienes-somos.png.png): texto y botón
  * a la izquierda, video 16:9 a la derecha; en celular, el video debajo.
- * El botón "Ver nuestros trabajos" abre la ventana con los trabajos
- * (works en site.ts; ver WorksModal).
+ * El botón "Ver nuestros trabajos" despliega debajo el bloque con los
+ * trabajos (works en site.ts; ver WorksPanel).
  */
 export default function WhoWeAre() {
   const hasPhoto = Boolean(founderPhoto);
@@ -44,14 +44,15 @@ export default function WhoWeAre() {
             <Button
               ref={worksButtonRef}
               variant="glass"
-              aria-haspopup="dialog"
-              onClick={() => setWorksOpen(true)}
+              aria-expanded={worksOpen}
+              aria-controls="trabajos"
+              onClick={() => setWorksOpen((value) => !value)}
               className="mt-10 w-full sm:w-auto"
             >
               {whoSection.cta}
-              <ArrowUpRight
+              <ChevronDown
                 aria-hidden="true"
-                className="size-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                className={`size-4 transition-transform duration-200 ${worksOpen ? 'rotate-180' : 'group-hover/btn:translate-y-0.5'}`}
               />
             </Button>
           </div>
@@ -76,7 +77,7 @@ export default function WhoWeAre() {
         </div>
       </div>
 
-      <WorksModal open={worksOpen} onClose={() => setWorksOpen(false)} returnFocusRef={worksButtonRef} />
+      <WorksPanel id="trabajos" open={worksOpen} />
     </Section>
   );
 }

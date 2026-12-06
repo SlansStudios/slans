@@ -5,7 +5,7 @@
  * Uso:  npm run trabajos
  *
  * Lee assets-origen/trabajos/*.png|jpg|jpeg|webp, recorta al centro a 16:10,
- * las lleva a 1280 × 800 (nítidas en pantallas de alta densidad sin pesar
+ * las lleva a 800 × 500 (la vista previa mide como mucho ~25rem; nítida sin pesar
  * de más) y las guarda como WebP en public/trabajos/<nombre>.webp, bajando
  * la calidad hasta quedar por debajo de MAX_BYTES. Los originales no se tocan.
  *
@@ -22,9 +22,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'assets-origen', 'trabajos');
 const OUT = path.join(ROOT, 'public', 'trabajos');
-const WIDTH = 1280;
-const HEIGHT = 800;
-const MAX_BYTES = 150 * 1024;
+const WIDTH = 800;
+const HEIGHT = 500;
+const MAX_BYTES = 80 * 1024;
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 function loadChromium() {

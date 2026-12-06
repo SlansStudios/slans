@@ -4,7 +4,7 @@
  *
  * Uso:  npm run logos
  *       npm run logos -- --only=vertical,og   (solo esas salidas: symbol,
- *       horizontal, vertical, icons, og). Los originales nunca se modifican:
+ *       horizontal, vertical, icons, favicon, og). Los originales nunca se modifican:
  *       se leen y se procesan en memoria.
  *
  * Procesa las imágenes dentro de Chrome (canvas), con el playwright-core que
@@ -112,7 +112,7 @@ try {
 
   // Medir cada original (una imagen por vez: la máquina tiene poca memoria).
   const sources = {};
-  const needs = { symbol: want('symbol') || want('icons'), horizontal: want('horizontal'), vertical: want('vertical') || want('og') };
+  const needs = { symbol: want('symbol') || want('icons') || want('favicon'), horizontal: want('horizontal'), vertical: want('vertical') || want('og') };
   for (const [key, file] of [['symbol', 'logo.png'], ['horizontal', 'logohorizontal.png'], ['vertical', 'logovertical.png']]) {
     if (!needs[key]) continue;
     const src = dataUrl(file);
@@ -147,12 +147,11 @@ try {
     }
   }
 
-  // Favicons desde el símbolo, sobre fondo oscuro (el púrpura contrasta con #101014).
+  // Íconos de app desde el símbolo, sobre fondo oscuro (el púrpura contrasta con #101014).
+  // El de la pestaña no: es el mismo símbolo sin fondo (ver "favicon" más abajo).
   if (want('icons')) {
   const sym = sources.symbol;
   const icons = [
-    // Recorte cerrado: a 16-32 px cada píxel de la "S" cuenta.
-    { name: 'favicon-32.png', size: 32, pad: 1, radius: 6 },
     { name: 'icon-192.png', size: 192, pad: 34, radius: 0 },
     { name: 'icon-512.png', size: 512, pad: 92, radius: 0 },
     { name: 'apple-touch-icon.png', size: 180, pad: 30, radius: 0 },
@@ -165,6 +164,18 @@ try {
     ]);
     report.push({ archivo: `public/${ic.name}`, px: `${ic.size}x${ic.size}`, bytes: save(ic.name, url) });
   }
+  }
+
+  // favicon-32.png: ícono de la pestaña. El símbolo (logo.png) sin fondo,
+  // con recorte cerrado: a 16-32 px cada píxel de la "S" cuenta.
+  if (want('favicon')) {
+  const sym = sources.symbol;
+  const fav = await page.evaluate(([s, b, o]) => render(s, b, o), [
+    sym.src,
+    sym.box,
+    { w: 32, h: 32, pad: 1, type: 'image/png' },
+  ]);
+  report.push({ archivo: 'public/favicon-32.png', px: '32x32', bytes: save('favicon-32.png', fav) });
   }
 
   // og.png 1200x630: logo vertical centrado sobre #101014.

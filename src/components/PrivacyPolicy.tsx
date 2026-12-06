@@ -6,7 +6,8 @@ import WhatsAppButton from './ui/WhatsAppButton';
 /**
  * Política de privacidad de la marca (brand.name).
  * Refleja lo que el sitio hace realmente (auditado): sin formularios, sin
- * cookies, sin analítica ni recursos de terceros, sin almacenamiento local;
+ * cookies, sin analítica ni recursos de terceros, sin almacenamiento local
+ * (solo el dato temporal splash-visto en sessionStorage, para la bienvenida);
  * contacto solo por WhatsApp.
  * Los datos del titular salen de `legal` (src/config/site.ts) y se omiten
  * mientras estén vacíos.
@@ -154,6 +155,11 @@ const sections: PolicySection[] = [
         </p>
         <p>
           Tampoco guarda información en el almacenamiento local de tu navegador (<Mono>localStorage</Mono>).
+        </p>
+        <p>
+          Lo único que anota es un dato temporal en tu navegador (<Mono>sessionStorage</Mono>):{' '}
+          <Mono>splash-visto=1</Mono>. Sirve solo para no repetir la animación de bienvenida mientras navegás; no
+          contiene datos personales, no se envía a ningún lado y se borra solo al cerrar la pestaña.
         </p>
       </>
     ),
