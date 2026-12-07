@@ -53,6 +53,21 @@
       (function (c) {
         try {
           var d = document.documentElement;
+          // Nivel de efectos para ESTE equipo (OPTIMIZACION.md, Fase 4): el de
+          // site.ts es el techo y se baja según el equipo. Se calcula en cada
+          // carga y no se guarda. src/lib/rendimiento.ts lo puede bajar más
+          // con una sonda de FPS durante la entrada.
+          var niveles = ['bajo', 'medio', 'alto'];
+          var n = Math.max(0, niveles.indexOf(c.fx));
+          var nav = navigator;
+          var mem = nav.deviceMemory;
+          var cpu = nav.hardwareConcurrency;
+          var dpr = window.devicePixelRatio || 1;
+          if ((nav.connection && nav.connection.saveData) || (mem && mem <= 2) || (cpu && cpu <= 2)) n = 0;
+          else if ((mem && mem <= 4) || (cpu && cpu <= 4)) n = Math.min(n, 1);
+          // Táctil, o muchos píxeles para dibujar (5K, 4K con escala): un escalón menos que alto
+          if (matchMedia('(pointer: coarse)').matches || screen.width * screen.height * dpr * dpr > 9e6) n = Math.min(n, 1);
+          d.setAttribute('data-fx', niveles[n]);
           var forzar = /[?&]splash=1(&|$)/.test(location.search);
           var h = location.hash;
           var inicio = h === '' || h === '#' || h === '#/' || h === '#inicio';
@@ -65,19 +80,18 @@
             } catch (e) {}
           }
           if (!c.enabled && !forzar) return;
-          if (c.fx === 'bajo' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          // En "bajo" (equipo lento) la bienvenida se omite: directo al Inicio.
+          if (n === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           if (!forzar && (!inicio || visto)) return;
           d.setAttribute('data-splash', 'on');
-          // La firma sólida de la apertura, pedida ya (solo si hay bienvenida).
-          var l = document.createElement('link');
-          l.rel = 'preload';
-          l.as = 'image';
-          l.href = c.solida;
-          document.head.appendChild(l);
-          // Red de seguridad: si la página no llega a arrancar la secuencia
-          // (splash.ts cambia "on" por "run"), el violeta se retira solo.
-          setTimeout(function () {
-            if (d.getAttribute('data-splash') !== 'on') return;
+          // Redes de seguridad: el violeta se retira solo y el Inicio queda en
+          // su estado final completo (sin inert, texto visible)
+          // - si la página no llega a arrancar la secuencia (splash.ts cambia
+          //   "on" por "run"),
+          // - y, pase lo que pase (un error a mitad de camino), al tope.
+          var retirar = function (siempre) {
+            if (!d.hasAttribute('data-splash')) return;
+            if (!siempre && d.getAttribute('data-splash') !== 'on') return;
             d.removeAttribute('data-splash');
             var s = document.getElementById('splash');
             if (s) s.remove();
@@ -85,7 +99,9 @@
               e.inert = false;
               e.removeAttribute('data-splash-inert');
             });
-          }, c.limite + 500);
+          };
+          setTimeout(function () { retirar(false); }, c.limite + 500);
+          setTimeout(function () { retirar(true); }, c.limite + c.tope + 500);
         } catch (e) {}
       })(%SPLASH_CONFIG%);
     </script>

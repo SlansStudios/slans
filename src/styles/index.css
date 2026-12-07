@@ -102,6 +102,40 @@
   line-gap-override: 0%;
 }
 
+/* Nivel "bajo": sin backdrop-filter en ningún lado (el desenfoque se
+   recalcula en cada cuadro sobre lo que se mueve detrás). Mismo aspecto con
+   fondos sólidos semitransparentes. */
+html[data-fx='bajo'] .header-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgb(16 16 20 / 0.96);
+}
+html[data-fx='bajo'] .contact-dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgb(16 16 20 / 0.9);
+}
+html[data-fx='bajo'] .btn-glass::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--glass-fallback);
+}
+
+/* Secciones debajo del primer pantallazo de #/sitio: el navegador no las
+   dibuja ni las acomoda hasta que se acercan a la pantalla (content-visibility).
+   auto en contain-intrinsic-size: recuerda el alto real una vez dibujadas.
+   Ninguna tiene resplandores que se salgan de su caja (la contención de
+   pintado los recortaría); Quiénes somos, que sí, queda afuera. */
+#servicios,
+#proceso,
+#proyectos,
+#preguntas,
+#contacto,
+#root footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* Variables de layout usadas fuera de utilidades */
 :root {
   --header-h: 4.5rem;
@@ -142,7 +176,7 @@
   --glass-border: var(--color-muted); /* borde en reposo */
   --glass-active-color: var(--color-accent-strong); /* texto y borde al interactuar */
   --glass-active-tint: color-mix(in srgb, var(--color-accent) 12%, transparent); /* violeta leve detrás */
-  --glass-blur: 20px;
+  --glass-blur: 12px; /* ≤ 12 px: el desenfoque cuesta en proporción al radio (OPTIMIZACION.md) */
   --glass-saturate: 1.6;
   /* Sin backdrop-filter (o con "reducir transparencia"): fondo casi opaco */
   --glass-fallback: rgb(38 35 54 / 0.95); /* "reducir transparencia": violeta opaco al interactuar */
@@ -653,7 +687,8 @@ html[data-fx='alto'] {
     }
   }
   [data-enter] > * {
-    animation: enter-up 0.7s var(--ease-out-soft) both;
+    /* backwards: si la animación no corre o se corta, el texto se ve igual */
+    animation: enter-up 0.7s var(--ease-out-soft) backwards;
   }
   [data-enter] > :nth-child(1) {
     animation-delay: 0.05s;
@@ -679,7 +714,7 @@ html[data-fx='alto'] {
     }
   }
   .sig {
-    animation: visual-in 1.4s var(--ease-out-soft) 0.1s both;
+    animation: visual-in 1.4s var(--ease-out-soft) 0.1s backwards;
   }
 
   /* --- Pantalla de bienvenida (index.html, src/lib/splash.ts) -------
@@ -739,43 +774,29 @@ html[data-fx='alto'] {
     animation: none !important;
   }
 
-  /* --- Firma del hero: movimiento continuo (solo transform/opacity) -
-     Cada capa con su ritmo y duraciones sin múltiplos comunes, para que
-     el conjunto nunca se repita igual. Ajustes: variables --firma-*. */
-  @keyframes sig-zoom {
-    from {
-      transform: scale(1);
-    }
-    to {
-      transform: scale(var(--firma-zoom));
-    }
-  }
+  /* --- Firma del hero: movimiento continuo (solo transform) ----------
+     UNA animación sobre un único contenedor (.sig-float): deriva, rotación
+     sutil y zoom, todo en el compositor. Ajustes: variables --firma-*. */
   @keyframes sig-float {
     0%,
     100% {
-      transform: translate3d(0, 0, 0) rotate(0deg);
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     }
     25% {
-      transform: translate3d(var(--_deriva), calc(var(--_deriva) * -0.6), 0) rotate(var(--_rotacion));
+      transform: translate3d(var(--_deriva), calc(var(--_deriva) * -0.6), 0) rotate(var(--_rotacion))
+        scale(var(--firma-zoom));
     }
     50% {
       transform: translate3d(calc(var(--_deriva) * 0.3), calc(var(--_deriva) * 0.8), 0)
-        rotate(calc(var(--_rotacion) * -0.35));
+        rotate(calc(var(--_rotacion) * -0.35)) scale(1);
     }
     75% {
       transform: translate3d(calc(var(--_deriva) * -0.85), calc(var(--_deriva) * 0.15), 0)
-        rotate(calc(var(--_rotacion) * -1));
+        rotate(calc(var(--_rotacion) * -1)) scale(var(--firma-zoom));
     }
   }
-  /* Solo dos animaciones, en envolturas 2D fuera de la escena 3D: así el
-     compositor no recompone las capas 3D enmascaradas en cada cuadro
-     (el balanceo 3D y las capas desfasadas costaban ~450 ms de TBT en
-     Lighthouse móvil; medido). */
   .sig-float {
     animation: sig-float var(--firma-deriva-duracion) ease-in-out infinite;
-  }
-  .sig-zoom {
-    animation: sig-zoom calc(var(--firma-duracion) / 2) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   }
   /* Pausa (botón/Escape, fuera de pantalla o pestaña oculta): todo se
      congela donde está. */
@@ -964,6 +985,14 @@ html[data-fx='alto'] {
   html[data-motion='paused'] .is-inview .contact-panel .contact-glow,
   html[data-motion='paused'] .fx-ambient {
     animation-play-state: paused;
+  }
+
+  /* Nivel "bajo" (equipos lentos, ahorro de datos o elegido en site.ts;
+     src/lib/rendimiento.ts): nada se mueve en bucle. Los resplandores y la
+     órbita quedan quietos en su pose, la firma también (motion.ts). */
+  html[data-fx='bajo'] .fx-ambient,
+  html[data-fx='bajo'] .contact-panel .contact-glow {
+    animation: none;
   }
 
   /* --- Botón principal: brillo que lo recorre al pasar el mouse ------ */
@@ -1370,10 +1399,19 @@ html.page-privacy {
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   min-height: 100vh; /* respaldo */
   min-height: 100svh;
   background-color: var(--color-bg); /* mismo fondo que Servicios: continuo, sin degradado */
+}
+
+/* Fondo del hero: lo único que recorta (la firma es más grande que la
+   pantalla). El texto (.hero-content) está afuera y encima: ningún
+   overflow, clip-path ni máscara puede cortarle líneas. */
+.hero-fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* Marco de la composición: centrado y con ancho máximo, así en
@@ -1441,93 +1479,51 @@ html.page-privacy {
   pointer-events: none;
   user-select: none;
 }
-/* Desde acá, valores copiados de banner.html */
-.sig-scene {
-  width: 100%;
-  height: 100%;
-  perspective: 1000px;
-  --fundido: linear-gradient(
-    to right,
-    #000 30%,
-    rgb(0 0 0 / 94%) 50%,
-    rgb(0 0 0 / 76%) 70%,
-    rgb(0 0 0 / 50%) 100%
-  );
-  -webkit-mask-image: var(--fundido);
-  mask-image: var(--fundido);
-}
 /* Valores efectivos del movimiento: variables de :root × intensidad */
 .sig {
   --_deriva: calc(var(--firma-deriva) * var(--firma-amplitud));
   --_rotacion: calc(var(--firma-rotacion) * var(--firma-amplitud));
 }
-/* Envolturas del movimiento (cada una anima UNA cosa, solo transform):
-   .sig-float (deriva + rotación) > .sig-zoom (zoom) > .sig-shift (puntero,
-   JS) > .sig-scene (perspectiva) > .sig-tilt (inclinación del puntero, JS)
-   > .sig-sculpture (pose 3D fija). */
+/* Envolturas (HeroSignature.tsx). Solo .sig-float se anima en bucle;
+   .sig-shift (puntero) y .sig-pose (inclinación) los mueve JavaScript.
+   .sig-viaje (bienvenida) > .sig-float (deriva, rotación y zoom) >
+   .sig-shift (puntero) > .sig-pose (perspectiva + pose 3D, un solo elemento)
+   > img.sig-scene (contornos) + img.sig-solida (bienvenida) + .sig-trazo. */
 .sig-viaje,
 .sig-float,
-.sig-zoom,
-.sig-shift {
+.sig-shift,
+.sig-pose {
   position: absolute;
   inset: 0;
 }
-.sig-shift > .sig-scene {
-  position: relative;
+/* Pose de la firma (quieta o en movimiento): la perspectiva de 1000 px, la
+   rotación y la cara a +1 px del original, en UNA transformación. Si cambia,
+   actualizar PERSPECTIVA y POSE en HeroSignature.tsx (el relieve se calcula
+   con ellas). */
+.sig-pose {
+  transform: perspective(1000px) rotateX(7deg) rotateY(-10deg) rotateZ(-3deg) translateZ(1px);
 }
-.sig-tilt {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-.sig-sculpture {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(7deg) rotateY(-10deg) rotateZ(-3deg); /* pose de la firma (quieta o en movimiento) */
-}
-/* Cada capa es la firma recortada (mask) y pintada con un color directo:
-   reemplaza la cadena de filter del original, que era costosa. */
-.sig-layer {
+.sig-scene,
+.sig-solida {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   pointer-events: none;
-  -webkit-mask: url('/brand/firma.svg') center / 100% 100% no-repeat;
-  mask: url('/brand/firma.svg') center / 100% 100% no-repeat;
-}
-.sig-edge {
-  background-color: var(--sig-edge);
-}
-.sig-face {
-  position: absolute;
-  inset: 0;
-  transform: translateZ(1px);
-  /* El único filter que queda: el reflejo claro del borde de la cara */
-  filter: drop-shadow(-0.7px -0.7px 0.35px rgb(248 245 255 / 48%));
-}
-.sig-face > .sig-layer {
-  background-color: var(--sig-face);
+  user-select: none;
 }
 /* Bienvenida (src/lib/splash.ts): la S rellena del color del fondo, en el
-   plano de la cara y con la misma pose (= perspectiva de .sig-scene, pose de
-   .sig-sculpture y translateZ de .sig-face). Solo existe mientras dura la
-   bienvenida (html[data-splash] la muestra). */
+   plano de la cara (dentro de .sig-pose). Solo existe mientras dura la
+   bienvenida (html[data-splash] la muestra). Colores de ambas imágenes:
+   --sig-edge, --sig-face y --color-bg (HeroSignature.tsx los lee). */
 .sig-solida {
   display: none;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: var(--color-bg);
-  -webkit-mask: url('/brand/firma-solida.svg') center / 100% 100% no-repeat;
-  mask: url('/brand/firma-solida.svg') center / 100% 100% no-repeat;
-  transform: perspective(1000px) rotateX(7deg) rotateY(-10deg) rotateZ(-3deg) translateZ(1px);
 }
 /* Caja invisible sobre la S, en el plano de la cara: splash.ts la mide.
    Posición y tamaño: src/lib/firmaCaja.ts (HeroSignature.tsx). */
 .sig-trazo {
   position: absolute;
-  transform: translateZ(1px);
   pointer-events: none;
 }
 
@@ -1602,10 +1598,9 @@ html.page-privacy {
   /* MOVIMIENTO DE LA FIRMA (nivel "medio"; "alto" más abajo, "bajo" = quieta).
      Todo con transform/opacity. Con "reducir movimiento", nada se mueve. */
   --firma-zoom: 1.02; /* escala máxima del zoom (1 = sin zoom) */
-  --firma-duracion: 12s; /* ciclo completo del zoom (acerca y aleja) */
   --firma-amplitud: 1; /* multiplica deriva y rotación (lo cambia el interruptor bajo/medio/alto) */
   --firma-deriva: 3px; /* flotación en X/Y: 3 px en celular, 6 px desde 768 px */
-  --firma-deriva-duracion: 17s; /* ciclo de la flotación */
+  --firma-deriva-duracion: 17s; /* ciclo completo del movimiento (deriva, rotación y dos acercamientos) */
   --firma-rotacion: 0.6deg; /* rotación en el plano (±) */
   --firma-puntero: 12px; /* respuesta al mouse (±), solo escritorio */
   --firma-puntero-giro: 2deg; /* inclinación con el mouse (±) */

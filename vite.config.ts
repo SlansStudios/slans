@@ -24,7 +24,7 @@ function splashValues(): Record<string, string> {
       frecuencia: splash.frecuencia,
       fx: effects.intensity,
       limite: splash.limiteCargaMs,
-      solida: `${base}brand/firma-solida.svg`,
+      tope: splash.topeMs,
     }),
     SPLASH_VIOLETA: color(splash.violeta, '#9374f2'),
     SPLASH_FONDO: color(splash.fondo, '#101014'),

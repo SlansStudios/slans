@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useNivel } from './rendimiento';
 
 /**
  * Estado ÚNICO del movimiento de toda la página.
@@ -11,8 +12,8 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
  * - Se refleja en <html data-motion="paused">, que es lo que lee el CSS
  *   (animation-play-state) para pausar sin JavaScript por sección.
  * - `still` (quieto y completo) no es una pausa: lo deciden el sistema
- *   (prefers-reduced-motion) o el interruptor de efectos en "bajo"
- *   (html[data-fx="bajo"], ver effects.intensity en site.ts).
+ *   (prefers-reduced-motion) o el nivel de efectos "bajo"
+ *   (html[data-fx="bajo"], ver src/lib/rendimiento.ts).
  */
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -53,7 +54,7 @@ function useReducedMotion() {
 export function useMotion() {
   const userPaused = useSyncExternalStore(subscribe, () => paused, () => false);
   const reduced = useReducedMotion();
-  const fxOff = typeof document !== 'undefined' && document.documentElement.dataset.fx === 'bajo';
+  const fxOff = useNivel() === 'bajo'; // nivel "bajo" (src/lib/rendimiento.ts): quieta
   return { userPaused, still: reduced || fxOff, toggle: toggleMotion };
 }
 

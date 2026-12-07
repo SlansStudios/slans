@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { splash as config, type SplashEtapa } from '../config/site';
+import { bajarNivel, FPS_MINIMO, sondaFps } from './rendimiento';
 
 /**
  * Pantalla de bienvenida (splash). El fondo violeta, el nombre y el mensaje
@@ -328,15 +329,26 @@ function secuencia(p: Piezas, etapas: SplashEtapa[], fin: () => void) {
   };
 }
 
-/** Espera a que la firma sólida esté lista para pintarse (o hasta `ms`). */
-function firmaLista(ms: number) {
-  const img = new Image();
-  img.src = `${import.meta.env.BASE_URL}brand/firma-solida.svg`;
-  return Promise.race([img.decode().catch(() => undefined), new Promise((r) => setTimeout(r, ms))]);
-}
-
 export function useSplash(): SplashPhase {
   const [phase, setPhase] = useState<SplashPhase>(() => (pendiente ? 'run' : 'none'));
+
+  // Sin bienvenida: la misma sonda de FPS, una vez, al ver el Inicio. Si el
+  // equipo no llega, un nivel de efectos menos (src/lib/rendimiento.ts).
+  useEffect(() => {
+    if (phase !== 'none' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let vigente = true;
+    const t = window.setTimeout(() => {
+      sondaFps().then((fps) => {
+        if (vigente && fps < FPS_MINIMO) bajarNivel();
+      });
+    }, 1000);
+    return () => {
+      vigente = false;
+      window.clearTimeout(t);
+    };
+    // Solo al montar: después de la bienvenida ya se midió durante la entrada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Antes del primer pintado de la firma: inert y la firma ya en su pose de
   // apertura (si no, se vería un cuadro en su lugar del Inicio).
@@ -357,12 +369,10 @@ export function useSplash(): SplashPhase {
     const html = document.documentElement;
     const celular = window.matchMedia(config.celular);
     let cortar = () => {};
-    let vivo = true;
 
     const terminar = () => {
       if (!pendiente) return;
       pendiente = false;
-      vivo = false;
       document.getElementById('splash')?.remove();
       delete html.dataset.splash;
       cortar();
@@ -389,19 +399,30 @@ export function useSplash(): SplashPhase {
     } else {
       html.dataset.splash = 'run';
       bloquearFoco(true);
-      firmaLista(config.limiteCargaMs).then(() => {
-        if (!vivo) return;
-        if (performance.now() > config.limiteCargaMs + 1000) {
-          terminar();
-          return;
-        }
+      // La firma se arma en la página (imágenes SVG en data: URL, sin pedidos
+      // de red): está lista con el primer pintado. Si la página tardó
+      // demasiado en arrancar, directo al Inicio.
+      if (performance.now() > config.limiteCargaMs + 1000) {
+        terminar();
+      } else {
         const etapas: SplashEtapa[] = celular.matches ? config.etapas.celular : config.etapas.escritorio;
         cortar = secuencia(p, etapas, terminar);
-      });
+        // Sonda de FPS durante la entrada: si el equipo no llega, baja un
+        // nivel de efectos y la secuencia termina ya, en el estado final.
+        sondaFps().then((fps) => {
+          if (pendiente && fps < FPS_MINIMO) {
+            bajarNivel();
+            terminar();
+          }
+        });
+      }
     }
+    // Tope: pase lo que pase, a config.topeMs de empezar la secuencia, el
+    // Inicio queda en su estado final completo.
+    const tope = window.setTimeout(terminar, config.topeMs);
 
     return () => {
-      vivo = false;
+      window.clearTimeout(tope);
       cortar();
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('pointerdown', terminar, true);

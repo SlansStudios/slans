@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "logos": "node scripts/build-logos.mjs",
     "trabajos": "node scripts/build-trabajos.mjs",
-    "firma-solida": "node scripts/build-firma-solida.mjs"
+    "firma": "node scripts/build-firma-solida.mjs && node scripts/build-firma-trazos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

@@ -34,13 +34,17 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className={splash === 'none' ? 'hero' : 'hero hero--desde-splash'}
     >
-      <div className="hero-frame">
-        <HeroSignature
-          pointerRef={heroRef}
-          running={running && !splashActivo}
-          still={still}
-          label={hero.signatureLabel}
-        />
+      {/* Fondo: recorta la firma (que es más grande que la pantalla). El texto
+          queda afuera, en su propia capa por encima: nada lo puede cortar. */}
+      <div className="hero-fondo">
+        <div className="hero-frame">
+          <HeroSignature
+            pointerRef={heroRef}
+            running={running && !splashActivo}
+            still={still}
+            label={hero.signatureLabel}
+          />
+        </div>
       </div>
 
       <div className="hero-content">

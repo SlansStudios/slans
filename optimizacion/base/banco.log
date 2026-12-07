@@ -1,0 +1,41 @@
+chromium mac-1280: estable 5098 ms | FPS entrada 63 reposo 73 | LCP 5048 CLS 0 bloqueo 0 | mem 4 MB | capas 23 (24.9 pantallas, 316 MB) | todo visible | errores 0
+chromium mac-1440: estable 4811 ms | FPS entrada 68 reposo 73 | LCP 564 CLS 0 bloqueo 0 | mem 4 MB | capas 23 (25.1 pantallas, 419 MB) | todo visible | errores 0
+chromium escritorio: estable 4346 ms | FPS entrada 59 reposo 60 | LCP 4840 CLS 0 bloqueo 0 | mem 4 MB | capas 23 (23.7 pantallas, 187 MB) | todo visible | errores 0
+chromium netbook-4x: estable 6676 ms | FPS entrada 72 reposo 73 | LCP 2148 CLS 0 bloqueo 51 | mem 4 MB | capas 23 (23.7 pantallas, 95 MB) | todo visible | errores 0
+chromium netbook-6x: estable 7813 ms | FPS entrada 70 reposo 72 | LCP 3348 CLS 0 bloqueo 115 | mem 4 MB | capas 23 (23.7 pantallas, 95 MB) | todo visible | errores 0
+chromium tablet-768v: estable 5441 ms | FPS entrada 63 reposo 75 | LCP 1192 CLS 0 bloqueo 0 | mem 3 MB | capas 13 (10.1 pantallas, 122 MB) | todo visible | errores 0
+chromium tablet-820v: estable 4615 ms | FPS entrada 61 reposo 75 | LCP 500 CLS 0 bloqueo 0 | mem 3 MB | capas 13 (9.5 pantallas, 141 MB) | todo visible | errores 0
+chromium tablet-1024h: estable 5565 ms | FPS entrada 76 reposo 75 | LCP 5512 CLS 0 bloqueo 0 | mem 3 MB | capas 13 (10.1 pantallas, 122 MB) | todo visible | errores 0
+chromium tablet-1180h: estable 4673 ms | FPS entrada 63 reposo 75 | LCP 532 CLS 0 bloqueo 0 | mem 3 MB | capas 13 (10.8 pantallas, 159 MB) | todo visible | errores 0
+chromium cel-390: estable 3191 ms | FPS entrada 57 reposo 75 | LCP 3164 CLS 0 bloqueo 53 | mem 3 MB | capas 15 (26.5 pantallas, 299 MB) | todo visible | errores 0
+chromium cel-360: estable 3069 ms | FPS entrada 60 reposo 75 | LCP 2192 CLS 0 bloqueo 52 | mem 3 MB | capas 15 (26.8 pantallas, 94 MB) | todo visible | errores 0
+chromium sin-gpu: estable 5542 ms | FPS entrada 0 reposo 5 | LCP 5772 CLS 0 bloqueo 0 | mem 3 MB | capas 23 (24.9 pantallas, 316 MB) | todo visible | errores 0
+chromium sin-composicion-gpu: estable 5216 ms | FPS entrada 37 reposo 5 | LCP 824 CLS 0 bloqueo 0 | mem 3 MB | capas 23 (24.9 pantallas, 316 MB) | FALTA: boton | errores 0
+chromium raster-software: estable 4596 ms | FPS entrada 67 reposo 74 | LCP 4620 CLS 0 bloqueo 0 | mem 3 MB | capas 23 (24.9 pantallas, 316 MB) | todo visible | errores 0
+chromium poca-memoria-gpu: estable 5420 ms | FPS entrada 66 reposo 74 | LCP 5368 CLS 0 bloqueo 0 | mem 3 MB | capas 28 (24.9 pantallas, 317 MB) | FALTA: firma, bajada, boton | errores 0
+firefox mac-1280: estable 6045 ms | FPS entrada 55 reposo 2 | LCP 1507 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox mac-1440: estable 6318 ms | FPS entrada 52 reposo 2 | LCP 1832 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox escritorio: estable 5423 ms | FPS entrada 33 reposo 1 | LCP 958 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-4x: sin limitación de CPU/red en firefox)
+firefox netbook-4x: estable 5710 ms | FPS entrada 44 reposo 2 | LCP 1238 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-6x: sin limitación de CPU/red en firefox)
+firefox netbook-6x: estable 6321 ms | FPS entrada 49 reposo 2 | LCP 1908 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-768v: estable 5314 ms | FPS entrada 54 reposo 48 | LCP 864 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-820v: estable 5347 ms | FPS entrada 46 reposo 32 | LCP 913 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-1024h: estable 7278 ms | FPS entrada 54 reposo 52 | LCP 2887 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-1180h: estable 5056 ms | FPS entrada 125 reposo 39 | LCP 4870 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-390: sin limitación de CPU/red en firefox)
+firefox cel-390: estable 4400 ms | FPS entrada 58 reposo 15 | LCP 1710 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-360: sin limitación de CPU/red en firefox)
+firefox cel-360: estable 6410 ms | FPS entrada 125 reposo 75 | LCP 6233 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: ReferenceError: Can't find variable: OffscreenCanvas
+    at contarPixeles (C:\Users\santi\OneDrive\Escritorio\landing\scripts\banco\pw.mjs:24:17)
+    at C:\Users\santi\OneDrive\Escritorio\landing\scripts\banco\banco.mjs:133:20 {
+  log: []
+}
+
+Node.js v26.13.1

@@ -318,6 +318,15 @@ export const splash = {
   mensaje: ['Diseñamos', 'tu personalidad.'] as const,
   /** Si la página tardó más que esto en dibujar la firma, no se espera: va directo al Inicio. */
   limiteCargaMs: 2500,
+  /**
+   * Tope de toda la secuencia, desde que empieza (ms; dura ~4,3 s). Si por
+   * algo no terminó (equipo muy lento, un error), se fuerza el estado final
+   * del Inicio: el sitio nunca queda tapado. Lo aplica splash.ts y, si el
+   * JavaScript fallara, la red de seguridad de index.html (a limiteCargaMs +
+   * topeMs + 500 ms de la carga: la secuencia empieza, como mucho, a
+   * limiteCargaMs).
+   */
+  topeMs: 6000,
 };
 
 /* ------------------------------------------------------------------ */

@@ -1,0 +1,211 @@
+[
+ {
+  "navegador": "webkit",
+  "perfil": "mac-1280",
+  "estableMs": 4899,
+  "fpsEntrada": 39,
+  "fpsReposo": 9,
+  "lcp": 519,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "mac-1440",
+  "estableMs": 4623,
+  "fpsEntrada": 39,
+  "fpsReposo": 9,
+  "lcp": 166,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "escritorio",
+  "estableMs": 4646,
+  "fpsEntrada": 44,
+  "fpsReposo": 15,
+  "lcp": 154,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "netbook-4x",
+  "estableMs": 4588,
+  "fpsEntrada": 49,
+  "fpsReposo": 28,
+  "lcp": 129,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "netbook-6x",
+  "estableMs": 1535,
+  "fpsEntrada": 57,
+  "fpsReposo": 62,
+  "lcp": 133,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": false,
+   "titulo": false,
+   "bajada": false,
+   "boton": false
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "tablet-768v",
+  "estableMs": 4551,
+  "fpsEntrada": 44,
+  "fpsReposo": 12,
+  "lcp": 163,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "tablet-820v",
+  "estableMs": 4606,
+  "fpsEntrada": 42,
+  "fpsReposo": 11,
+  "lcp": 179,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "tablet-1024h",
+  "estableMs": 4652,
+  "fpsEntrada": 44,
+  "fpsReposo": 16,
+  "lcp": 152,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "tablet-1180h",
+  "estableMs": 4582,
+  "fpsEntrada": 44,
+  "fpsReposo": 15,
+  "lcp": 144,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "cel-390",
+  "estableMs": 2849,
+  "fpsEntrada": 40,
+  "fpsReposo": 9,
+  "lcp": 165,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ },
+ {
+  "navegador": "webkit",
+  "perfil": "cel-360",
+  "estableMs": 2814,
+  "fpsEntrada": 46,
+  "fpsReposo": 25,
+  "lcp": 129,
+  "cls": 0,
+  "bloqueoMs": 0,
+  "memoriaMB": null,
+  "capas": null,
+  "visible": {
+   "firma": true,
+   "titulo": true,
+   "bajada": true,
+   "boton": true
+  },
+  "errores": 0
+ }
+]

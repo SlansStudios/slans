@@ -11,8 +11,9 @@ import './styles/index.css';
 import App from './App';
 import { effects } from './config/site';
 
-// Interruptor general de efectos (src/config/site.ts), antes del primer render.
-document.documentElement.dataset.fx = effects.intensity;
+// Nivel de efectos: lo decide index.html antes del primer pintado, según el
+// equipo (techo: effects.intensity en src/config/site.ts). Respaldo si no corrió.
+document.documentElement.dataset.fx ??= effects.intensity;
 
 // Pantalla de bienvenida (index.html, src/lib/splash.ts): si no corresponde
 // en esta carga, su marcado se retira del DOM.

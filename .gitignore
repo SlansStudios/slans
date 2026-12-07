@@ -14,3 +14,8 @@ NOMBRE.md
 respaldo-splash-2026-12-03/
 respaldo-inicio-movil-2026-12-03/
 respaldo-trabajos-2026-12-06/
+respaldo-optimizacion-2026-12-06/
+# Capturas del banco de pruebas (pesadas; se regeneran con scripts/banco)
+optimizacion/**/capturas*/
+optimizacion/final/repro/*.png
+!optimizacion/final/repro/muy-poca-memoria-gpu-19.png

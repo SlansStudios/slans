@@ -1,0 +1,1289 @@
+{
+ "url": "https://slansstudios.github.io/slans/",
+ "variante": "poca-memoria-gpu",
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "estableMs": 4591,
+ "errores": [],
+ "registros": [
+  {
+   "t": 0,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     344,
+     -162,
+     1053,
+     975
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     345,
+     -162,
+     1053,
+     975
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     521,
+     -110,
+     753,
+     830
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     143,
+     365,
+     189
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     238,
+     365,
+     95
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     340,
+     416,
+     48
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     420,
+     1126,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 3,
+   "fps": 100,
+   "pixeles": {
+    "firma": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 1957800
+    },
+    "ultimaLinea": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 138700
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 79872
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 216192
+    }
+   }
+  },
+  {
+   "t": 3,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     344,
+     -162,
+     1053,
+     975
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     340,
+     -181,
+     1072,
+     993
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     525,
+     -117,
+     758,
+     832
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     143,
+     365,
+     189
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     238,
+     365,
+     95
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     340,
+     416,
+     48
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     77,
+     420,
+     1126,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 72,
+   "pixeles": {
+    "firma": {
+     "violeta": 1504,
+     "claro": 0,
+     "total": 1963000
+    },
+    "ultimaLinea": {
+     "violeta": 11921,
+     "claro": 12,
+     "total": 138700
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 6982,
+     "total": 79872
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 2763,
+     "total": 216192
+    }
+   }
+  },
+  {
+   "t": 6,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1315,
+     95,
+     1901,
+     1760
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1285,
+     66,
+     1950,
+     1805
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1635,
+     170,
+     1458,
+     1616
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1190,
+     429,
+     598,
+     310
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1190,
+     584,
+     598,
+     155
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1190,
+     747,
+     520,
+     60
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     1190,
+     839,
+     1459,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 59,
+   "pixeles": {
+    "firma": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 960
+    },
+    "ultimaLinea": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 23760
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 180
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 180
+    }
+   }
+  },
+  {
+   "t": 9,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     426,
+     -205,
+     1335,
+     1236
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     657,
+     -137,
+     960,
+     1051
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 75,
+   "pixeles": {
+    "firma": {
+     "violeta": 355,
+     "claro": 0,
+     "total": 1619800
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 10,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     413,
+     -214,
+     1329,
+     1231
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     654,
+     -143,
+     953,
+     1045
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 25,
+   "pixeles": {
+    "firma": {
+     "violeta": 381,
+     "claro": 0,
+     "total": 1627600
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 14.5,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     410,
+     -221,
+     1337,
+     1238
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     647,
+     -150,
+     967,
+     1061
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 9,
+   "pixeles": {
+    "firma": {
+     "violeta": 409,
+     "claro": 0,
+     "total": 1645800
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 17.8,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     408,
+     -228,
+     1347,
+     1247
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     643,
+     -154,
+     974,
+     1070
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 9,
+   "pixeles": {
+    "firma": {
+     "violeta": 471,
+     "claro": 0,
+     "total": 1656200
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 21.2,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     417,
+     -224,
+     1333,
+     1235
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     651,
+     -145,
+     959,
+     1055
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 4,
+   "fps": 9,
+   "pixeles": {
+    "firma": {
+     "violeta": 407,
+     "claro": 0,
+     "total": 1635400
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 24.8,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     417,
+     -212,
+     1325,
+     1227
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     654,
+     -142,
+     958,
+     1054
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 3,
+   "fps": 9,
+   "pixeles": {
+    "firma": {
+     "violeta": 381,
+     "claro": 0,
+     "total": 1627600
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  },
+  {
+   "t": 28,
+   "splash": null,
+   "motion": null,
+   "firma": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     430,
+     -203,
+     1316,
+     1219
+    ]
+   },
+   "escena": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     395,
+     -228,
+     1355,
+     1254
+    ]
+   },
+   "trazo": {
+    "opacity": "1",
+    "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     644,
+     -157,
+     971,
+     1071
+    ]
+   },
+   "h1": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     179,
+     456,
+     236
+    ]
+   },
+   "ultimaLinea": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     297,
+     456,
+     118
+    ]
+   },
+   "bajada": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     423,
+     487,
+     56
+    ]
+   },
+   "boton": {
+    "opacity": "1",
+    "transform": "none",
+    "clipPath": "none",
+    "play": "running",
+    "anim": "none",
+    "visibility": "visible",
+    "rect": [
+     96,
+     511,
+     1408,
+     48
+    ]
+   },
+   "scrollY": 0,
+   "memoria": 3,
+   "fps": 9,
+   "pixeles": {
+    "firma": {
+     "violeta": 457,
+     "claro": 0,
+     "total": 1653600
+    },
+    "ultimaLinea": {
+     "violeta": 3158,
+     "claro": 5611,
+     "total": 215232
+    },
+    "bajada": {
+     "violeta": 0,
+     "claro": 1761,
+     "total": 109088
+    },
+    "boton": {
+     "violeta": 0,
+     "claro": 0,
+     "total": 227328
+    }
+   }
+  }
+ ]
+}

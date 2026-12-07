@@ -1,0 +1,66 @@
+webkit mac-1280: estable 4727 ms | FPS entrada 33 reposo 3 | LCP 229 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+webkit mac-1440: estable 4722 ms | FPS entrada 34 reposo 2 | LCP 251 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma, boton | errores 0
+webkit escritorio: estable 4712 ms | FPS entrada 38 reposo 5 | LCP 235 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+  (netbook-4x: sin limitación de CPU/red en webkit)
+webkit netbook-4x: estable 4699 ms | FPS entrada 42 reposo 8 | LCP 223 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+  (netbook-6x: sin limitación de CPU/red en webkit)
+webkit netbook-6x: estable 4696 ms | FPS entrada 42 reposo 8 | LCP 210 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+webkit tablet-768v: estable 4692 ms | FPS entrada 38 reposo 5 | LCP 248 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+webkit tablet-820v: estable 4755 ms | FPS entrada 33 reposo 4 | LCP 271 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+webkit tablet-1024h: estable 5816 ms | FPS entrada 40 reposo 5 | LCP 701 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+webkit tablet-1180h: estable 4729 ms | FPS entrada 36 reposo 4 | LCP 256 CLS 0 bloqueo 0 | mem - MB | capas - | FALTA: firma | errores 0
+  (cel-390: sin limitación de CPU/red en webkit)
+webkit cel-390: estable 2936 ms | FPS entrada 39 reposo 4 | LCP 242 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-360: sin limitación de CPU/red en webkit)
+webkit cel-360: estable 2871 ms | FPS entrada 43 reposo 13 | LCP 200 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+chromium mac-1280: estable 5097 ms | FPS entrada 73 reposo 73 | LCP 700 CLS 0 bloqueo 381 | mem 3 MB | capas 4 (3.1 pantallas, 40 MB) | todo visible | errores 0
+chromium mac-1440: estable 4636 ms | FPS entrada 68 reposo 73 | LCP 576 CLS 0 bloqueo 121 | mem 3 MB | capas 4 (3.2 pantallas, 53 MB) | todo visible | errores 0
+chromium escritorio: estable 4575 ms | FPS entrada 63 reposo 72 | LCP 548 CLS 0 bloqueo 0 | mem 4 MB | capas 4 (3.1 pantallas, 24 MB) | todo visible | errores 0
+chromium netbook-4x: estable 6083 ms | FPS entrada 72 reposo 73 | LCP 2056 CLS 0 bloqueo 85 | mem 3 MB | capas 4 (3.1 pantallas, 12 MB) | todo visible | errores 0
+chromium netbook-6x: estable 6047 ms | FPS entrada 68 reposo 73 | LCP 2232 CLS 0 bloqueo 258 | mem 3 MB | capas 4 (3.1 pantallas, 12 MB) | todo visible | errores 0
+chromium tablet-768v: estable 4563 ms | FPS entrada 63 reposo 75 | LCP 504 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (2.8 pantallas, 34 MB) | todo visible | errores 0
+chromium tablet-820v: estable 4539 ms | FPS entrada 62 reposo 75 | LCP 552 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (2.8 pantallas, 41 MB) | todo visible | errores 0
+chromium tablet-1024h: estable 4549 ms | FPS entrada 65 reposo 75 | LCP 516 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (2.8 pantallas, 34 MB) | todo visible | errores 0
+chromium tablet-1180h: estable 4556 ms | FPS entrada 66 reposo 75 | LCP 540 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (2.9 pantallas, 42 MB) | todo visible | errores 0
+chromium cel-390: estable 3031 ms | FPS entrada 61 reposo 75 | LCP 580 CLS 0 bloqueo 115 | mem 3 MB | capas 6 (4.5 pantallas, 50 MB) | todo visible | errores 0
+chromium cel-360: estable 2910 ms | FPS entrada 62 reposo 75 | LCP 496 CLS 0 bloqueo 71 | mem 3 MB | capas 6 (4.5 pantallas, 16 MB) | todo visible | errores 0
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Target page, context or browser has been closed
+    at C:\Users\santi\OneDrive\Escritorio\landing\scripts\banco\banco.mjs:110:13 {
+  log: []
+}
+
+Node.js v26.13.1
+firefox mac-1280: estable 6045 ms | FPS entrada 70 reposo 18 | LCP 2413 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox mac-1440: estable 6055 ms | FPS entrada 68 reposo 14 | LCP 2186 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox escritorio: estable 6099 ms | FPS entrada 61 reposo 3 | LCP 2309 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-4x: sin limitación de CPU/red en firefox)
+firefox netbook-4x: estable 3905 ms | FPS entrada 143 reposo 75 | LCP 3805 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-6x: sin limitación de CPU/red en firefox)
+firefox netbook-6x: estable 6091 ms | FPS entrada 70 reposo 15 | LCP 2459 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-768v: estable 6037 ms | FPS entrada 76 reposo 75 | LCP 3278 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-820v: estable 6109 ms | FPS entrada 72 reposo 75 | LCP 2543 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-1024h: estable 6098 ms | FPS entrada 71 reposo 75 | LCP 2607 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox tablet-1180h: estable 6074 ms | FPS entrada 68 reposo 75 | LCP 2647 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-390: sin limitación de CPU/red en firefox)
+firefox cel-390: estable 4437 ms | FPS entrada 148 reposo 75 | LCP 4402 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-360: sin limitación de CPU/red en firefox)
+firefox cel-360: estable 5189 ms | FPS entrada 75 reposo 75 | LCP 2526 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit mac-1280: estable 4804 ms | FPS entrada 41 reposo 13 | LCP 249 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit mac-1440: estable 4818 ms | FPS entrada 39 reposo 11 | LCP 177 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit escritorio: estable 4633 ms | FPS entrada 46 reposo 21 | LCP 147 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-4x: sin limitación de CPU/red en webkit)
+webkit netbook-4x: estable 4663 ms | FPS entrada 50 reposo 29 | LCP 131 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-6x: sin limitación de CPU/red en webkit)
+webkit netbook-6x: estable 4607 ms | FPS entrada 50 reposo 32 | LCP 133 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit tablet-768v: estable 4581 ms | FPS entrada 44 reposo 19 | LCP 134 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit tablet-820v: estable 4665 ms | FPS entrada 41 reposo 18 | LCP 138 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit tablet-1024h: estable 4610 ms | FPS entrada 46 reposo 29 | LCP 127 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+webkit tablet-1180h: estable 4553 ms | FPS entrada 44 reposo 24 | LCP 140 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-390: sin limitación de CPU/red en webkit)
+webkit cel-390: estable 2996 ms | FPS entrada 43 reposo 14 | LCP 142 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (cel-360: sin limitación de CPU/red en webkit)
+webkit cel-360: estable 2845 ms | FPS entrada 50 reposo 25 | LCP 136 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
