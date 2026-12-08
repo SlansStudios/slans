@@ -58,7 +58,7 @@ export default function Hero() {
           <p className="hero-subtitle">{hero.subtitle}</p>
 
           <div className="hero-acciones mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Button href={sitioHref()} className="w-full sm:w-auto">
+            <Button href={sitioHref()}>
               {hero.secondaryCta}
             </Button>
           </div>

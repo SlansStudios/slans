@@ -524,6 +524,14 @@ html[data-fx='alto'] {
     height: 12px;
     color: var(--btn-arrow);
   }
+  /* Botones que despliegan algo (aria-expanded): pico hacia abajo; abierto,
+     gira y apunta arriba ("volver a apretar para cerrar"). */
+  .btn__chevron {
+    transition: rotate var(--btn-duration) ease-out;
+  }
+  .btn[aria-expanded='true'] .btn__chevron {
+    rotate: 180deg;
+  }
   @media (hover: hover) {
     .btn:hover {
       --btn-bg-0: var(--btn-h-bg-0);
@@ -576,7 +584,8 @@ html[data-fx='alto'] {
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn {
+    .btn,
+    .btn__chevron {
       transition: none;
     }
   }
@@ -1523,9 +1532,9 @@ html.page-privacy {
 }
 /* Celular (boceto: assets-origen/figmaceluinicio.png): el hero es el
    primer pantallazo, con la firma enorme detrás de todo, recortada por los
-   costados (marco absoluto, como en escritorio). El botón va compacto arriba
-   a la izquierda, el texto en el tercio superior, encima de la firma, y
-   "Slans Studio" abajo a la derecha. Medidas en :root (--sig-*, --hero-*).
+   costados (marco absoluto, como en escritorio). El texto va en el tercio
+   superior, encima de la firma, con el botón compacto justo debajo del
+   subtítulo, y "Slans Studio" arriba y centrado, como en escritorio. Medidas en :root (--sig-*, --hero-*).
    Si el texto no entrara (celular acostado), el hero crece con él. */
 @media (max-width: 47.99rem) {
   .hero,
@@ -1535,26 +1544,19 @@ html.page-privacy {
   .hero .hero-content {
     padding-bottom: 4rem;
   }
-  /* Botón: arriba a la izquierda, a su ancho natural */
+  /* Botón: bajo el subtítulo, alineado a la izquierda, a su ancho natural */
   .hero .hero-acciones {
-    position: absolute;
-    top: var(--hero-boton-top-movil);
-    left: var(--hero-pad-x);
-    margin-top: 0;
+    align-items: flex-start;
+    margin-top: var(--hero-boton-gap-movil);
   }
   .hero .hero-acciones > .btn {
     width: auto;
   }
-  /* "Slans Studio": abajo a la derecha */
+  /* "Slans Studio": arriba y centrado (posición de .hero-eyebrow), un poco más chico */
   .hero .hero-eyebrow {
-    top: auto;
-    bottom: 0.625rem;
-    left: auto;
-    right: var(--hero-pad-x);
-    translate: none;
     font-size: 0.8125rem;
   }
-  /* Botón de pausa (aparece con el foco): abajo, sobre "Slans Studio" */
+  /* Botón de pausa (aparece con el foco): abajo a la derecha */
   .hero .hero-pause {
     bottom: 3.5rem;
   }
@@ -1706,7 +1708,7 @@ html.page-privacy {
   --sig-x: 45%; /* centro de la firma (escritorio y tablet: más abajo) */
   --sig-y: 57%;
   --sig-opacity: 0.8;
-  --hero-boton-top-movil: 0.75rem; /* botón arriba a la izquierda */
+  --hero-boton-gap-movil: 1.25rem; /* aire entre el subtítulo y el botón */
   --hero-pad-x: var(--gutter);
   --hero-text-top: max(18svh, 5.5rem); /* el titular, en el tercio superior */
   --hero-title-size: clamp(1.75rem, 7.2vw, 2.25rem);
