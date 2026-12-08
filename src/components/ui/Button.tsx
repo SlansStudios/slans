@@ -1,91 +1,87 @@
-import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { buttons, type ButtonVariant } from '../../config/site';
 
 /**
- * - primary:   relleno violeta. Reservado a la acción principal (hero y contacto).
- * - secondary: contorno gris claro, texto blanco.
- * - ghost:     contorno fino violeta, fondo transparente, texto violeta claro (header).
- * - link:      enlace de texto violeta claro con flecha (alternativa del header).
- * - glass:     vidrio translúcido con desenfoque (clase .btn-glass y tokens
- *              --glass-* en index.css). CTA de WhatsApp, "Ver plan", etc.
+ * ÚNICO botón del sitio: "Brillo translúcido" (assets-origen/botones.png).
+ * Todo el estilo vive en .btn / .btn--{variante} de src/styles/index.css,
+ * con los tokens --btn-*: acá no hay valores sueltos.
+ * - Con href → <a>. Si el enlace es externo (http, wa.me, PDF…) se abre en
+ *   una pestaña nueva con rel="noopener noreferrer".
+ * - Sin href → <button type="button">.
+ * - arrow (por defecto buttons.arrow de site.ts): flecha ↗ que hereda currentColor.
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'glass';
-export type ButtonSize = 'sm' | 'md' | 'lg';
-
-// Movimiento: solo translate/scale (GPU). Los cambios de color del hover son
-// un repintado de la caja del botón, sin layout. Al presionar: --fx-press.
-const base =
-  'group/btn inline-flex items-center justify-center gap-2.5 font-sans font-bold leading-none ' +
-  'select-none whitespace-nowrap transition-[background-color,border-color,color,translate,scale] ' +
-  'duration-200 ease-out-soft active:scale-(--fx-press)';
-
-const variants: Record<ButtonVariant, string> = {
-  // Violeta de marca con texto oscuro: 5,55:1 (hover: violeta claro, 8,63:1).
-  // fx-shine: brillo que lo recorre al pasar el mouse (ver index.css).
-  primary:
-    'fx-shine relative isolate overflow-hidden rounded-md bg-accent text-bg hover:-translate-y-0.5 hover:bg-accent-strong',
-  // Borde muted (7,5:1): cumple 3:1 como límite de control
-  secondary:
-    'rounded-md border border-muted text-ink hover:border-accent hover:text-accent hover:-translate-y-0.5',
-  // Texto violeta claro 8,63:1; borde violeta 5,55:1 (≥ 3:1). Hover: relleno al 12 %
-  // (el texto sigue en 7,0:1) y borde violeta claro.
-  ghost:
-    'rounded-sm border border-accent text-accent-strong hover:border-accent-strong hover:bg-accent/12',
-  // Enlace de texto: violeta claro 8,63:1, subrayado que aparece en hover.
-  // Todo el estilo vive en .btn-glass (index.css): un solo lugar para ajustarlo.
-  glass: 'btn-glass', // todo el estilo (reposo e interacción) en .btn-glass, index.css
-  link: 'rounded-sm text-accent-strong underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-accent-strong',
-};
-
-const sizes: Record<ButtonSize, string> = {
-  sm: 'min-h-11 px-5 text-[0.875rem]',
-  md: 'min-h-12 px-6 text-[0.9375rem]',
-  lg: 'min-h-14 px-8 text-base sm:min-h-16 sm:px-10 sm:text-lg',
-};
-
-// Ghost y link en tamaño sm son más compactos a la vista, pero conservan
-// 44 px de alto como área táctil.
-const compact: Partial<Record<ButtonVariant, Partial<Record<ButtonSize, string>>>> = {
-  ghost: { sm: 'min-h-11 px-4 text-[0.8125rem]' },
-  link: { sm: 'min-h-11 px-1 text-[0.875rem]', md: 'min-h-11 px-1 text-[0.9375rem]' },
-};
-
-export function buttonClasses(
-  variant: ButtonVariant = 'primary',
-  size: ButtonSize = 'md',
-  extra = '',
-): string {
-  const sizing = compact[variant]?.[size] ?? sizes[size];
-  return `${base} ${variants[variant]} ${sizing} ${extra}`.trim();
-}
+export type { ButtonVariant };
 
 interface CommonProps {
   variant?: ButtonVariant;
-  size?: ButtonSize;
+  /** Flecha ↗ a la derecha del texto. */
+  arrow?: boolean;
   className?: string;
   children: ReactNode;
 }
 
-export function ButtonLink({
-  variant,
-  size,
-  className,
-  children,
-  ...rest
-}: CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
+type AsLink = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type AsButton = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+export type ButtonProps = AsLink | AsButton;
+
+export function buttonClasses(variant: ButtonVariant = buttons.variant, extra = ''): string {
+  return `btn btn--${variant} ${extra}`.trim();
+}
+
+/** Externo: otro origen o un archivo que conviene abrir aparte (PDF). */
+function isExternal(href: string): boolean {
+  if (/^(https?:)?\/\//i.test(href)) return true;
+  return /\.pdf($|[?#])/i.test(href);
+}
+
+export function ArrowUpRight() {
   return (
-    <a className={buttonClasses(variant, size, className)} {...rest}>
-      {children}
-    </a>
+    <svg
+      className="btn__arrow"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
-export const Button = forwardRef<
-  HTMLButtonElement,
-  CommonProps & ButtonHTMLAttributes<HTMLButtonElement>
->(function Button({ variant, size, className, children, type = 'button', ...rest }, ref) {
+export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonProps>(function Button(
+  { variant, arrow = buttons.arrow, className, children, ...rest },
+  ref,
+) {
+  const classes = buttonClasses(variant, className);
+  const content = (
+    <>
+      <span className="btn__label">{children}</span>
+      {arrow && <ArrowUpRight />}
+    </>
+  );
+
+  if (typeof rest.href === 'string') {
+    const { target, rel, ...anchor } = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+    const external = isExternal(rest.href);
+    return (
+      <a
+        ref={ref as Ref<HTMLAnchorElement>}
+        className={classes}
+        target={target ?? (external ? '_blank' : undefined)}
+        rel={rel ?? (external ? 'noopener noreferrer' : undefined)}
+        {...anchor}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  const { type = 'button', ...button } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button ref={ref} type={type} className={buttonClasses(variant, size, className)} {...rest}>
-      {children}
+    <button ref={ref as Ref<HTMLButtonElement>} type={type} className={classes} {...button}>
+      {content}
     </button>
   );
 });

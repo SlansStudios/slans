@@ -14,7 +14,7 @@ import PrivacyNote from './PrivacyNote';
 export default function ContactModal() {
   const { pendingOpen, closePending } = useContact();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const confirmRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
 
   useFocusTrap(dialogRef, pendingOpen);
 
@@ -72,7 +72,7 @@ export default function ContactModal() {
           {pendingDialog.body}
         </p>
 
-        <Button ref={confirmRef} onClick={closePending} className="mt-8 w-full" size="md">
+        <Button ref={confirmRef} onClick={closePending} arrow={false} className="mt-8 w-full">
           {pendingDialog.close}
         </Button>
         <PrivacyNote className="mt-5 text-center" />

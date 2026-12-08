@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { brand, founderName, founderPhoto, whoSection } from '../config/site';
 import { revealStep } from '../lib/style';
 import StudioVideo from './StudioVideo';
@@ -19,7 +18,7 @@ export default function WhoWeAre() {
   const hasPhoto = Boolean(founderPhoto);
   const hasName = founderName.trim().length > 0;
   const [worksOpen, setWorksOpen] = useState(false);
-  const worksButtonRef = useRef<HTMLButtonElement>(null);
+  const worksButtonRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
 
   return (
     <Section
@@ -43,17 +42,12 @@ export default function WhoWeAre() {
           <div data-reveal style={revealStep(whoSection.paragraphs.length + 1)}>
             <Button
               ref={worksButtonRef}
-              variant="glass"
               aria-expanded={worksOpen}
               aria-controls="trabajos"
               onClick={() => setWorksOpen((value) => !value)}
               className="mt-10 w-full sm:w-auto"
             >
               {whoSection.cta}
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-4 transition-transform duration-200 ${worksOpen ? 'rotate-180' : 'group-hover/btn:translate-y-0.5'}`}
-              />
             </Button>
           </div>
         </div>

@@ -1,11 +1,10 @@
-import { ArrowDown } from 'lucide-react';
 import { useRef } from 'react';
 import { hero } from '../config/site';
 import { useSignatureMotion } from '../hooks/useSignatureMotion';
 import { useSplash } from '../lib/splash';
 import { sitioHref } from '../lib/route';
 import HeroSignature from './HeroSignature';
-import { ButtonLink } from './ui/Button';
+import { Button } from './ui/Button';
 
 /**
  * Inicio (vista #/): el banner solo, del alto exacto de la pantalla.
@@ -59,13 +58,9 @@ export default function Hero() {
           <p className="hero-subtitle">{hero.subtitle}</p>
 
           <div className="hero-acciones mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <ButtonLink href={sitioHref()} variant="glass" className="w-full sm:w-auto">
+            <Button href={sitioHref()} className="w-full sm:w-auto">
               {hero.secondaryCta}
-              <ArrowDown
-                aria-hidden="true"
-                className="size-4 transition-transform duration-200 group-hover/btn:translate-y-0.5"
-              />
-            </ButtonLink>
+            </Button>
           </div>
         </div>
 

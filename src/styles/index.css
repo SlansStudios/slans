@@ -1,6 +1,55 @@
 /* Escanear solo src/ (no los .md de la raíz ni _archivo/) */
 @import 'tailwindcss' source('../');
 
+/* Colores del botón (.btn) registrados como <color>: así la transición
+   entre estados interpola los degradados en vez de saltar. Los del borde
+   heredan (inherits: true) porque los lee el ::before. */
+@property --btn-bg-0 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --btn-bg-1 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --btn-bg-2 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --btn-bd-0 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --btn-bd-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --btn-bd-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --btn-bd-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --btn-bd-4 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --btn-bd-5 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 /* ==================================================================
    Slans Studio — tokens de diseño
    Paleta y tipografía del brief (BRIEF.md §3). Espaciado y radios
@@ -115,11 +164,6 @@ html[data-fx='bajo'] .contact-dialog::backdrop {
   backdrop-filter: none;
   background-color: rgb(16 16 20 / 0.9);
 }
-html[data-fx='bajo'] .btn-glass::before {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background-color: var(--glass-fallback);
-}
 
 /* Secciones debajo del primer pantallazo de #/sitio: el navegador no las
    dibuja ni las acomoda hasta que se acercan a la pantalla (content-visibility).
@@ -154,9 +198,6 @@ html[data-fx='bajo'] .btn-glass::before {
   --fx-hover-duration: 0.45s; /* elevación y brillo de tarjetas */
   --fx-lift: 4px; /* cuánto se eleva una tarjeta al pasar el mouse */
   --fx-glow: 1; /* intensidad del resplandor de tarjetas (0 a 1) */
-  --fx-shine: 1; /* brillo que recorre el botón principal (0 = apagado) */
-  --fx-shine-duration: 0.8s;
-  --fx-press: 0.97; /* escala al presionar un botón */
   --fx-ambient: 0.85; /* intensidad de los resplandores de fondo (0 a 1) */
   --fx-ambient-duration: 26s; /* ciclo del movimiento lento de esos resplandores */
   /* Órbita de contacto (ContactOrbit.tsx). Duración = una vuelta completa.
@@ -166,20 +207,52 @@ html[data-fx='bajo'] .btn-glass::before {
   --fx-orbit-inner-duration: 83s; /* arco interior (horario) */
   --fx-orbit-glow-duration: 8s; /* respiración del resplandor detrás */
 
-  /* --- Vidrio (glassmorphism): botón .btn-glass y ventana de trabajos ----
-     Referencia: glasstype/. Botón en reposo: transparente con borde fino
-     gris (sin interactuar.png). Al pasar el mouse, presionar o con foco:
-     el fondo se desenfoca con un violeta leve y borde y texto pasan a violeta.
-     CONTRASTE: reposo, texto ink sobre el fondo de la página (≥ 15:1) y
-     borde muted 7,5:1; activo (medido sobre la página real, peor caso), texto violeta claro sobre el vidrio
-     violeta ≥ 5,0:1 y borde violeta 5,5:1. Si cambiás valores, volvé a medir. */
-  --glass-border: var(--color-muted); /* borde en reposo */
-  --glass-active-color: var(--color-accent-strong); /* texto y borde al interactuar */
-  --glass-active-tint: color-mix(in srgb, var(--color-accent) 12%, transparent); /* violeta leve detrás */
-  --glass-blur: 12px; /* ≤ 12 px: el desenfoque cuesta en proporción al radio (OPTIMIZACION.md) */
-  --glass-saturate: 1.6;
-  /* Sin backdrop-filter (o con "reducir transparencia"): fondo casi opaco */
-  --glass-fallback: rgb(38 35 54 / 0.95); /* "reducir transparencia": violeta opaco al interactuar */
+  /* --- Botón único "Brillo translúcido" (Button.tsx, .btn) -------------
+     Referencia: assets-origen/botones.png. Cada estado define 3 colores de
+     fondo (degradado a 173°) y 6 de borde (degradado a 112°); la clase .btn
+     los toma con @property y los transiciona. Contraste: texto #f7f7fa sobre
+     el fondo de la página con el vidrio más claro (presionado) ≥ 12:1. */
+  --btn-radius: 12px;
+  --btn-height: 47px;
+  --btn-pad-y: 12.5px;
+  --btn-pad-x: 24px;
+  --btn-gap: 20px;
+  --btn-font-size: 16px;
+  --btn-line-height: 22px;
+  --btn-ink: #f7f7fa; /* texto */
+  --btn-arrow: #fafaff; /* flecha ↗ */
+  --btn-duration: 180ms;
+  --btn-blur: 6px; /* sutil; solo en nivel medio/alto (html[data-fx]) */
+  --btn-focus: var(--color-accent); /* #907ae8, 5,55:1 sobre bg */
+
+  /* Normal */
+  --btn-n-bg-0: rgb(255 255 255 / 0.055);
+  --btn-n-bg-1: rgb(255 255 255 / 0.009);
+  --btn-n-bg-2: rgb(255 255 255 / 0.018);
+  --btn-n-bd: rgb(250 250 255 / 0.07);
+  /* Hover */
+  --btn-h-bg-0: rgb(179 164 245 / 0.16);
+  --btn-h-bg-1: rgb(179 164 245 / 0.065);
+  --btn-h-bg-2: rgb(179 164 245 / 0.09);
+  --btn-h-bd-0: rgb(179 164 245 / 0.35);
+  --btn-h-bd-1: rgb(179 164 245 / 0.78);
+  --btn-h-bd-2: rgb(179 164 245 / 0.37);
+  --btn-h-bd-3: rgb(179 164 245 / 0.32);
+  --btn-h-bd-4: rgb(179 164 245 / 0.79);
+  --btn-h-bd-5: rgb(179 164 245 / 0.38);
+  /* Presionado */
+  --btn-a-bg-0: rgb(173 138 255 / 0.32);
+  --btn-a-bg-1: rgb(173 138 255 / 0.17);
+  --btn-a-bg-2: rgb(173 138 255 / 0.22);
+  --btn-a-bd-0: rgb(179 164 245 / 0.48);
+  --btn-a-bd-1: rgb(179 164 245 / 0.91);
+  --btn-a-bd-2: rgb(179 164 245 / 0.5);
+  --btn-a-bd-3: rgb(179 164 245 / 0.45);
+  --btn-a-bd-4: rgb(179 164 245 / 0.92);
+  --btn-a-bd-5: rgb(179 164 245 / 0.51);
+  /* Sin mask-composite: borde sólido (box-shadow inset, no mueve el layout) */
+  --btn-fallback-bd: rgb(250 250 255 / 0.07);
+  --btn-fallback-bd-hover: rgb(179 164 245 / 0.5);
 }
 
 /* Niveles del interruptor general (html[data-fx]) */
@@ -189,7 +262,6 @@ html[data-fx='bajo'] {
   --fx-reveal-step: 50ms;
   --fx-lift: 2px;
   --fx-glow: 0.55;
-  --fx-shine: 0;
   --fx-ambient: 0.5;
   --fx-ambient-duration: 40s;
   /* La órbita queda quieta en "bajo", como la firma del hero; el
@@ -202,7 +274,6 @@ html[data-fx='alto'] {
   --fx-reveal-step: 100ms;
   --fx-lift: 6px;
   --fx-glow: 1;
-  --fx-shine: 1;
   --fx-ambient: 1;
   --fx-ambient-duration: 18s;
   --fx-orbit-dot-duration: 46s;
@@ -370,94 +441,143 @@ html[data-fx='alto'] {
     visibility: visible;
   }
 
-  /* --- Botón de vidrio (variant="glass" de Button.tsx) ---------------
-     Reposo: transparente, borde fino gris, texto blanco.
-     Mouse encima, presionado o foco: el mismo efecto que las tarjetas de
-     servicios (.fx-card): resplandor violeta interno desde arriba (sobre
-     un vidrio desenfocado), borde violeta con halo y una leve elevación;
-     texto violeta claro. Resplandor y halo son capas que solo cambian su
-     opacidad; usan las mismas variables (--fx-glow, --fx-lift,
-     --fx-hover-duration), así siguen el interruptor bajo/medio/alto. */
-  .btn-glass {
+  /* --- Botón único: "Brillo translúcido" (Button.tsx) ----------------
+     Fondo translúcido en el propio botón; el borde de 1 px es el ::before
+     (degradado recortado con mask-composite): no ocupa lugar, así que
+     cambiar de estado nunca mueve nada. Solo cambian colores (repintado
+     de la caja), en --btn-duration. Tokens --btn-* en :root. */
+  .btn {
+    --btn-bg-0: var(--btn-n-bg-0);
+    --btn-bg-1: var(--btn-n-bg-1);
+    --btn-bg-2: var(--btn-n-bg-2);
+    --btn-bd-0: var(--btn-n-bd);
+    --btn-bd-1: var(--btn-n-bd);
+    --btn-bd-2: var(--btn-n-bd);
+    --btn-bd-3: var(--btn-n-bd);
+    --btn-bd-4: var(--btn-n-bd);
+    --btn-bd-5: var(--btn-n-bd);
     position: relative;
     isolation: isolate;
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--btn-gap);
+    box-sizing: border-box;
+    min-height: var(--btn-height);
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    border-radius: var(--btn-radius);
+    background: linear-gradient(173deg, var(--btn-bg-0) 0%, var(--btn-bg-1) 60%, var(--btn-bg-2) 100%);
+    color: var(--btn-ink);
+    font-family: var(--font-sans);
+    font-size: var(--btn-font-size);
+    font-weight: 700;
+    line-height: var(--btn-line-height);
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition:
+      --btn-bg-0 var(--btn-duration) ease-out,
+      --btn-bg-1 var(--btn-duration) ease-out,
+      --btn-bg-2 var(--btn-duration) ease-out,
+      --btn-bd-0 var(--btn-duration) ease-out,
+      --btn-bd-1 var(--btn-duration) ease-out,
+      --btn-bd-2 var(--btn-duration) ease-out,
+      --btn-bd-3 var(--btn-duration) ease-out,
+      --btn-bd-4 var(--btn-duration) ease-out,
+      --btn-bd-5 var(--btn-duration) ease-out,
+      box-shadow var(--btn-duration) ease-out;
   }
-  .btn-glass::before,
-  .btn-glass::after {
+  .btn::before {
     content: '';
     position: absolute;
-    inset: 0; /* por dentro del borde: el contorno nunca queda tapado */
+    inset: 0;
     z-index: -1;
+    padding: 1px; /* grosor del borde */
     border-radius: inherit;
-    opacity: 0;
-    transition: opacity var(--fx-hover-duration) var(--ease-out-soft);
+    background: linear-gradient(
+      112deg,
+      var(--btn-bd-0) 0%,
+      var(--btn-bd-1) 13%,
+      var(--btn-bd-2) 31%,
+      var(--btn-bd-3) 63%,
+      var(--btn-bd-4) 90%,
+      var(--btn-bd-5) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
     pointer-events: none;
   }
-  /* Vidrio: resplandor violeta desde arriba + desenfoque del fondo.
-     El desenfoque existe SOLO mientras se interactúa: aun invisible
-     (opacidad 0), un backdrop-filter se recalcula en cada cuadro sobre lo
-     que se mueve detrás (la firma del hero) y en Lighthouse móvil subía
-     el TBT de ~20 a ~400 ms (medido). Al soltar, se desvanece. */
-  .btn-glass::before {
-    background:
-      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 75%),
-      var(--glass-active-tint);
-    transition:
-      opacity var(--fx-hover-duration) var(--ease-out-soft),
-      -webkit-backdrop-filter var(--fx-hover-duration) var(--ease-out-soft),
-      backdrop-filter var(--fx-hover-duration) var(--ease-out-soft);
+  .btn__label {
+    display: inline-flex;
+    align-items: center;
   }
-  .btn-glass:hover::before,
-  .btn-glass:active::before,
-  .btn-glass:focus-visible::before {
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  .btn__arrow {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: var(--btn-arrow);
   }
-  /* Halo violeta debajo, como el de las tarjetas */
-  .btn-glass::after {
-    box-shadow: 0 12px 32px -14px color-mix(in srgb, var(--color-accent) 70%, transparent);
-  }
-  .btn-glass:hover,
-  .btn-glass:active,
-  .btn-glass:focus-visible {
-    color: var(--glass-active-color);
-    border-color: var(--color-accent); /* contorno violeta sólido (5,5:1) */
-  }
-  .btn-glass:hover::before,
-  .btn-glass:hover::after,
-  .btn-glass:active::before,
-  .btn-glass:focus-visible::before,
-  .btn-glass:focus-visible::after {
-    opacity: var(--fx-glow);
-  }
-  /* Elevación: solo con mouse (como las tarjetas), la mitad que en ellas */
-  @media (hover: hover) and (pointer: fine) {
-    .btn-glass:hover {
-      translate: 0 calc(var(--fx-lift) * -0.5);
+  @media (hover: hover) {
+    .btn:hover {
+      --btn-bg-0: var(--btn-h-bg-0);
+      --btn-bg-1: var(--btn-h-bg-1);
+      --btn-bg-2: var(--btn-h-bg-2);
+      --btn-bd-0: var(--btn-h-bd-0);
+      --btn-bd-1: var(--btn-h-bd-1);
+      --btn-bd-2: var(--btn-h-bd-2);
+      --btn-bd-3: var(--btn-h-bd-3);
+      --btn-bd-4: var(--btn-h-bd-4);
+      --btn-bd-5: var(--btn-h-bd-5);
     }
   }
-  /* Foco: el anillo violeta claro de siempre (2 px) con un halo oscuro
-     detrás, así mantiene ≥ 3:1 (8,6:1) sobre cualquier fondo. */
-  .btn-glass:focus-visible {
-    box-shadow: 0 0 0 6px rgb(16 16 20 / 0.92);
+  .btn:active {
+    --btn-bg-0: var(--btn-a-bg-0);
+    --btn-bg-1: var(--btn-a-bg-1);
+    --btn-bg-2: var(--btn-a-bg-2);
+    --btn-bd-0: var(--btn-a-bd-0);
+    --btn-bd-1: var(--btn-a-bd-1);
+    --btn-bd-2: var(--btn-a-bd-2);
+    --btn-bd-3: var(--btn-a-bd-3);
+    --btn-bd-4: var(--btn-a-bd-4);
+    --btn-bd-5: var(--btn-a-bd-5);
   }
-  @media (prefers-reduced-transparency: reduce) {
-    .btn-glass::before,
-    .btn-glass:hover::before,
-    .btn-glass:active::before,
-    .btn-glass:focus-visible::before {
-      background-color: var(--glass-fallback);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+  /* Foco con teclado: anillo de marca, separado del borde */
+  .btn:focus-visible {
+    outline: 2px solid var(--btn-focus);
+    outline-offset: 3px;
+    border-radius: var(--btn-radius);
+  }
+  /* Desenfoque sutil del fondo solo en nivel medio/alto y solo mientras se
+     interactúa: en reposo, un backdrop-filter sobre la firma animada del
+     hero se recalcula en cada cuadro (subió el TBT móvil de ~20 a ~400 ms,
+     OPTIMIZACION.md). */
+  html:not([data-fx='bajo']) .btn:is(:hover, :active, :focus-visible) {
+    -webkit-backdrop-filter: blur(var(--btn-blur));
+    backdrop-filter: blur(var(--btn-blur));
+  }
+  /* Navegadores sin mask-composite: borde sólido con box-shadow inset */
+  @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    .btn::before {
+      display: none;
+    }
+    .btn {
+      box-shadow: inset 0 0 0 1px var(--btn-fallback-bd);
+    }
+    .btn:hover,
+    .btn:active {
+      box-shadow: inset 0 0 0 1px var(--btn-fallback-bd-hover);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn-glass:hover {
-      translate: none;
+    .btn {
+      transition: none;
     }
   }
 
@@ -995,28 +1115,6 @@ html[data-fx='alto'] {
     animation: none;
   }
 
-  /* --- Botón principal: brillo que lo recorre al pasar el mouse ------ */
-  .fx-shine::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      color-mix(in srgb, var(--color-ink) 45%, transparent) 50%,
-      transparent 70%
-    );
-    opacity: var(--fx-shine);
-    transform: translateX(-110%);
-    pointer-events: none;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .fx-shine:hover::after {
-      transform: translateX(110%);
-      transition: transform var(--fx-shine-duration) var(--ease-out-soft);
-    }
-  }
 
   /* --- Modal: fundido y escala al abrir y cerrar --------------------- */
   .contact-dialog {
@@ -1437,18 +1535,15 @@ html.page-privacy {
   .hero .hero-content {
     padding-bottom: 4rem;
   }
-  /* Botón: compacto, arriba a la izquierda (conserva 44 px de alto táctil) */
+  /* Botón: arriba a la izquierda, a su ancho natural */
   .hero .hero-acciones {
     position: absolute;
     top: var(--hero-boton-top-movil);
     left: var(--hero-pad-x);
     margin-top: 0;
   }
-  .hero .hero-acciones > a {
+  .hero .hero-acciones > .btn {
     width: auto;
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    font-size: 0.8125rem;
   }
   /* "Slans Studio": abajo a la derecha */
   .hero .hero-eyebrow {
@@ -1686,10 +1781,7 @@ html.page-privacy {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* Sin brillo en los botones ni elevación de tarjetas */
-  .fx-shine::after {
-    display: none;
-  }
+  /* Sin elevación de tarjetas */
   .fx-card {
     --fx-y: 0px !important;
   }

@@ -126,7 +126,7 @@ export default function WorksPanel({ id, open }: Props) {
               {s.emptyTitle}
             </p>
             <p className="mt-2 text-muted">{s.emptyText}</p>
-            <WhatsAppButton variant="glass" icon message={whoSection.whatsappMessage} className="mt-8 w-full sm:w-auto">
+            <WhatsAppButton message={whoSection.whatsappMessage} className="mt-8 w-full sm:w-auto">
               {s.emptyCta}
             </WhatsAppButton>
           </div>

@@ -1,7 +1,7 @@
 import { cssVar } from '../lib/style';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { brand, headerCta, headerCtaStyle, nav } from '../config/site';
+import { brand, headerCta, nav } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { inicioHref, sitioHref } from '../lib/route';
@@ -101,11 +101,11 @@ export default function Header({ className = '' }: { className?: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Desde 768 px: CTA de vidrio (o ghost / enlace, ver headerCtaStyle).
+          {/* Desde 768 px: "Hablemos" con el <Button> único (Brillo translúcido).
               En celular no va en el header: está al final del menú desplegable.
               Con el menú abierto se oculta, porque el panel ya tiene el suyo. */}
           <div className={`hidden md:flex ${menuOpen ? 'invisible' : ''}`}>
-            <WhatsAppButton variant={headerCtaStyle} size="sm">
+            <WhatsAppButton>
               {headerCta}
             </WhatsAppButton>
           </div>
@@ -150,10 +150,9 @@ export default function Header({ className = '' }: { className?: string }) {
               </li>
             ))}
           </ul>
-          {/* Último elemento del menú: "Hablemos" bien visible, de vidrio
-              como el resto de los CTA. */}
+          {/* Último elemento del menú: "Hablemos" bien visible, a ancho completo. */}
           <div className="mobile-menu__item mt-auto pt-10" style={cssVar('--i', nav.length)}>
-            <WhatsAppButton variant="glass" size="lg" icon className="w-full" onActivate={() => setMenuOpen(false)}>
+            <WhatsAppButton className="w-full" onActivate={() => setMenuOpen(false)}>
               {headerCta}
             </WhatsAppButton>
           </div>

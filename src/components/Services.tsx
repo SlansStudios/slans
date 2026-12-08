@@ -1,7 +1,7 @@
-import { Check, CodeXml, Compass, Cpu, FileText, Megaphone, MessagesSquare, Store, type LucideIcon } from 'lucide-react';
+import { Check, CodeXml, Compass, Cpu, Megaphone, MessagesSquare, Store, type LucideIcon } from 'lucide-react';
 import { services, servicesSection, type IconName, type PillarIcon } from '../config/site';
 import { revealStep } from '../lib/style';
-import { ButtonLink } from './ui/Button';
+import { Button } from './ui/Button';
 import Section, { SectionHeader } from './ui/Section';
 import WhatsAppButton from './ui/WhatsAppButton';
 
@@ -82,20 +82,13 @@ export default function Services() {
 
                 <div className="flex flex-col items-center gap-2 pt-8">
                   {service.planPdf && (
-                    <ButtonLink
-                      variant="glass"
+                    <Button
                       href={service.planPdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       aria-label={`${s.planCta} ${service.title}, PDF${service.planPdfSize ? `, ${service.planPdfSize}` : ''}, se abre en una pestaña nueva`}
                       className="w-full"
                     >
-                      <FileText aria-hidden="true" className="size-[1.1em] shrink-0" strokeWidth={1.75} />
-                      <span>{s.planCta}</span>
-                      {service.planPdfSize && (
-                        <span className="font-semibold text-muted">· PDF {service.planPdfSize}</span>
-                      )}
-                    </ButtonLink>
+                      {s.planCta}
+                    </Button>
                   )}
                   <p className="text-center text-[0.875rem] text-muted">
                     {s.planQuestion}{' '}

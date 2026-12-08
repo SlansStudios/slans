@@ -434,14 +434,25 @@ export const nav: NavItem[] = [
 ];
 
 export const headerCta = 'Hablemos';
+
+/* ------------------------------------------------------------------ */
+/* Botones                                                             */
+/* ------------------------------------------------------------------ */
+
 /**
- * Estilo del "Hablemos" del header desde 768 px:
- * - 'glass': vidrio translúcido con desenfoque (actual, como el resto de los CTA).
- * - 'ghost': contorno fino violeta, fondo transparente.
- * - 'link':  enlace de texto violeta claro con flecha fina.
- * En celular no aparece en el header: está al final del menú desplegable.
+ * Variantes del único componente <Button> (src/components/ui/Button.tsx).
+ * - 'brillo': "Brillo translúcido" (assets-origen/botones.png). Sus valores
+ *   (radio, alto, colores de cada estado) están en src/styles/index.css,
+ *   tokens --btn-*.
  */
-export const headerCtaStyle: 'glass' | 'ghost' | 'link' = 'glass';
+export type ButtonVariant = 'brillo';
+
+export const buttons = {
+  /** Variante por defecto de todos los botones del sitio. */
+  variant: 'brillo' as ButtonVariant,
+  /** Flecha ↗ por defecto (cada botón puede apagarla con arrow={false}). */
+  arrow: true,
+};
 export const skipLinkLabel = 'Saltar al contenido';
 
 /* ------------------------------------------------------------------ */
