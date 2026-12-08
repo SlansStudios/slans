@@ -111,7 +111,7 @@ export default function CaseStudyModal({ project, onClose, returnFocusRef }: Pro
                 ))}
               </ul>
               <Button href={shown.url} className="case__cta">
-                {s.visitLabel}
+                {shown.visitLabel || s.visitLabel}
                 <span className="sr-only">, {s.newTab}</span>
               </Button>
             </div>

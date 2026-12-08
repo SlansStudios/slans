@@ -76,7 +76,7 @@ export interface Pillar {
 }
 
 /** Etiqueta corta del listado (sobre la descripción), p. ej. "Tienda Shopify". */
-export type ProjectType = 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro';
+export type ProjectType = 'Tienda Shopify' | 'Web' | 'Curso online' | 'Campaña Meta' | 'Otro';
 
 export interface ProjectImage {
   /** Versión del listado (800 × 500). */
@@ -117,6 +117,8 @@ export interface Project {
   images: ProjectImage[];
   /** Sitio en vivo ("Visitar tienda", se abre en una pestaña nueva). */
   url: string;
+  /** Texto del botón al sitio, si no es una tienda (p. ej. 'Visitar curso'). Vacío = projectsSection.visitLabel. */
+  visitLabel?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -708,6 +710,33 @@ export const projects: Project[] = [
       'Página de inicio, sección «Empezá acá»',
     ]),
     url: 'https://beautybyjosefina.myshopify.com/',
+  },
+  {
+    id: 'ide',
+    name: 'IDE',
+    type: 'Curso online',
+    category: 'Curso de marca personal',
+    platform: 'Web',
+    logo: { src: asset('/trabajos/ide-logo.webp'), width: 181, height: 96 },
+    description:
+      'Curso online de marca personal en cuatro módulos, hecho para la materia final de la Tecnicatura en Comunicación Digital (FPyCS, UNLP).',
+    objective:
+      'Mis compañeros de la Tecnicatura en Comunicación Digital de la Facultad de Periodismo y Comunicación Social (UNLP) impulsaron un curso de marca personal y me pidieron que lo desarrolle para rendir la materia final. El objetivo fue convertir su contenido en una plataforma que acompañe a cada persona desde analizar su perfil hasta armar un plan de 15 días.',
+    decisions: [
+      'Recorrido en cuatro módulos (Mirarte, Definirte, Comunicarte y Planificarte), cada uno con su cuestionario.',
+      'Cuentas de usuario para guardar el progreso y retomarlo desde cualquier dispositivo.',
+      'Una tarjeta de marca personal como certificado, armada con los datos de cada persona.',
+    ],
+    images: capturasProyecto('ide', [
+      'Página de inicio',
+      'Los cuatro módulos y el progreso del curso',
+      'Registro: crear cuenta',
+      '¿Quiénes somos?',
+      'Foro de la comunidad',
+      'Preguntas frecuentes',
+    ]),
+    url: 'https://ide-by2.pages.dev/',
+    visitLabel: 'Visitar curso',
   },
 ];
 
