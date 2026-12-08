@@ -73,18 +73,18 @@ firma, título completo, bajada y botón presentes en píxeles al final.
 
 | Perfil | Antes | Después |
 |---|---|---|
-| mac-1280 | 18 (2 sin ventana) | 74 |
-| mac-1440 | 14 (2) | 73 |
-| escritorio 1920 | 3–13 (1) | 75 |
-| netbook 1366 | 15 | 73 |
-| tablets / celulares | 32–75 | 75 |
+| mac-1280 | 18 y 70 (dos corridas; muy variable) | 74 |
+| mac-1440 | 14–24 | 73–75 |
+| escritorio 1920 | 3–13 | 75 |
+| netbook 1366 | 15–25 | 73–75 |
+| tablets / celulares | 75 | 75 |
 
 **WebKit (motor de Safari; Playwright en Windows, sin aceleración de capas)**
 
 | | Antes | Después |
 |---|---|---|
-| Firma visible | 2 de 11 perfiles | 11 de 11 |
-| FPS en reposo | 2–13 | 9–28 |
+| Firma visible | 2 de 11 perfiles (en dos corridas) | 11 de 11 |
+| FPS en reposo | 2–12 | 9–28 |
 
 Los FPS absolutos de WebKit en Windows no representan a Safari en Mac (que usa
 la GPU); sí la diferencia: el costo de dibujo bajó y la firma ya no se pierde.
@@ -239,6 +239,13 @@ JavaScript caído → el violeta se retira solo a los 3 s; CPU 20× → la sonda
 baja el nivel y la entrada termina a los 2,9 s; entrar por `#contacto` deja la
 sección arriba (con `content-visibility`); axe WCAG 2.2 AA sin violaciones
 (Inicio y página completa); consola sin errores.
+
+**Aceptación con 60 s de reposo moviendo el mouse** (`banco-60s.log`):
+Chromium 15/15 perfiles todo visible, 73–75 FPS en reposo (incluye sin GPU,
+sin composición por GPU, raster por software y 24 MB de GPU); Firefox 5/5
+perfiles medidos todo visible, 74–75 FPS. El resto de esa corrida (Firefox
+tablets/celulares y WebKit) se cortó porque la computadora se quedó sin
+memoria; esos perfiles pasaron con 15 s de reposo.
 
 ## Publicar en GitHub Pages
 

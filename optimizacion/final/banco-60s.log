@@ -39,3 +39,14 @@ chromium tablet-1024h: estable 4582 ms | FPS entrada 63 reposo 75 | LCP 4528 CLS
 chromium tablet-1180h: estable 4579 ms | FPS entrada 65 reposo 75 | LCP 4676 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (2.9 pantallas, 42 MB) | todo visible | errores 0
 chromium cel-390: estable 2948 ms | FPS entrada 64 reposo 75 | LCP 432 CLS 0 bloqueo 94 | mem 3 MB | capas 6 (4.5 pantallas, 50 MB) | todo visible | errores 0
 chromium cel-360: estable 2942 ms | FPS entrada 65 reposo 75 | LCP 388 CLS 0 bloqueo 65 | mem 3 MB | capas 6 (4.5 pantallas, 16 MB) | todo visible | errores 0
+chromium sin-gpu: estable 4604 ms | FPS entrada 24 reposo 75 | LCP 4556 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (3.1 pantallas, 40 MB) | todo visible | errores 0
+chromium sin-composicion-gpu: estable 4700 ms | FPS entrada 62 reposo 75 | LCP 4652 CLS 0 bloqueo 75 | mem 3 MB | capas 4 (3.1 pantallas, 40 MB) | todo visible | errores 0
+chromium raster-software: estable 4640 ms | FPS entrada 74 reposo 74 | LCP 4612 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (3.1 pantallas, 40 MB) | todo visible | errores 0
+chromium poca-memoria-gpu: estable 4656 ms | FPS entrada 63 reposo 74 | LCP 4600 CLS 0 bloqueo 0 | mem 3 MB | capas 4 (3.1 pantallas, 40 MB) | todo visible | errores 0
+firefox mac-1280: estable 7380 ms | FPS entrada 77 reposo 74 | LCP 2980 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox mac-1440: estable 3920 ms | FPS entrada 83 reposo 75 | LCP 3807 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+firefox escritorio: estable 6617 ms | FPS entrada 75 reposo 75 | LCP 2239 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-4x: sin limitación de CPU/red en firefox)
+firefox netbook-4x: estable 5255 ms | FPS entrada 100 reposo 75 | LCP 5129 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
+  (netbook-6x: sin limitación de CPU/red en firefox)
+firefox netbook-6x: estable 6764 ms | FPS entrada 76 reposo 75 | LCP 2374 CLS 0 bloqueo 0 | mem - MB | capas - | todo visible | errores 0
