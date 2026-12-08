@@ -596,74 +596,161 @@ html[data-fx='alto'] {
     overscroll-behavior: contain;
   }
 
-  /* --- Trabajos (WorksPanel.tsx): parte más de la página, sin recuadro,
-     que se despliega bajo Quiénes somos. Las filas usan el mismo ancho que
-     el resto de la sección; solo las separan líneas finas. */
-  .works-panel {
-    margin-top: 4.5rem;
-    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  /* --- Proyectos (Projects.tsx) -------------------------------------
+     Listado editorial: filas separadas por líneas finas. El proyecto
+     abierto lleva un fondo violeta muy oscuro (capa ::before, solo cambia
+     su opacidad) y las líneas que lo tocan se apagan.
+     Celular: nombre y +/−; debajo etiqueta, capturas, descripción y botón.
+     Tablet: capturas | etiqueta, descripción y botón.
+     Escritorio (≥ 1024 px): tres columnas, nombre | capturas | texto. */
+  .proj-list {
+    --proj-line: rgb(255 255 255 / 0.1);
+    --proj-pad: 1rem;
+    border-bottom: 1px solid var(--proj-line);
   }
-  .works-panel__head {
-    padding-bottom: 1.5rem;
+  .proj-item {
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid var(--proj-line);
   }
-  @media (min-width: 48rem) {
-    .works-panel {
-      margin-top: 6rem;
+  .proj-item::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0; /* tapa las líneas de arriba y abajo */
+    z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .proj-item[data-open]::before {
+    opacity: 1;
+  }
+  .proj-item[data-open],
+  .proj-item[data-open] + .proj-item {
+    border-top-color: transparent;
+  }
+  .proj-list:has(> .proj-item[data-open]:last-child) {
+    border-bottom-color: transparent;
+  }
+
+  /* Botón de cada proyecto (toda la fila) */
+  .proj-item__head {
+    display: flex;
+  }
+  .proj-toggle {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.5rem;
+    padding: 1rem var(--proj-pad);
+    border-radius: var(--radius-lg);
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .proj-toggle:focus-visible {
+    outline-offset: -2px; /* adentro: el fondo del abierto no lo tapa */
+    border-radius: var(--radius-lg);
+  }
+  .proj-toggle__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  /* + / −: dos trazos finos; el vertical se achica al abrir */
+  .proj-toggle__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-muted);
+  }
+  .proj-toggle__icon::before,
+  .proj-toggle__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .proj-toggle__icon::after {
+    transform: rotate(90deg);
+  }
+  .proj-item[data-open] .proj-toggle__icon {
+    color: var(--color-ink);
+  }
+  .proj-item[data-open] .proj-toggle__icon::after {
+    transform: rotate(90deg) scaleX(0);
+  }
+  /* Hover: solo una respuesta visual (nunca abre ni cierra) */
+  @media (hover: hover) {
+    .proj-toggle:hover .proj-toggle__icon {
+      color: var(--color-accent-strong);
+    }
+    .proj-item:not([data-open]):has(.proj-toggle:hover)::before {
+      opacity: 0.45;
     }
   }
 
-  /* Lista de trabajos: filas de ancho completo separadas por líneas finas.
-     Por defecto (táctil, teclado sin mouse, ventanas angostas) la captura se
-     ve siempre, a todo el ancho bajo el título. Con mouse en escritorio
-     (más abajo) pasa a la columna del medio y aparece al pasar o enfocar. */
-  .works-list {
-    border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  }
-  .works-row-item {
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-  }
-  .works-row {
-    position: relative;
-    isolation: isolate;
+  /* Contenido desplegable: la fila de la grilla pasa de 0fr a 1fr */
+  .proj-panel {
     display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; /* cerrado: sin foco ni lector de pantalla */
+    pointer-events: none; /* en escritorio se superpone al botón: solo sus hijos reciben el puntero */
+  }
+  .proj-item[data-open] .proj-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .proj-panel__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .proj-body {
+    display: grid;
+    grid-template-areas: 'meta' 'media' 'info';
     gap: 1rem;
-    padding: 1.5rem 0.25rem 1.75rem;
-    color: var(--color-ink);
-    text-decoration: none;
+    padding: 0 var(--proj-pad) 1.5rem;
   }
-  /* Tinte violeta de la fila activa: capa aparte, solo cambia su opacidad */
-  .works-row::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: color-mix(in srgb, var(--color-accent) 9%, transparent);
-    opacity: 0;
+  .proj-body > * {
+    pointer-events: auto;
   }
-  .works-row:focus-visible {
-    outline-offset: -2px; /* dentro de la fila: el cuerpo con scroll recortaría el de afuera */
+  .proj-body__meta {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
-  .works-row:focus-visible::before {
-    opacity: 1;
+  .proj-body__logo {
+    display: none;
+    width: auto;
+    height: 1.75rem;
   }
-  .works-row__title {
-    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+  .proj-body__type {
+    color: var(--color-accent-strong);
   }
-  .works-row__media {
-    display: block;
+  .proj-media {
+    grid-area: media;
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.08);
     border-radius: var(--radius-md);
     background: var(--color-surface);
   }
-  .works-row__media {
-    position: relative;
-  }
-  .works-row__media img {
+  .proj-media img {
     position: absolute;
     inset: 0;
     display: block;
@@ -672,132 +759,296 @@ html[data-fx='alto'] {
     object-fit: cover;
     opacity: 0;
   }
-  .works-row__media img.is-active {
+  .proj-media img.is-active {
     opacity: 1;
   }
-  .works-row__info {
+  .proj-body__info {
+    grid-area: info;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    align-items: flex-start;
+    gap: 1.25rem;
   }
-  .works-row__logo {
-    width: auto;
-    height: 2.25rem;
-    margin-bottom: 0.35rem;
-    align-self: flex-start;
-  }
-  .works-row__type {
-    color: var(--color-accent-strong);
-  }
-  .works-row__desc {
+  .proj-body__desc {
+    max-width: 42ch;
     font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--color-muted);
-  }
-  .works-row__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 0.35rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-muted);
-  }
-  .works-row:focus-visible .works-row__cta {
-    color: var(--color-ink);
   }
 
-  /* Mouse en escritorio: en reposo cada fila es baja y muestra solo el
-     título; al pasar el mouse (o enfocar con teclado) se agranda y aparecen
-     las capturas y el logo, el tipo, la descripción y "Ver tienda". El texto sigue en
-     el nombre del enlace, así que el lector de pantalla lo lee igual. En
-     táctil se ve todo.
-     Capturas e info van en posición absoluta dentro de su columna de la
-     grilla: no empujan el alto, que pasa de --fila-baja a --fila-alta, y el
-     overflow recorta lo oculto para que no capte el mouse de otra fila. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
-    .works-row {
-      --fila-baja: 6.5rem;
-      --fila-alta: 15rem; /* entra logo + tipo + 3 líneas + "Ver tienda" */
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 17rem);
-      grid-template-rows: minmax(0, 1fr);
-      align-items: center;
+  @media (min-width: 48rem) {
+    .proj-list {
+      --proj-pad: 1.5rem;
+    }
+    .proj-body {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'media meta'
+        'media info';
       column-gap: 2rem;
-      height: var(--fila-baja);
-      padding: 1.5rem 1.25rem;
-      overflow: hidden;
+      row-gap: 0.75rem;
+      align-items: start;
     }
-    .works-row:is(:hover, :focus-visible) {
-      height: var(--fila-alta);
-    }
-    .works-row__title {
-      grid-area: 1 / 1;
-    }
-    .works-row__media {
-      position: absolute;
-      grid-area: 1 / 2 / 2 / 3; /* con línea final auto se estiraría hasta el borde */
-      inset: 0;
-      width: 15rem;
-      height: 9.375rem; /* 16:10 */
-      max-width: 100%;
-      margin: auto;
-      opacity: 0;
-      transform: translate3d(0, 6px, 0) scale(0.92);
-      transform-origin: 50% 100%;
-      box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
-    }
-    .works-row:is(:hover, :focus-visible)::before {
-      opacity: 1;
-    }
-    .works-row__info {
-      position: absolute;
-      grid-area: 1 / 3 / 2 / 4;
-      inset: 0;
-      justify-content: center;
-      opacity: 0;
-      transform: translate3d(0, 6px, 0);
-    }
-    .works-row:is(:hover, :focus-visible) :is(.works-row__media, .works-row__info) {
-      opacity: 1;
-      transform: none;
-    }
-    .works-row:is(:hover, :focus-visible) .works-row__cta {
-      color: var(--color-ink);
-    }
-    /* Las demás filas se atenúan un poco (0,8 mantiene el gris ≥ 4,5:1) */
-    .works-list:has(.works-row:is(:hover, :focus-visible)) .works-row:not(:hover, :focus-visible) {
-      opacity: 0.8;
+    .proj-body__logo {
+      display: block;
     }
   }
 
-  /* Tarjeta del estado vacío */
-  .works-card {
+  @media (min-width: 64rem) {
+    .proj-list {
+      --proj-name-col: 30%;
+    }
+    /* Nombre a la izquierda (el botón ocupa toda la fila, así se puede
+       tocar en cualquier parte) y el contenido en las dos columnas de la
+       derecha, por encima del botón. */
+    .proj-item {
+      display: grid;
+      grid-template-columns: var(--proj-name-col) minmax(0, 1fr);
+    }
+    .proj-item__head {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+    .proj-panel {
+      grid-area: 1 / 2 / 2 / 3;
+      align-self: start;
+      z-index: 1;
+    }
+    .proj-toggle {
+      min-height: 5.5rem;
+    }
+    .proj-toggle__name {
+      max-width: calc(var(--proj-name-col) - var(--proj-pad) - 1rem);
+    }
+    /* El "+" queda a la altura de la fila cerrada; abierto, arriba a la derecha */
+    .proj-toggle__icon {
+      position: absolute;
+      top: calc(5.5rem / 2 - 0.5rem);
+      right: var(--proj-pad);
+    }
+    .proj-body {
+      padding: 1.75rem calc(var(--proj-pad) + 2.5rem) 1.75rem 0;
+      align-items: center;
+    }
+    .proj-media {
+      width: 100%;
+      max-width: 24rem;
+    }
+    .proj-body__meta {
+      align-self: end;
+    }
+    .proj-body__info {
+      align-self: start;
+    }
+  }
+
+  /* --- Caso de estudio (CaseStudyModal.tsx) --------------------------
+     <dialog> centrado: 92 % del ancho en celular, 980 px como máximo en
+     escritorio, alto limitado a la pantalla visible (dvh y áreas seguras)
+     con scroll interno solo si hace falta. */
+  .case-dialog {
+    --case-pad: 1.25rem;
+    width: min(61.25rem, 92vw, calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 1rem));
+    max-width: none;
+    max-height: calc(100vh - 2rem); /* respaldo */
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto;
+    padding: 0;
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: var(--radius-lg);
-    background: rgb(27 27 34 / 0.7);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+    color: var(--color-ink);
+    overscroll-behavior: contain;
   }
-  /* Estado vacío: honesto y centrado */
-  .works-empty {
+  .case-dialog[open] {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    max-width: 34rem;
-    margin: 1.5rem auto;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    background:
-      radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%),
-      rgb(27 27 34 / 0.6);
   }
-  .works-empty__icon {
+  .case-dialog::backdrop {
+    background: rgb(8 8 12 / 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .case-dialog__scroll {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'gallery' 'body';
+    gap: 1.25rem;
+    padding: var(--case-pad);
+  }
+  .case__head {
+    grid-area: head;
+  }
+  .case__label {
+    min-height: 1.5rem; /* centrada con la X */
+    padding-right: 3rem; /* lugar de la X */
+    padding-top: 0.25rem;
+    color: var(--color-accent-strong);
+  }
+  .case__title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.4rem, 1.05rem + 2vw, 2.125rem);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .case__meta {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .case__body {
+    grid-area: body;
+  }
+  .case__objective {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .case__subtitle {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .case__decisions {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .case__decisions li {
+    position: relative;
+    padding-left: 1.125rem;
+  }
+  .case__decisions li::before {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    left: 0;
+    width: 0.5rem;
+    height: 1.5px;
+    background: var(--color-accent);
+  }
+  .case__cta {
+    margin-top: 1.5rem;
+  }
+  .case__close {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
     display: inline-flex;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .case__close:hover {
+    color: var(--color-ink);
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  /* Galería: la captura entera, en su proporción (16:10), sin recortes */
+  .case-gallery {
+    grid-area: gallery;
+  }
+  .case-gallery__frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    touch-action: pan-y; /* el deslizamiento horizontal lo maneja la galería */
+    user-select: none;
+  }
+  .case-gallery__frame img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    -webkit-user-drag: none;
+  }
+  .case-gallery__frame img.is-active {
+    opacity: 1;
+  }
+  .case-gallery__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .case-gallery__count {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+  .case-gallery__arrows {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .case-gallery__arrow {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .case-gallery__arrow:hover {
     color: var(--color-accent-strong);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .case-gallery__arrow:active {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .case-dialog {
+      --case-pad: 1.75rem;
+      max-height: calc(100vh - 3rem);
+      max-height: calc(100dvh - 3rem);
+    }
+    /* Galería (~58 %) a la izquierda; etiqueta, nombre y texto a la derecha */
+    .case {
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'gallery head'
+        'gallery body';
+      column-gap: 2rem;
+      row-gap: 1rem;
+    }
+    .case-gallery {
+      align-self: center;
+    }
+    .case__head {
+      padding-right: 2.5rem;
+    }
+    .case__label {
+      padding-right: 0;
+    }
   }
 }
 
@@ -1162,41 +1413,74 @@ html[data-fx='alto'] {
   }
 }
 
-/* --- Trabajos: entrada del bloque y cambio de captura -------------------
-   Solo opacity y transform. El bloque baja apenas y aparece; las filas
-   llegan escalonadas (--i). Las capturas se cruzan con un fundido. Con
-   "reducir movimiento" no hay nada de esto (y las capturas no rotan). */
+/* --- Proyectos y caso de estudio: movimiento -------------------------
+   Abrir/cerrar un proyecto: la altura crece con grid-template-rows (dos
+   filas, sin rebote) y el contenido entra con un fundido. Las capturas se
+   cruzan con un fundido. La ventana aparece con un fundido de 200 ms.
+   Con "reducir movimiento" todo cambia al instante (y nada rota). */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes works-card-in {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 16px, 0) scale(0.97);
-    }
-  }
-  .works-panel:not([hidden]) {
-    animation: works-card-in 0.5s var(--ease-out-soft) both;
-  }
-  .works-panel:not([hidden]) :is(.works-card, .works-row-item) {
-    animation: works-card-in 0.55s var(--ease-out-soft) both;
-    animation-delay: calc(0.12s + var(--i, 0) * 70ms);
-  }
-  /* Filas: tinte, atenuado y vista previa con fundido y escalado */
-  .works-row::before {
-    transition: opacity 0.35s var(--ease-out-soft);
-  }
-  .works-row {
+  .proj-panel {
     transition:
-      opacity 0.35s var(--ease-out-soft),
-      height 0.5s var(--ease-out-soft);
+      grid-template-rows 0.5s var(--ease-out-soft),
+      visibility 0s linear 0.5s;
   }
-  .works-row__media,
-  .works-row__info {
+  .proj-item[data-open] .proj-panel {
     transition:
-      opacity 0.35s var(--ease-out-soft),
-      transform 0.5s var(--ease-out-soft);
+      grid-template-rows 0.5s var(--ease-out-soft),
+      visibility 0s;
   }
-  .works-row__media img {
+  .proj-body {
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+  .proj-item[data-open] .proj-body {
+    opacity: 1;
+    transition: opacity 0.4s var(--ease-out-soft) 0.1s;
+  }
+  .proj-item {
+    transition: border-color 0.4s var(--ease-out-soft);
+  }
+  .proj-item::before {
+    transition: opacity 0.4s var(--ease-out-soft);
+  }
+  .proj-toggle__icon,
+  .proj-toggle__icon::after {
+    transition:
+      color 0.2s ease-out,
+      transform 0.3s var(--ease-out-soft);
+  }
+  .proj-media img {
     transition: opacity 0.6s var(--ease-out-soft);
+  }
+
+  .case-gallery__frame img {
+    transition: opacity 0.3s ease-out;
+  }
+  .case-dialog,
+  .case-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+  .case-dialog {
+    translate: 0 6px;
+  }
+  .case-dialog[open],
+  .case-dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .case-dialog[open],
+    .case-dialog[open]::backdrop {
+      opacity: 0;
+    }
+    .case-dialog[open] {
+      translate: 0 6px;
+    }
   }
 }
 

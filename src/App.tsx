@@ -28,7 +28,8 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
 /**
  * Dos vistas (ver src/lib/route.ts):
  * - Inicio (#/): solo el banner, ocupa el primer pantallazo.
- * - Sitio (#/sitio): header, secciones y footer. Quiénes somos va primero.
+ * - Sitio (#/sitio): header, secciones y footer. Quiénes somos va primero,
+ *   y después Proyectos, Servicios, Proceso, Preguntas y Contacto.
  * Al pasar de una a otra, la nueva entra con un fundido y un leve
  * desplazamiento (opacity + translate; nada con "reducir movimiento").
  */
@@ -67,9 +68,9 @@ export default function App() {
           <div key="sitio" className={animate ? 'view-enter' : undefined}>
             <main id="contenido" tabIndex={-1} className="outline-none">
               <WhoWeAre />
+              <Projects />
               <Services />
               <Process />
-              <Projects />
               <Faq />
               <Contact />
             </main>

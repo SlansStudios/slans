@@ -1,24 +1,21 @@
-import { useRef, useState } from 'react';
-import { brand, founderName, founderPhoto, whoSection } from '../config/site';
+import { brand, founderName, founderPhoto, projects, whoSection } from '../config/site';
+import { sitioHref } from '../lib/route';
 import { revealStep } from '../lib/style';
 import StudioVideo from './StudioVideo';
 import { Button } from './ui/Button';
 import Section from './ui/Section';
-import WorksPanel from './ui/WorksPanel';
 
 /**
  * Quiénes somos: primera sección del sitio (#/sitio), así que su título es
  * el <h1> de la vista y recibe el foco al llegar desde el Inicio.
  * Según el Figma (assets-origen/figma-quienes-somos.png.png): texto y botón
  * a la izquierda, video 16:9 a la derecha; en celular, el video debajo.
- * El botón "Ver nuestros trabajos" despliega debajo el bloque con los
- * trabajos (works en site.ts; ver WorksPanel).
+ * El botón "Ver nuestros trabajos" lleva con scroll suave a la sección
+ * Proyectos (#/sitio/proyectos); si no hay proyectos cargados, no aparece.
  */
 export default function WhoWeAre() {
   const hasPhoto = Boolean(founderPhoto);
   const hasName = founderName.trim().length > 0;
-  const [worksOpen, setWorksOpen] = useState(false);
-  const worksButtonRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
 
   return (
     <Section
@@ -39,17 +36,13 @@ export default function WhoWeAre() {
               </p>
             ))}
           </div>
-          <div data-reveal style={revealStep(whoSection.paragraphs.length + 1)}>
-            <Button
-              ref={worksButtonRef}
-              aria-expanded={worksOpen}
-              aria-controls="trabajos"
-              onClick={() => setWorksOpen((value) => !value)}
-              className="mt-10 w-full sm:w-auto"
-            >
-              {whoSection.cta}
-            </Button>
-          </div>
+          {projects.length > 0 && (
+            <div data-reveal style={revealStep(whoSection.paragraphs.length + 1)}>
+              <Button href={sitioHref('proyectos')} className="mt-10 w-full sm:w-auto">
+                {whoSection.cta}
+              </Button>
+            </div>
+          )}
         </div>
 
         <div data-reveal style={revealStep(1)} className="lg:col-span-6 lg:col-start-7">
@@ -70,8 +63,6 @@ export default function WhoWeAre() {
           <StudioVideo />
         </div>
       </div>
-
-      <WorksPanel id="trabajos" open={worksOpen} />
     </Section>
   );
 }

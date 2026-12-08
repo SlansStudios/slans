@@ -1,13 +1,16 @@
 /**
- * Genera las imágenes de la ventana "Ver nuestros trabajos" (works en
+ * Genera las imágenes de la sección Proyectos (projects en
  * src/config/site.ts) a partir de las capturas originales.
  *
  * Uso:  npm run trabajos
  *
- * Lee assets-origen/trabajos/*.png|jpg|jpeg|webp, recorta al centro a 16:10,
- * las lleva a 800 × 500 (la vista previa mide como mucho ~25rem; nítida sin pesar
- * de más) y las guarda como WebP en public/trabajos/<nombre>.webp, bajando
- * la calidad hasta quedar por debajo de MAX_BYTES. Los originales no se tocan.
+ * Lee assets-origen/trabajos/*.png|jpg|jpeg|webp, recorta al centro a 16:10
+ * (las capturas de 1440 × 900 ya lo son: no se pierde nada) y guarda dos
+ * WebP por captura, bajando la calidad hasta quedar por debajo del máximo:
+ * - public/trabajos/<nombre>.webp         800 × 500, < 80 KB: galería del listado
+ * - public/trabajos/grande/<nombre>.webp  1280 × 800, < 170 KB: caso de estudio
+ *   (ventana emergente, se ve a ~560 px: nítida en pantallas de alta densidad)
+ * Los originales no se tocan.
  *
  * Igual que `npm run logos`: procesa dentro de Chrome (canvas) con el
  * playwright-core del playwright-cli global, sin agregar dependencias.
@@ -22,9 +25,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'assets-origen', 'trabajos');
 const OUT = path.join(ROOT, 'public', 'trabajos');
-const WIDTH = 800;
-const HEIGHT = 500;
-const MAX_BYTES = 80 * 1024;
+const SIZES = [
+  { dir: '', W: 800, H: 500, max: 80 * 1024 },
+  { dir: 'grande', W: 1280, H: 800, max: 170 * 1024 },
+];
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 function loadChromium() {
@@ -50,7 +54,7 @@ if (files.length === 0) {
   console.log(`No hay imágenes en ${path.relative(ROOT, SRC)}/.`);
   process.exit(0);
 }
-mkdirSync(OUT, { recursive: true });
+for (const size of SIZES) mkdirSync(path.join(OUT, size.dir), { recursive: true });
 
 const browser = await loadChromium().launch({ channel: 'chrome' });
 const page = await browser.newPage();
@@ -66,6 +70,7 @@ for (const file of files) {
     .replace(/^-|-$/g, '');
   const src = `data:${MIME[ext]};base64,${readFileSync(path.join(SRC, file)).toString('base64')}`;
 
+  for (const { dir, W: WIDTH, H: HEIGHT, max: MAX_BYTES } of SIZES) {
   const result = await page.evaluate(
     async ({ src, W, H, max }) => {
       const img = new Image();
@@ -92,13 +97,13 @@ for (const file of files) {
     { src, W: WIDTH, H: HEIGHT, max: MAX_BYTES },
   );
 
-  const out = path.join(OUT, `${name}.webp`);
+  const rel = path.posix.join('trabajos', dir, `${name}.webp`);
   const buffer = Buffer.from(result.url.split(',')[1], 'base64');
-  writeFileSync(out, buffer);
+  writeFileSync(path.join(OUT, dir, `${name}.webp`), buffer);
   console.log(
-    `${file} (${result.from}) → public/trabajos/${name}.webp  ${WIDTH}×${HEIGHT}, ${(buffer.length / 1024).toFixed(0)} KB, calidad ${result.quality.toFixed(2)}`,
+    `${file} (${result.from}) → public/${rel}  ${WIDTH}×${HEIGHT}, ${(buffer.length / 1024).toFixed(0)} KB, calidad ${result.quality.toFixed(2)}`,
   );
-  console.log(`   en site.ts: image: asset('/trabajos/${name}.webp'),`);
+  }
 }
 
 await browser.close();

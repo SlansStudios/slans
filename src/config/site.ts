@@ -75,41 +75,48 @@ export interface Pillar {
   icon: PillarIcon;
 }
 
-export type WorkType = 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro';
+/** Etiqueta corta del listado (sobre la descripción), p. ej. "Tienda Shopify". */
+export type ProjectType = 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro';
 
-export interface Work {
-  /** Identificador corto (minúsculas y guiones): nombre de la imagen y de los id. */
-  slug: string;
-  /** Nombre del proyecto: el título grande de la fila. */
-  title: string;
-  type: WorkType;
-  /** Una línea, dos como mucho. */
-  description: string;
-  /** Sitio en vivo. La fila entera es este enlace (se abre en una pestaña nueva). */
-  url: string;
-  /**
-   * Capturas en public/trabajos/, escritas con asset(); la primera es la
-   * home y se muestra primero. Rotan cada 1 s (ver WorksPanel). WebP
-   * 800 × 500 (16:10), < 80 KB: `npm run trabajos` las genera desde
-   * assets-origen/trabajos/ (ver scripts/build-trabajos.mjs).
-   * Sin texto alternativo a propósito: el enlace ya nombra la tienda, así
-   * que las capturas son decorativas (alt="") y el lector no repite el nombre.
-   */
-  images: { src: string; width: number; height: number }[];
-  /**
-   * Logo de la tienda (opcional): public/trabajos/<slug>-logo.webp, recortado
-   * al contenido y de 96 px de alto (se ve a ~36 px, nítido en alta densidad).
-   * Aparece junto a la descripción: en escritorio, al pasar el mouse.
-   * Decorativo (alt=""): el nombre ya está en el enlace.
-   */
-  logo?: { src: string; width: number; height: number };
+export interface ProjectImage {
+  /** Versión del listado (800 × 500). */
+  src: string;
+  /** Versión grande del caso de estudio (1280 × 800). */
+  srcLarge: string;
+  width: number;
+  height: number;
+  /** Qué muestra la captura (texto alternativo en el caso de estudio). */
+  caption: string;
 }
 
 export interface Project {
-  title: string;
+  /** Identificador corto (minúsculas y guiones): nombre de las imágenes y de los id. */
+  id: string;
+  /** Nombre del proyecto: el título grande de la fila y del caso de estudio. */
+  name: string;
+  /** Etiqueta del listado. */
+  type: ProjectType;
+  /** Caso de estudio: "Categoría / Plataforma", p. ej. "Ecommerce / Shopify". */
+  category: string;
+  platform: string;
+  /**
+   * Logo (opcional): public/trabajos/<id>-logo.webp, recortado al contenido y
+   * de 96 px de alto. Decorativo (alt=""): el nombre ya está escrito al lado.
+   */
+  logo?: { src: string; width: number; height: number };
+  /** Listado: una línea, dos como mucho. */
   description: string;
-  url?: string;
-  image?: string;
+  /** Caso de estudio: el objetivo, en una o dos oraciones. */
+  objective: string;
+  /** Caso de estudio: tres decisiones de diseño, breves. */
+  decisions: string[];
+  /**
+   * Capturas (la primera es la home). En el listado rotan solas; en el caso
+   * de estudio se pasan a mano. Se arman con capturasProyecto() (más abajo).
+   */
+  images: ProjectImage[];
+  /** Sitio en vivo ("Visitar tienda", se abre en una pestaña nueva). */
+  url: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -381,19 +388,6 @@ export const contact = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Proyectos (desactivado hasta tener trabajos reales)                */
-/* ------------------------------------------------------------------ */
-
-/**
- * Prueba real de trabajo. Hoy apagado: Tecnoherramientas todavía no está publicada.
- * Para activarlo: cargá el proyecto en `projects` y poné showProjects = true
- * (la sección y su ítem del menú aparecen solos). Ejemplo, con datos reales:
- *   { title: 'Tecnoherramientas', description: 'Qué se hizo, en una o dos líneas.', url: 'https://…', image: '/proyectos/tecnoherramientas.webp' }
- */
-export const showProjects = false;
-export const projects: Project[] = [];
-
-/* ------------------------------------------------------------------ */
 /* SEO                                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -406,8 +400,8 @@ export const seo = {
 /**
  * Las dos vistas de la página (ruteo por hash, ver src/lib/route.ts):
  * - Inicio (#/): solo el banner.
- * - Sitio (#/sitio): Quiénes somos, Servicios, Proceso, Preguntas y Contacto.
- *   Cada sección tiene su enlace directo: #/sitio/servicios, #/sitio/contacto…
+ * - Sitio (#/sitio): Quiénes somos, Proyectos, Servicios, Proceso, Preguntas y Contacto.
+ *   Cada sección tiene su enlace directo: #/sitio/proyectos, #/sitio/contacto…
  * title: lo que muestra la pestaña del navegador en cada vista.
  */
 export const views = {
@@ -415,24 +409,7 @@ export const views = {
   sitio: { title: `Quiénes somos y servicios | ${brand.name}` },
 };
 
-/* ------------------------------------------------------------------ */
-/* Navegación                                                          */
-/* ------------------------------------------------------------------ */
-
-/**
- * Menú principal. El orden es el de las secciones en la página (así el
- * ítem activo cambia bien al hacer scroll). Cada target es el id de una sección.
- * Proyectos se suma solo cuando showProjects está activo.
- */
-export const nav: NavItem[] = [
-  { label: 'Quiénes somos', target: 'quienes-somos' },
-  { label: 'Servicios', target: 'servicios' },
-  { label: 'Proceso', target: 'proceso' },
-  ...(showProjects && projects.length > 0 ? [{ label: 'Proyectos', target: 'proyectos' }] : []),
-  { label: 'Preguntas', target: 'preguntas' },
-  { label: 'Contacto', target: 'contacto' },
-];
-
+/** Botón del header (WhatsApp). */
 export const headerCta = 'Hablemos';
 
 /* ------------------------------------------------------------------ */
@@ -579,10 +556,8 @@ export const whoSection = {
   paragraphs: [
     'Somos un estudio digital independiente con base en La Plata. Trabajamos con emprendedores y negocios. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
   ],
-  /** Botón de la sección: despliega debajo el bloque de trabajos (works, más abajo). */
+  /** Botón de la sección: lleva a Proyectos (se oculta si no hay proyectos). */
   cta: 'Ver nuestros trabajos',
-  /** Mensaje de WhatsApp del estado "portafolio en armado" de ese bloque. */
-  whatsappMessage: 'Hola, quiero contarles una idea.',
   /*
    * PÁRRAFOS SOBRE FREELANCERS (en pausa, no se muestran). Para retomarlos,
    * descomentá y agregalos a `paragraphs`. Ya están sin "reclutar", sin
@@ -618,78 +593,141 @@ export const whoSection = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Trabajos (ventana "Ver nuestros trabajos" de Quiénes somos)         */
+/* Proyectos (sección #/sitio/proyectos y su caso de estudio)          */
 /* ------------------------------------------------------------------ */
 
-export const worksSection = {
-  title: 'Nuestros trabajos',
-  intro: 'Tiendas online que hicimos.',
-  visitLabel: 'Ver tienda',
-  /** Se suma, solo para lectores de pantalla, al nombre de cada fila. */
+export const projectsSection = {
+  title: 'Proyectos seleccionados',
+  intro: 'Abrí cada proyecto para conocer el caso de estudio y las decisiones detrás del diseño.',
+  /** Botón de cada proyecto: abre el caso de estudio. */
+  viewLabel: 'Ver proyecto',
+  caseLabel: 'Caso de estudio',
+  decisionsTitle: 'Decisiones de diseño',
+  visitLabel: 'Visitar tienda',
+  /** Se suma, solo para lectores de pantalla, a "Visitar tienda". */
   newTab: 'se abre en una pestaña nueva',
-  /** Se muestra mientras `works` esté vacío. */
-  emptyTitle: 'Estamos armando nuestro portafolio.',
-  emptyText: 'Mientras tanto, contanos tu idea.',
-  emptyCta: 'Escribinos por WhatsApp',
+  close: 'Cerrar caso de estudio',
+  prevImage: 'Imagen anterior',
+  nextImage: 'Imagen siguiente',
 };
 
 /**
- * Capturas de un trabajo: <slug>.webp (la home) y luego <slug>-2.webp,
- * <slug>-3.webp… hasta `cantidad`. Tamaño: el que genera `npm run trabajos`.
+ * Capturas de un proyecto: public/trabajos/<id>.webp (la home) y luego
+ * <id>-2.webp, <id>-3.webp…, una por cada texto de `captions` (qué muestra
+ * cada una, en orden). La versión grande está en public/trabajos/grande/.
+ * Las genera `npm run trabajos`.
  */
-const capturasTrabajo = (slug: string, cantidad: number) =>
-  Array.from({ length: cantidad }, (_, i) => ({
-    src: asset(`/trabajos/${slug}${i === 0 ? '' : `-${i + 1}`}.webp`),
-    width: 800,
-    height: 500,
-  }));
+const capturasProyecto = (id: string, captions: string[]): ProjectImage[] =>
+  captions.map((caption, i) => {
+    const file = `${id}${i === 0 ? '' : `-${i + 1}`}.webp`;
+    return {
+      src: asset(`/trabajos/${file}`),
+      srcLarge: asset(`/trabajos/grande/${file}`),
+      width: 800,
+      height: 500,
+      caption,
+    };
+  });
 
 /**
- * Trabajos reales, en el orden en que se muestran. Vacío = la ventana
- * muestra el estado "Estamos armando nuestro portafolio" con WhatsApp.
- * Solo trabajos reales: nada de capturas, clientes ni testimonios inventados.
+ * Proyectos reales, en el orden en que se muestran (todos arrancan
+ * cerrados). Vacío = no se muestran ni la sección ni su enlace del menú.
+ * Solo trabajos reales: nada de clientes, cifras ni testimonios inventados.
  *
- * Para agregar uno:
- * 1. Capturá a 1440 × 900 la home (assets-origen/trabajos/<slug>.png) y
- *    otras páginas (<slug>-2.png, <slug>-3.png…), sin popups.
- * 2. Corré `npm run trabajos`: deja cada una en public/trabajos/ como WebP
- *    (800 × 500, < 80 KB).
- * 3. Sumá un objeto al final del arreglo. Ejemplo:
+ * Para agregar uno (no hace falta tocar componentes):
+ * 1. Capturá a 1440 × 900 la home (assets-origen/trabajos/<id>.png) y
+ *    otras páginas (<id>-2.png, <id>-3.png…), sin popups.
+ * 2. Corré `npm run trabajos`: deja cada una en public/trabajos/ como WebP,
+ *    en tamaño de listado y grande.
+ * 3. Sumá un objeto al arreglo. Ejemplo:
  *
  *   {
- *     slug: 'nombre-de-la-tienda',
- *     title: 'Nombre de la tienda',
+ *     id: 'nombre-de-la-tienda',
+ *     name: 'Nombre de la tienda',
  *     type: 'Tienda Shopify', // 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro'
- *     description: 'Qué es y qué vende, en una línea.',
- *     url: 'https://…',
- *     images: capturasTrabajo('nombre-de-la-tienda', 3), // home + 2 páginas
+ *     category: 'Ecommerce',
+ *     platform: 'Shopify',
  *     logo: { src: asset('/trabajos/nombre-de-la-tienda-logo.webp'), width: 96, height: 96 }, // opcional
+ *     description: 'Qué es y qué vende, en una línea.',
+ *     objective: 'El objetivo fue…',
+ *     decisions: ['Primera decisión.', 'Segunda decisión.', 'Tercera decisión.'],
+ *     images: capturasProyecto('nombre-de-la-tienda', ['Página de inicio', 'Página de producto']),
+ *     url: 'https://…',
  *   },
  */
-export const works: Work[] = [
+export const projects: Project[] = [
   {
-    slug: 'tecnoherramientas',
-    title: 'Tecnoherramientas',
+    id: 'tecnoherramientas',
+    name: 'Tecnoherramientas',
     type: 'Tienda Shopify',
-    description: 'Tienda online de herramientas de Neuquén, con envíos a todo el país y descuento por transferencia.',
-    url: 'https://tecnoherramientasnqn-2.myshopify.com/',
-    // Home, colección "Herramientas a batería", producto "Llave de impacto TOTAL",
-    // colección "Kits", producto "Caja Dyllu 16″" y home más abajo ("Destacadas")
-    images: capturasTrabajo('tecnoherramientas', 6),
+    category: 'Ecommerce',
+    platform: 'Shopify',
     logo: { src: asset('/trabajos/tecnoherramientas-logo.webp'), width: 111, height: 96 },
+    description: 'Tienda online de herramientas de Neuquén, con envíos a todo el país y descuento por transferencia.',
+    // Textos provisionales del caso de estudio
+    objective:
+      'El objetivo fue facilitar la búsqueda y compra de herramientas para un negocio de Neuquén con envíos a todo el país.',
+    decisions: [
+      'Catálogo organizado por categorías.',
+      'Promociones visibles desde la portada.',
+      'Acceso directo a productos destacados.',
+    ],
+    images: capturasProyecto('tecnoherramientas', [
+      'Página de inicio',
+      'Colección «Herramientas a batería»',
+      'Producto «Llave de impacto TOTAL»',
+      'Colección «Kits»',
+      'Producto «Caja Dyllu 16″»',
+      'Página de inicio, productos destacados',
+    ]),
+    url: 'https://tecnoherramientasnqn-2.myshopify.com/',
   },
   {
-    slug: 'beauty-by-josefina',
-    title: 'Beauty By Josefina',
+    id: 'beauty-by-josefina',
+    name: 'Beauty By Josefina',
     type: 'Tienda Shopify',
-    description: 'Tienda online de belleza: pestañas postizas en kits y sets.',
-    url: 'https://beautybyjosefina.myshopify.com/',
-    // Home, colección "Kit de pestañas", producto "Set 30D+40D+50D+60D",
-    // colección "Más vendidos", producto "Kit completo W02+40D" y home más abajo
-    // ("Empezá acá"; tiene una cuenta regresiva a Navidad: recapturar después)
-    images: capturasTrabajo('beauty-by-josefina', 6),
+    category: 'Ecommerce',
+    platform: 'Shopify',
     logo: { src: asset('/trabajos/beauty-by-josefina-logo.webp'), width: 95, height: 96 },
+    description: 'Tienda online de belleza: pestañas postizas en kits y sets.',
+    // Textos provisionales del caso de estudio
+    objective:
+      'El objetivo fue desarrollar una tienda de belleza que facilite la exploración y compra de productos, manteniendo una identidad visual coherente con la marca.',
+    decisions: [
+      'Organización de productos por kits y sets.',
+      'Protagonismo de las imágenes de producto.',
+      'Navegación orientada a la experiencia móvil.',
+    ],
+    // La última captura tiene una cuenta regresiva a Navidad: recapturar después
+    images: capturasProyecto('beauty-by-josefina', [
+      'Página de inicio',
+      'Colección «Kit de pestañas»',
+      'Producto «Set 30D+40D+50D+60D»',
+      'Colección «Más vendidos»',
+      'Producto «Kit completo W02+40D»',
+      'Página de inicio, sección «Empezá acá»',
+    ]),
+    url: 'https://beautybyjosefina.myshopify.com/',
   },
+];
+
+/* ------------------------------------------------------------------ */
+/* Navegación (después de projects, que la usa)                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Menú principal (header, menú móvil y footer). El orden es el de las
+ * secciones en la página (así el ítem activo cambia bien al hacer scroll).
+ * Cada target es el id de una sección. Proyectos aparece solo mientras haya
+ * algún proyecto cargado.
+ */
+export const nav: NavItem[] = [
+  { label: 'Quiénes somos', target: 'quienes-somos' },
+  ...(projects.length > 0 ? [{ label: 'Proyectos', target: 'proyectos' }] : []),
+  { label: 'Servicios', target: 'servicios' },
+  { label: 'Proceso', target: 'proceso' },
+  { label: 'Preguntas', target: 'preguntas' },
+  { label: 'Contacto', target: 'contacto' },
 ];
 
 /* ------------------------------------------------------------------ */

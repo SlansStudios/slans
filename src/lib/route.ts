@@ -4,8 +4,9 @@ import { views } from '../config/site';
 /**
  * Ruteo por hash, sin librerías. Dos vistas:
  * - Inicio  →  #/          (solo el banner)
- * - Sitio   →  #/sitio     (Quiénes somos, Servicios, Proceso, Preguntas, Contacto)
- *              #/sitio/<id> lleva directo a una sección (o a cualquier id de la vista).
+ * - Sitio   →  #/sitio     (Quiénes somos, Proyectos, Servicios, Proceso, Preguntas, Contacto)
+ *              #/sitio/<id> lleva directo a una sección (o a cualquier id de la vista),
+ *              p. ej. #/sitio/proyectos.
  *
  * Como cada cambio es una entrada del historial, funcionan Atrás/Adelante,
  * los enlaces directos y la recarga. Los enlaces viejos (#servicios,
