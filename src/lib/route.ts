@@ -2,11 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { views } from '../config/site';
 
 /**
- * Ruteo por hash, sin librerías. Dos vistas:
+ * Ruteo por hash, sin librerías. Vistas:
  * - Inicio  →  #/          (solo el banner)
  * - Sitio   →  #/sitio     (Quiénes somos, Proyectos, Servicios, Proceso, Preguntas, Contacto)
  *              #/sitio/<id> lleva directo a una sección (o a cualquier id de la vista),
  *              p. ej. #/sitio/proyectos.
+ * - Lab     →  #/lab                  (bocetos de diseño, src/lab/LabPage.tsx)
+ *              #/lab/scroll-lateral   (boceto: portfolio de scroll lateral)
+ *              #/lab/coffee           (boceto: tienda Slans Coffee)
+ *   Las tres se cargan aparte (React.lazy en App.tsx): no pesan en el sitio.
  *
  * Como cada cambio es una entrada del historial, funcionan Atrás/Adelante,
  * los enlaces directos y la recarga. Los enlaces viejos (#servicios,
@@ -18,20 +22,44 @@ import { views } from '../config/site';
  * la región #anuncio-vista).
  */
 
-export type View = 'inicio' | 'sitio';
+export type View = 'inicio' | 'sitio' | 'lab' | 'lab-scroll' | 'lab-coffee' | 'lab-luz'; // TEMPORAL: 'lab-luz'
 
 export const inicioHref = '#/';
 export const sitioHref = (section?: string) => (section ? `#/sitio/${section}` : '#/sitio');
+export const labHref = '#/lab';
+
+/** Rutas de los bocetos del Lab (después de #/lab/). */
+const labSketches: Record<string, View> = {
+  'scroll-lateral': 'lab-scroll',
+  coffee: 'lab-coffee',
+  // TEMPORAL: vista de desarrollo de la pieza 6 (src/lab/FirmaDeLuz.tsx). No existe en producción.
+  ...(import.meta.env.DEV ? { 'firma-de-luz': 'lab-luz' as const } : {}),
+};
+
+/**
+ * URL completa (carpeta de publicación + hash) para abrir una ruta en una
+ * pestaña nueva: funciona en tu compu ('/') y en GitHub Pages ('/slans/').
+ * Ej.: pageHref('#/lab/coffee') → '/slans/#/lab/coffee'.
+ */
+export const pageHref = (hash: string) => `${import.meta.env.BASE_URL}${hash}`;
 
 /** Encabezado principal de cada vista (recibe el foco al llegar). */
 const mainHeading: Record<View, string> = {
   inicio: 'hero-title',
   sitio: 'quienes-somos-title',
+  lab: 'lab-title',
+  'lab-scroll': 'scroll-title',
+  'lab-coffee': 'coffee-title',
+  'lab-luz': 'luz-title', // TEMPORAL
 };
 /** Lo que se anuncia al volver a una vista con Atrás/Adelante. */
 const viewName: Record<View, string> = {
   inicio: 'Inicio',
   sitio: 'Quiénes somos y servicios',
+  lab: 'Slans Lab',
+  'lab-scroll': 'Boceto: portfolio de scroll lateral',
+  'lab-coffee': 'Boceto: Slans Coffee',
+  'lab-luz': 'Firma de luz (temporal)', // TEMPORAL
 };
 
 export interface Route {
@@ -55,6 +83,11 @@ function parse(hash: string): Parsed | string {
   if (h === 'inicio') return inicioHref;
   const m = /^\/sitio(?:\/([\w-]+))?\/?$/.exec(h);
   if (m) return { view: 'sitio', section: m[1] ?? null };
+  const lab = /^\/lab(?:\/([\w-]+))?\/?$/.exec(h);
+  if (lab) {
+    if (!lab[1]) return { view: 'lab', section: null };
+    return Object.hasOwn(labSketches, lab[1]) ? { view: labSketches[lab[1]], section: null } : labHref;
+  }
   // Enlace viejo a una sección (#servicios): ahora vive en el sitio.
   if (/^[\w-]+$/.test(h)) return sitioHref(h);
   return inicioHref;

@@ -1,0 +1,49 @@
+/* TEMPORAL: vista de desarrollo #/lab/firma-de-luz (ver FirmaDeLuz.tsx). */
+.luz {
+  --hs-font: 'Inter Variable', 'Inter', var(--font-sans);
+  --hs-sep: rgb(242 239 255 / 0.08);
+  --hs-progress: 4px;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  background: #000;
+  color: var(--color-lab-ink);
+}
+/* Mismo alto que en la tira (100svh menos la barra de progreso) y mismo ancho (.hs-tile--light). */
+.luz__strip {
+  display: flex;
+  height: 100svh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.luz__strip .hs-tile {
+  border-right: 0;
+}
+.luz__bar {
+  position: fixed;
+  bottom: 16px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.luz__btn {
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: 500 12px/1.4 var(--font-sans);
+  text-decoration: none;
+}
+.luz__btn select {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+}
+.luz__btn option {
+  color: #000;
+}

@@ -75,6 +75,27 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
+  /* Slans Lab (#/lab y sus bocetos, src/lab/): la paleta de Slans en su
+     versión del Lab. Contrastes sobre lab-bg #0f0f14 / lab-tile #14141c. */
+  --color-lab-bg: #0f0f14;
+  --color-lab-tile: #14141c;
+  --color-lab-tile-2: #181822;
+  --color-lab-line: #2a2a36; /* decorativo */
+  --color-lab-number: #22222c; /* números gigantes de fondo (decorativos) */
+  --color-lab-ink: #f2efff; /* 16,9:1 / 16,2:1 */
+  --color-lab-muted: #a8a4bf; /* 7,9:1 / 7,6:1 */
+  --color-lab-accent: #9b87e8; /* 6,4:1 / 6,1:1 */
+
+  /* Slans Coffee (boceto, #/lab/coffee): negro con tintes verdes.
+     Contrastes sobre coffee-bg #0b0d0a / coffee-surface #141811. */
+  --color-coffee-bg: #0b0d0a;
+  --color-coffee-surface: #141811;
+  --color-coffee-surface-2: #1b2117;
+  --color-coffee-line: #2b3325; /* decorativo */
+  --color-coffee-ink: #eef1e4; /* 17,0:1 / 15,7:1 */
+  --color-coffee-muted: #a4ab94; /* 8,2:1 / 7,6:1 */
+  --color-coffee-accent: #b5c58c; /* 10,5:1 / 9,7:1 */
+
   /* --- Tipografía -------------------------------------------------
      ÚNICO lugar donde se eligen las familias (src/main.tsx las carga).
      sans: Manrope variable — titular del Inicio, textos, botones,
@@ -960,6 +981,40 @@ html[data-fx='alto'] {
   .case__close:hover {
     color: var(--color-ink);
     background: rgb(255 255 255 / 0.06);
+  }
+
+  /* --- Ventana del Lab (LabModal.tsx): mismo <dialog>, paleta del Lab --- */
+  .lab-dialog {
+    background: var(--color-lab-bg);
+    color: var(--color-lab-ink);
+  }
+  .lab-dialog__body {
+    padding: var(--case-pad);
+  }
+  .lab-dialog__eyebrow {
+    min-height: 1.5rem;
+    padding-right: 3rem; /* lugar de la X */
+    color: var(--color-lab-accent);
+  }
+  .lab-dialog__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .lab-dialog__intro {
+    margin-top: 1rem;
+    max-width: var(--container-prose);
+    line-height: 1.6;
+    color: var(--color-lab-muted);
+  }
+  .lab-dialog .lab__grid {
+    margin-top: 1.75rem;
+  }
+  .lab-dialog__loading {
+    min-height: 20rem;
   }
 
   /* Galería: la captura entera, en su proporción (16:10), sin recortes */

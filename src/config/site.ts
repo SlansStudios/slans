@@ -76,7 +76,7 @@ export interface Pillar {
 }
 
 /** Etiqueta corta del listado (sobre la descripción), p. ej. "Tienda Shopify". */
-export type ProjectType = 'Tienda Shopify' | 'Web' | 'Curso online' | 'Campaña Meta' | 'Otro';
+export type ProjectType = 'Tienda Shopify' | 'Web' | 'Curso online' | 'Campaña Meta' | 'Bocetos' | 'Otro';
 
 export interface ProjectImage {
   /** Versión del listado (800 × 500). */
@@ -89,16 +89,14 @@ export interface ProjectImage {
   caption: string;
 }
 
-export interface Project {
+/** Lo que comparten todos los proyectos del listado. */
+interface ProjectBase {
   /** Identificador corto (minúsculas y guiones): nombre de las imágenes y de los id. */
   id: string;
   /** Nombre del proyecto: el título grande de la fila y del caso de estudio. */
   name: string;
   /** Etiqueta del listado. */
   type: ProjectType;
-  /** Caso de estudio: "Categoría / Plataforma", p. ej. "Ecommerce / Shopify". */
-  category: string;
-  platform: string;
   /**
    * Logo (opcional): public/trabajos/<id>-logo.webp, recortado al contenido y
    * de 96 px de alto. Decorativo (alt=""): el nombre ya está escrito al lado.
@@ -106,20 +104,41 @@ export interface Project {
   logo?: { src: string; width: number; height: number };
   /** Listado: una línea, dos como mucho. */
   description: string;
-  /** Caso de estudio: el objetivo, en una o dos oraciones. */
-  objective: string;
-  /** Caso de estudio: tres decisiones de diseño, breves. */
-  decisions: string[];
   /**
    * Capturas (la primera es la home). En el listado rotan solas; en el caso
    * de estudio se pasan a mano. Se arman con capturasProyecto() (más abajo).
    */
   images: ProjectImage[];
+}
+
+/**
+ * Proyecto con página propia dentro del sitio (Slans Lab → #/lab): en
+ * Proyectos, su botón abre la ventana del Lab (LabModal) en lugar de un caso de estudio.
+ */
+export interface RouteProject extends ProjectBase {
+  /** Ruta interna, p. ej. '#/lab'. */
+  route: string;
+  /** Texto del botón, p. ej. 'Entrar al Lab'. */
+  routeLabel: string;
+}
+
+/** Proyecto con caso de estudio (ventana emergente) y enlace al sitio en vivo. */
+export interface CaseProject extends ProjectBase {
+  route?: undefined;
+  /** Caso de estudio: "Categoría / Plataforma", p. ej. "Ecommerce / Shopify". */
+  category: string;
+  platform: string;
+  /** Caso de estudio: el objetivo, en una o dos oraciones. */
+  objective: string;
+  /** Caso de estudio: tres decisiones de diseño, breves. */
+  decisions: string[];
   /** Sitio en vivo ("Visitar tienda", se abre en una pestaña nueva). */
   url: string;
   /** Texto del botón al sitio, si no es una tienda (p. ej. 'Visitar curso'). Vacío = projectsSection.visitLabel. */
   visitLabel?: string;
 }
+
+export type Project = CaseProject | RouteProject;
 
 /* ------------------------------------------------------------------ */
 /* Marca e identidad                                                   */
@@ -409,6 +428,10 @@ export const seo = {
 export const views = {
   inicio: { title: seo.title },
   sitio: { title: `Quiénes somos y servicios | ${brand.name}` },
+  lab: { title: `Slans Lab: bocetos de diseño | ${brand.name}` },
+  'lab-scroll': { title: `Boceto: portfolio de scroll lateral | Slans Lab` },
+  'lab-coffee': { title: `Boceto: Slans Coffee | Slans Lab` },
+  'lab-luz': { title: `Firma de luz (temporal) | Slans Lab` }, // TEMPORAL
 };
 
 /** Botón del header (WhatsApp). */
@@ -738,7 +761,61 @@ export const projects: Project[] = [
     url: 'https://ide-by2.pages.dev/',
     visitLabel: 'Visitar curso',
   },
+  {
+    // Sin caso de estudio: el botón abre la ventana del Lab (LabModal) con los bocetos.
+    id: 'slans-lab',
+    name: 'Slans Lab',
+    type: 'Bocetos',
+    description:
+      'Diseños en boceto: ideas y experimentos visuales de Slans Studio antes de pasar a producción.',
+    images: capturasProyecto('slans-lab', [
+      'Página del Lab',
+      'Boceto: portfolio de estilos',
+      'Boceto: Slans Coffee',
+    ]),
+    route: '#/lab',
+    routeLabel: 'Entrar al Lab',
+  },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Slans Lab (#/lab): bocetos de diseño                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Textos de la página y la ventana del Lab (LabPage, LabModal). Cada boceto se
+ * abre en la misma pestaña; su contenido vive en su propio archivo (src/lab/),
+ * así no pesa en el resto del sitio.
+ */
+export const lab = {
+  eyebrow: 'Bocetos',
+  title: 'Slans Lab',
+  intro:
+    'Ideas y experimentos visuales de Slans Studio. Son bocetos de diseño para probar ideas, no sitios terminados: algunos pasan a producción y otros se quedan acá.',
+  back: 'Volver al inicio',
+  sketchLabel: 'Boceto',
+  sketches: [
+    {
+      id: 'scroll-lateral',
+      title: 'Portfolio de estilos',
+      description:
+        'Una tira horizontal de pantallas que se recorre con la rueda del mouse. Cada pantalla se anima recién cuando pasás por encima.',
+      route: '#/lab/scroll-lateral',
+      /** Captura (las genera `npm run trabajos`): 800 × 500 y la grande, 1280 × 800. */
+      image: asset('/trabajos/slans-lab-2.webp'),
+      imageLarge: asset('/trabajos/grande/slans-lab-2.webp'),
+    },
+    {
+      id: 'coffee',
+      title: 'Slans Coffee · Tienda de café',
+      description:
+        'Una tienda de café en negro con verde oliva: portada con carrusel, productos y extras. Sin carrito: es un boceto.',
+      route: '#/lab/coffee',
+      image: asset('/trabajos/slans-lab-3.webp'),
+      imageLarge: asset('/trabajos/grande/slans-lab-3.webp'),
+    },
+  ],
+};
 
 /* ------------------------------------------------------------------ */
 /* Navegación (después de projects, que la usa)                        */

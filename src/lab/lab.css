@@ -1,0 +1,183 @@
+/*
+ * Slans Lab (#/lab). Solo se descarga con esta vista (src/lab/LabPage.tsx).
+ * Colores: tokens --color-lab-* de src/styles/index.css.
+ */
+
+.lab {
+  min-height: 100svh;
+  background: var(--color-lab-bg);
+  color: var(--color-lab-ink);
+}
+
+.lab__wrap {
+  width: 100%;
+  max-width: calc(var(--container-site) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+}
+
+.lab__back {
+  gap: 0.5rem;
+}
+
+.lab__head {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  max-width: 46rem;
+}
+.lab__eyebrow {
+  color: var(--color-lab-accent);
+}
+.lab__title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.lab__title:focus-visible {
+  outline-offset: 6px;
+}
+.lab__intro {
+  margin-top: 1.5rem;
+  max-width: var(--container-prose);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--color-lab-muted);
+}
+
+.lab__grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 48rem) {
+  .lab__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* --- Tarjeta de boceto ------------------------------------------- */
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-lab-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-lab-tile);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lab-card:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+
+.lab-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-lab-tile-2);
+  border-bottom: 1px solid var(--color-lab-line);
+}
+.lab-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lab-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+.lab-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lab-card__num {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-lab-muted);
+}
+.lab-card__tag {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-lab-accent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-lab-accent);
+}
+.lab-card__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-left: auto;
+  color: var(--color-lab-muted);
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.lab-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.lab-card__desc {
+  color: var(--color-lab-muted);
+  line-height: 1.6;
+}
+
+@media (hover: hover) {
+  .lab-card:hover {
+    border-color: var(--color-lab-accent);
+    background: var(--color-lab-tile-2);
+  }
+  .lab-card:hover .lab-card__icon {
+    color: var(--color-lab-accent);
+    transform: translate(2px, -2px);
+  }
+}
+.lab-card:focus-visible .lab-card__icon {
+  color: var(--color-lab-accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lab-card:hover {
+    transform: translateY(-4px);
+  }
+  .lab-card:hover .lab-card__media img {
+    transform: scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-card,
+  .lab-card__media img,
+  .lab-card__icon {
+    transition: none;
+  }
+}
+
+/* Flecha ← y texto del botón "Volver" */
+.lab__back .btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

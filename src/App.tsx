@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { lazy, Suspense, type MouseEvent } from 'react';
 import { skipLinkLabel } from './config/site';
 import { ContactProvider } from './context/ContactContext';
 import { useReveal } from './hooks/useReveal';
@@ -16,6 +16,13 @@ import Projects from './components/Projects';
 import Services from './components/Services';
 import ContactModal from './components/ui/ContactModal';
 
+// Slans Lab y sus bocetos: archivos aparte, se descargan solo al visitarlos.
+const LabPage = lazy(() => import('./lab/LabPage'));
+const ScrollLateral = lazy(() => import('./lab/ScrollLateral'));
+const Coffee = lazy(() => import('./lab/Coffee'));
+// TEMPORAL: vista de desarrollo de la pieza 6; en producción la ruta no existe y no se empaqueta.
+const FirmaDeLuz = import.meta.env.DEV ? lazy(() => import('./lab/FirmaDeLuz')) : null;
+
 /** El salto al contenido no cambia el hash (lo usa el ruteo): enfoca el <main> visible. */
 function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
@@ -26,10 +33,12 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 /**
- * Dos vistas (ver src/lib/route.ts):
+ * Vistas (ver src/lib/route.ts):
  * - Inicio (#/): solo el banner, ocupa el primer pantallazo.
  * - Sitio (#/sitio): header, secciones y footer. Quiénes somos va primero,
  *   y después Proyectos, Servicios, Proceso, Preguntas y Contacto.
+ * - Lab (#/lab) y sus bocetos (#/lab/scroll-lateral, #/lab/coffee): páginas
+ *   propias, sin el header ni el footer del sitio.
  * Al pasar de una a otra, la nueva entra con un fundido y un leve
  * desplazamiento (opacity + translate; nada con "reducir movimiento").
  */
@@ -55,7 +64,19 @@ export default function App() {
       {/* Aviso para lectores de pantalla al volver a una vista con Atrás/Adelante */}
       <p id="anuncio-vista" role="status" className="sr-only" />
 
-      {view === 'inicio' ? (
+      {view === 'lab' || view === 'lab-scroll' || view === 'lab-coffee' || view === 'lab-luz' ? (
+        <div key={view} className={animate ? 'view-enter' : undefined}>
+          <main id="contenido" tabIndex={-1} className="outline-none">
+            {/* Mientras descarga: solo el fondo (no hay salto, son instantes) */}
+            <Suspense fallback={<div className="min-h-svh bg-lab-bg" />}>
+              {view === 'lab' && <LabPage focusOnMount={route.from !== undefined} />}
+              {view === 'lab-scroll' && <ScrollLateral focusOnMount={route.from !== undefined} />}
+              {view === 'lab-coffee' && <Coffee focusOnMount={route.from !== undefined} />}
+              {view === 'lab-luz' && FirmaDeLuz && <FirmaDeLuz focusOnMount={route.from !== undefined} />}
+            </Suspense>
+          </main>
+        </div>
+      ) : view === 'inicio' ? (
         <div key="inicio" className={animate ? 'view-enter' : undefined}>
           <main id="contenido" tabIndex={-1} className="outline-none">
             <Hero />

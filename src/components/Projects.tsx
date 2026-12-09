@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { projects, projectsSection, type Project } from '../config/site';
+import { projects, projectsSection, type CaseProject, type Project } from '../config/site';
 import { revealStep } from '../lib/style';
 import { Button } from './ui/Button';
 import CaseStudyModal from './ui/CaseStudyModal';
+import LabModal from './ui/LabModal';
 import Section, { SectionHeader } from './ui/Section';
 
 /** Cada cuánto cambia la captura del proyecto abierto. */
@@ -66,12 +67,14 @@ function keepInPlace(el: HTMLElement) {
  * acordeón: todos arrancan cerrados y solo puede haber uno abierto a la
  * vez. Cada proyecto es un botón (aria-expanded / aria-controls): funciona
  * con clic, toque y teclado; el hover solo ilumina, nunca abre ni cierra.
- * "Ver proyecto" abre el caso de estudio (CaseStudyModal).
+ * "Ver proyecto" abre el caso de estudio (CaseStudyModal); Slans Lab (route)
+ * abre la ventana del Lab (LabModal) en lugar de cambiar de página.
  * Todos los datos vienen de `projects` (src/config/site.ts).
  */
 export default function Projects() {
   const [openId, setOpenId] = useState<string | null>(null);
-  const [caseProject, setCaseProject] = useState<Project | null>(null);
+  const [caseProject, setCaseProject] = useState<CaseProject | null>(null);
+  const [labOpen, setLabOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
   const pageVisible = usePageVisible();
@@ -100,13 +103,15 @@ export default function Projects() {
             onToggle={toggle}
             onView={(opener) => {
               openerRef.current = opener;
-              setCaseProject(project);
+              if (project.route !== undefined) setLabOpen(true);
+              else setCaseProject(project);
             }}
           />
         ))}
       </ul>
 
       <CaseStudyModal project={caseProject} onClose={() => setCaseProject(null)} returnFocusRef={openerRef} />
+      <LabModal open={labOpen} onClose={() => setLabOpen(false)} returnFocusRef={openerRef} />
     </Section>
   );
 }
@@ -220,14 +225,24 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
 
             <div className="proj-body__info">
               <p className="proj-body__desc">{project.description}</p>
-              <Button
-                aria-haspopup="dialog"
-                onClick={(event) => onView(event.currentTarget)}
-                className="proj-body__cta"
-              >
-                {s.viewLabel}
-                <span className="sr-only">: {project.name}</span>
-              </Button>
+              {project.route !== undefined ? (
+                <Button
+                  aria-haspopup="dialog"
+                  onClick={(event) => onView(event.currentTarget)}
+                  className="proj-body__cta"
+                >
+                  {project.routeLabel}
+                </Button>
+              ) : (
+                <Button
+                  aria-haspopup="dialog"
+                  onClick={(event) => onView(event.currentTarget)}
+                  className="proj-body__cta"
+                >
+                  {s.viewLabel}
+                  <span className="sr-only">: {project.name}</span>
+                </Button>
+              )}
             </div>
           </div>
         </div>

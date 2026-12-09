@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react';
 import { X } from 'lucide-react';
-import { projectsSection, type Project } from '../../config/site';
+import { projectsSection, type CaseProject } from '../../config/site';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { useModalDialog } from '../../hooks/useModalDialog';
 import { Button } from './Button';
 
 interface Props {
   /** Proyecto a mostrar; null = cerrado. */
-  project: Project | null;
+  project: CaseProject | null;
   onClose: () => void;
   /** Botón que abrió la ventana: recibe el foco al cerrarla. */
   returnFocusRef: RefObject<HTMLElement | null>;
@@ -32,7 +33,7 @@ export default function CaseStudyModal({ project, onClose, returnFocusRef }: Pro
   const closeRef = useRef<HTMLButtonElement>(null);
   const pressedOnBackdrop = useRef(false);
   // El último proyecto mostrado sigue en pantalla durante el fundido de cierre.
-  const [last, setLast] = useState<Project | null>(project);
+  const [last, setLast] = useState<CaseProject | null>(project);
   const shown = project ?? last;
   const isOpen = project !== null;
 
@@ -42,28 +43,7 @@ export default function CaseStudyModal({ project, onClose, returnFocusRef }: Pro
     if (project) setLast(project);
   }, [project]);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || !isOpen) return;
-
-    const root = document.documentElement;
-    const scrollY = window.scrollY;
-    const previous = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter };
-    // Bloquea el fondo sin que la página se corra al desaparecer la barra.
-    root.style.scrollbarGutter = 'stable';
-    root.style.overflow = 'hidden';
-
-    if (!dialog.open) dialog.showModal();
-    closeRef.current?.focus({ preventScroll: true });
-
-    return () => {
-      if (dialog.open) dialog.close();
-      root.style.overflow = previous.overflow;
-      root.style.scrollbarGutter = previous.gutter;
-      window.scrollTo({ top: scrollY, behavior: 'instant' });
-      returnFocusRef.current?.focus({ preventScroll: true });
-    };
-  }, [isOpen, returnFocusRef]);
+  useModalDialog(dialogRef, isOpen, returnFocusRef, closeRef);
 
   const s = projectsSection;
 
@@ -131,7 +111,7 @@ export default function CaseStudyModal({ project, onClose, returnFocusRef }: Pro
  * (← y → en cualquier lugar de la ventana abierta) y deslizamiento táctil. Las imágenes se
  * cruzan con un fundido y se ven completas, en su proporción original.
  */
-function CaseGallery({ project }: { project: Project }) {
+function CaseGallery({ project }: { project: CaseProject }) {
   const s = projectsSection;
   const [current, setCurrent] = useState(0);
   const swipe = useRef<{ x: number; y: number } | null>(null);

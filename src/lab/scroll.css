@@ -1,0 +1,174 @@
+/*
+ * Boceto: portfolio de scroll lateral (#/lab/scroll-lateral).
+ * Solo se descarga con esta vista (src/lab/ScrollLateral.tsx). Las escenas
+ * 01–04 las dibuja scroll-lateral/motion.mjs, que inyecta sus propios estilos
+ * (.sl4-*) mientras está montado. Paleta de la interfaz: tokens --color-lab-*
+ * de src/styles/index.css.
+ *
+ * Medidas (frames del Figma de 1440 × 900):
+ * - Firma (01): clamp(300px, 26vw, 420px) → 374 px en 1440.
+ * - Diseños (02–04): clamp(min(420px, 92vw), 36vw, 640px) → 518 px en 1440.
+ *   En celular no pasan del 92 % del ancho (420 px no entrarían en 390).
+ * - Alto: el del viewport (sin header). Debajo, el cierre (.hs-outro) y el
+ *   footer del sitio.
+ */
+
+.hs {
+  --hs-font: 'Inter Variable', 'Inter', var(--font-sans);
+  --hs-sep: rgb(242 239 255 / 0.08);
+  --hs-progress: 4px;
+  min-height: 100svh;
+  background: var(--color-lab-bg);
+  color: var(--color-lab-ink);
+}
+
+/* --- Primera pantalla: la tira ocupa todo el alto ------------------- */
+.hs-stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100svh;
+}
+.hs-error {
+  position: absolute;
+  top: 1rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 5;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #ffd6d6;
+  background: rgb(60 12 18 / 0.92);
+}
+
+/* --- Tira ---------------------------------------------------------- */
+.hs-strip {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+/* Con mouse: mientras la tira se desplaza, las escenas no reciben el puntero
+   (no se encienden al pasar bajo el cursor quieto). */
+@media (hover: hover) {
+  .hs-strip.is-scrolling .sl4-stage {
+    pointer-events: none;
+  }
+}
+.hs-strip::-webkit-scrollbar {
+  display: none;
+}
+.hs-strip:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* --- Tile ------------------------------------------------------------ */
+.hs-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(300px, 26vw, 420px);
+  height: calc(100% - var(--hs-progress));
+  overflow: hidden;
+  background: var(--color-lab-tile);
+  border-right: 1px solid var(--hs-sep);
+  container-type: size;
+  font-family: var(--hs-font);
+}
+/* En pantallas muy anchas los paneles no llenan la tira: el último ocupa el resto */
+.hs-tile:last-child {
+  flex-grow: 1;
+}
+.hs-tile:nth-child(even) {
+  background: var(--color-lab-tile-2);
+}
+.hs-tile--gradient,
+.hs-tile--glass,
+.hs-tile--ink,
+.hs-tile--stamp,
+.hs-tile--light {
+  display: flex;
+  flex-direction: column;
+  width: clamp(min(420px, 92vw), 36vw, 640px);
+}
+
+/* --- Escenas 01–06: rótulo arriba, lienzo de motion.mjs abajo -------- */
+.hs-tile__label {
+  padding: 14px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-lab-accent);
+}
+
+/* --- Barra de progreso ---------------------------------------------- */
+.hs-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: var(--hs-progress);
+  background: var(--hs-sep);
+}
+.hs-progress__bar {
+  height: 100%;
+  background: var(--color-lab-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* --- Cierre: qué son los bocetos, logo vertical ---------------------- */
+.hs-outro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(44rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(5rem, 12vw, 9rem) var(--gutter) 0;
+  text-align: center;
+}
+.hs-outro__eyebrow {
+  color: var(--color-lab-accent);
+}
+.hs-outro__title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hs-outro__lead {
+  margin-top: 1.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-lab-ink);
+  text-wrap: pretty;
+}
+.hs-outro__text {
+  margin-top: 1rem;
+  line-height: 1.7;
+  color: var(--color-lab-muted);
+  text-wrap: pretty;
+}
+.hs-outro__logo {
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+/* --- Movimiento reducido: estados al instante ------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hs *,
+  .hs *::before,
+  .hs *::after {
+    transition: none !important;
+  }
+}
