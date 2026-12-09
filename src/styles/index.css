@@ -86,16 +86,6 @@
   --color-lab-muted: #a8a4bf; /* 7,9:1 / 7,6:1 */
   --color-lab-accent: #9b87e8; /* 6,4:1 / 6,1:1 */
 
-  /* Slans Coffee (boceto, #/lab/coffee): negro con tintes verdes.
-     Contrastes sobre coffee-bg #0b0d0a / coffee-surface #141811. */
-  --color-coffee-bg: #0b0d0a;
-  --color-coffee-surface: #141811;
-  --color-coffee-surface-2: #1b2117;
-  --color-coffee-line: #2b3325; /* decorativo */
-  --color-coffee-ink: #eef1e4; /* 17,0:1 / 15,7:1 */
-  --color-coffee-muted: #a4ab94; /* 8,2:1 / 7,6:1 */
-  --color-coffee-accent: #b5c58c; /* 10,5:1 / 9,7:1 */
-
   /* --- Tipografía -------------------------------------------------
      ÚNICO lugar donde se eligen las familias (src/main.tsx las carga).
      sans: Manrope variable — titular del Inicio, textos, botones,

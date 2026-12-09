@@ -430,7 +430,6 @@ export const views = {
   sitio: { title: `Quiénes somos y servicios | ${brand.name}` },
   lab: { title: `Slans Lab: bocetos de diseño | ${brand.name}` },
   'lab-scroll': { title: `Boceto: portfolio de scroll lateral | Slans Lab` },
-  'lab-coffee': { title: `Boceto: Slans Coffee | Slans Lab` },
   'lab-luz': { title: `Firma de luz (temporal) | Slans Lab` }, // TEMPORAL
 };
 
@@ -771,7 +770,6 @@ export const projects: Project[] = [
     images: capturasProyecto('slans-lab', [
       'Página del Lab',
       'Boceto: portfolio de estilos',
-      'Boceto: Slans Coffee',
     ]),
     route: '#/lab',
     routeLabel: 'Entrar al Lab',
@@ -804,15 +802,6 @@ export const lab = {
       /** Captura (las genera `npm run trabajos`): 800 × 500 y la grande, 1280 × 800. */
       image: asset('/trabajos/slans-lab-2.webp'),
       imageLarge: asset('/trabajos/grande/slans-lab-2.webp'),
-    },
-    {
-      id: 'coffee',
-      title: 'Slans Coffee · Tienda de café',
-      description:
-        'Una tienda de café en negro con verde oliva: portada con carrusel, productos y extras. Sin carrito: es un boceto.',
-      route: '#/lab/coffee',
-      image: asset('/trabajos/slans-lab-3.webp'),
-      imageLarge: asset('/trabajos/grande/slans-lab-3.webp'),
     },
   ],
 };
