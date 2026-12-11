@@ -11,7 +11,7 @@ import { Button } from './ui/Button';
  * Según el Figma (assets-origen/figma-inicio.png.png): fondo negro, la
  * etiqueta con el nombre (brand.name, en mayúsculas por CSS) arriba y
  * centrada, el titular a la izquierda y la firma 3D enorme detrás.
- * "Información y servicios" lleva al resto del sitio (#/sitio).
+ * "Conocé Slans" lleva al resto del sitio (#/sitio).
  * La firma reacciona al puntero en todo el hero. Se pausa con el botón
  * "Pausar animación" (oculto hasta recibir el foco) o con Escape, y sola
  * fuera de pantalla o con la pestaña oculta. Con "reducir movimiento" o

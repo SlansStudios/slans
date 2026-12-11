@@ -34,7 +34,7 @@ function particles(mark){
   if(hit<1.1)continue;
   dots.push([x-240,y-240,rand()*600-300,rand()-.5,rand()*tau,clamp(hit/8,.38,1)])
  }
- // "SLANS STUDIO." en bold 8px (antes "slans studios"; pedido del usuario 2026-12-09) se rasteriza una vez por color y se estampa con drawImage:
+ // "SLANS STUDIO." en bold 8px (antes en minúscula; pedido del usuario 2026-12-09) se rasteriza una vez por color y se estampa con drawImage:
  // mil fillText por cuadro eran lo más caro de la página. El sprite se hace a la escala real
  // del lienzo (K px por unidad) para que se vea como el texto dibujado y no se afine al achicarlo.
  // Los sprites van en lienzos de CPU (ctx): estampados desde lienzos de GPU, Chrome terminaba

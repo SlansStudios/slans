@@ -469,10 +469,10 @@ export const hero = {
   eyebrow: brand.name,
   /** Nombre accesible de la firma 3D (role="img"). */
   signatureLabel: `Firma de ${brand.name}`,
-  /** SIN USO: el banner quedó solo con "Información y servicios". Si vuelve, abría WhatsApp con contact.defaultMessage. */
+  /** SIN USO: el banner quedó solo con "Conocé Slans". Si vuelve, abría WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
   /** Botón del Inicio: lleva al resto del sitio (#/sitio), que empieza en Quiénes somos. */
-  secondaryCta: 'Información y servicios',
+  secondaryCta: 'Conocé Slans',
   /** Botón de pausa de la firma (oculto hasta recibir el foco; Escape también pausa). */
   pauseLabel: 'Pausar animación',
   resumeLabel: 'Reanudar animación',
@@ -483,7 +483,7 @@ export const hero = {
 /* ------------------------------------------------------------------ */
 
 export const servicesSection = {
-  title: 'Soluciones digitales que impulsan ideas.',
+  title: 'Diseñamos tu presencia digital',
   intro: 'Podés contratar cada servicio por separado o combinarlos.',
   /** Botón de cada plan: abre su PDF (services[].planPdf) en una pestaña nueva. */
   planCta: 'Ver plan',
@@ -594,10 +594,13 @@ export const whoSection = {
   /**
    * Video "así funciona el estudio" (a la derecha del texto, 16:9).
    * Mientras `src` esté vacío se muestra un marcador "Próximamente".
+   * `visible: false` lo oculta (sin dejar hueco): el texto ocupa el ancho.
    * Para activarlo: copiá los archivos a public/video/ y completá las rutas
    * (empiezan con "/", p. ej. '/video/estudio.mp4'). No hace falta tocar código.
    */
   video: {
+    /** OCULTO por ahora (2026-12-09): poner true cuando esté el video de presentación. */
+    visible: false,
     /** Archivo principal (mp4 H.264 recomendado). */
     src: '',
     /** Alternativa opcional (webm); vacío si no hay. */
