@@ -1,6 +1,11 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Variables de entorno locales (la plantilla .env.example sí se sube)
+.env
+.env.*
+!.env.example
 .taste-skill/
 .playwright-mcp/
 respaldo-nombre/

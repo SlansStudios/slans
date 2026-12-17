@@ -924,6 +924,67 @@ export const contactSection = {
   cta: 'Hablemos por WhatsApp',
 };
 
+/**
+ * Formulario de contacto por correo (ContactForm.tsx), dentro de la tarjeta
+ * de Contacto. Envía a un servicio de formularios (Formspree o similar)
+ * cuya URL sale de la variable de entorno VITE_CONTACT_ENDPOINT (ver
+ * .env.example). Sin esa variable, arma un correo (mailto:) a contact.email.
+ */
+export const contactForm = {
+  title: 'O escribinos por acá',
+  requiredNote: 'Todos los campos son obligatorios, salvo los marcados como opcionales.',
+  optional: 'opcional',
+  services: ['Página web', 'Tienda Shopify', 'Campañas Meta Ads', 'Branding e identidad', 'Otra consulta'],
+  messageMin: 10,
+  messageMax: 1500,
+  labels: {
+    firstName: 'Nombre',
+    lastName: 'Apellido',
+    email: 'Correo electrónico',
+    phone: 'Teléfono / WhatsApp',
+    service: '¿Qué necesitás?',
+    message: 'Mensaje',
+    /** La casilla se lee así: consentStart + enlace (consentLink) a la política. */
+    consentStart: 'Acepto la',
+    consentLink: 'política de privacidad',
+  },
+  placeholders: {
+    firstName: 'Tu nombre',
+    lastName: 'Tu apellido',
+    email: 'nombre@correo.com',
+    phone: '+54 9 221 000 0000',
+    service: 'Elegí una opción',
+    message: 'Contanos sobre tu negocio y qué te gustaría lograr.',
+  },
+  errors: {
+    firstName: 'Ingresá tu nombre',
+    lastName: 'Ingresá tu apellido',
+    emailEmpty: 'Ingresá tu correo',
+    email: 'Ingresá un correo válido',
+    phone: 'Ingresá un teléfono válido',
+    service: 'Elegí una opción',
+    messageEmpty: 'Escribí tu mensaje',
+    messageShort: 'Contanos un poco más (mínimo 10 caracteres)',
+    consent: 'Necesitamos que aceptes la política de privacidad',
+  },
+  submit: 'Enviar mensaje',
+  sending: 'Enviando…',
+  /** {nombre} se reemplaza por el nombre que escribió la persona. */
+  success: '¡Gracias, {nombre}! Recibimos tu mensaje y te respondemos a la brevedad.',
+  again: 'Enviar otro mensaje',
+  /** Sin servicio configurado: se abrió el programa de correo de la persona. */
+  mailtoTitle: 'Se abrió tu programa de correo',
+  mailtoText: 'Dejamos el mensaje listo para que lo envíes desde ahí. Si no se abrió, escribinos a',
+  mailtoBack: 'Volver al formulario',
+  /** Error de red o del servicio: el texto se arma con enlaces a WhatsApp y al correo. */
+  errorStart: 'No pudimos enviar tu mensaje. Probá de nuevo o escribinos por',
+  errorOr: 'o a',
+  /** Asunto del correo armado (mailto:); {servicio} se reemplaza. */
+  mailtoSubject: 'Consulta desde la web: {servicio}',
+  /** Asunto del aviso que manda Formspree (_subject). */
+  endpointSubject: 'Nuevo mensaje desde la web de Slans',
+};
+
 /* ------------------------------------------------------------------ */
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */

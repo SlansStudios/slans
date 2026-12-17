@@ -86,6 +86,10 @@
   --color-lab-muted: #a8a4bf; /* 7,9:1 / 7,6:1 */
   --color-lab-accent: #9b87e8; /* 6,4:1 / 6,1:1 */
 
+  /* Errores de formulario (ContactForm.tsx): siempre con ícono y texto,
+     nunca solo color. 8,4:1 sobre surface #1b1b22. */
+  --color-danger: #ff9aa8;
+
   /* --- Tipografía -------------------------------------------------
      ÚNICO lugar donde se eligen las familias (src/main.tsx las carga).
      sans: Manrope variable — titular del Inicio, textos, botones,
@@ -605,6 +609,323 @@ html[data-fx='alto'] {
   .contact-dialog {
     max-height: calc(100dvh - 2.5rem);
     overscroll-behavior: contain;
+  }
+
+  /* --- Contacto: columnas y formulario (Contact.tsx, ContactForm.tsx)
+     Celular y tablet: una columna (texto, WhatsApp, formulario, otros
+     canales). Desde 900 px: dos columnas; el contenido de siempre a la
+     izquierda y el formulario a la derecha, encima de la órbita. Los
+     campos usan los tonos del Lab (--color-lab-*): fondo #14141c (#181822
+     al pasar el mouse o con foco), texto #f2efff y foco violeta #9b87e8. */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'wa' 'form' 'channels';
+  }
+  .contact-layout__intro {
+    grid-area: intro;
+    max-width: 48rem;
+  }
+  .contact-layout__wa {
+    grid-area: wa;
+    margin-top: 3rem;
+  }
+  .contact-layout__form {
+    grid-area: form;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .contact-layout__channels {
+    grid-area: channels;
+    margin-top: 3rem;
+  }
+  @media (min-width: 56.25rem) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      /* La última fila se lleva el alto que sobra: la columna izquierda queda
+         compacta arriba aunque el formulario sea más alto. */
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'intro form'
+        'wa form'
+        'channels form';
+      column-gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .contact-layout__channels {
+      align-self: start;
+    }
+    .contact-layout__form {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+
+  .contact-form {
+    --field-bg: var(--color-lab-tile);
+    --field-bg-active: var(--color-lab-tile-2);
+    /* Borde 3:1 contra la tarjeta (WCAG 1.4.11); --color-line es solo decorativo */
+    --field-line: color-mix(in srgb, var(--color-lab-muted) 55%, var(--color-lab-tile));
+    --field-ring: color-mix(in srgb, var(--color-lab-accent) 35%, transparent);
+  }
+  .contact-form__form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .contact-form__note {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .contact-form__row {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 30rem) {
+    .contact-form__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .contact-field {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .contact-field__label {
+    color: var(--color-muted);
+  }
+  .contact-field__optional {
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: none;
+  }
+  .contact-field__control {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--field-line);
+    border-radius: var(--btn-radius);
+    background: var(--field-bg);
+    color: var(--color-lab-ink);
+    font: inherit;
+    font-size: 1rem; /* 16 px: iOS no hace zoom al enfocar */
+    line-height: 1.5;
+    transition:
+      border-color var(--btn-duration) ease-out,
+      background-color var(--btn-duration) ease-out,
+      box-shadow var(--btn-duration) ease-out;
+  }
+  .contact-field__control::placeholder {
+    color: var(--color-lab-muted);
+    opacity: 0.6;
+  }
+  @media (hover: hover) {
+    .contact-field__control:hover {
+      background: var(--field-bg-active);
+    }
+  }
+  .contact-field__control:focus {
+    outline: none;
+  }
+  .contact-field__control:focus-visible,
+  .contact-field__control:focus {
+    border-color: var(--color-lab-accent);
+    background: var(--field-bg-active);
+    box-shadow: 0 0 0 3px var(--field-ring);
+  }
+  .contact-field__control[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+  .contact-field__control[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 30%, transparent);
+  }
+  .contact-field__textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+  .contact-field__select {
+    position: relative;
+  }
+  .contact-field__select select {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+  .contact-field__select select[data-empty] {
+    color: color-mix(in srgb, var(--color-lab-muted) 60%, var(--field-bg));
+  }
+  .contact-field__select option {
+    background: var(--color-lab-tile);
+    color: var(--color-lab-ink);
+  }
+  .contact-field__chevron {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: 0 -50%;
+    color: var(--color-lab-muted);
+    pointer-events: none;
+  }
+  .contact-field__foot {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .contact-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-danger);
+  }
+  .contact-field__error-icon {
+    flex-shrink: 0;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    margin-top: 0.0625rem;
+  }
+  .contact-form__count {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .contact-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .contact-check__box {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    accent-color: var(--color-lab-accent);
+    cursor: pointer;
+  }
+  .contact-check__box[aria-invalid='true'] {
+    outline: 2px solid var(--color-danger);
+    outline-offset: 2px;
+  }
+  .contact-check__label {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-lab-ink);
+    cursor: pointer;
+  }
+  .contact-form__link {
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .contact-form__link:hover {
+      color: var(--color-accent-strong);
+    }
+  }
+  /* Trampa anti-spam: fuera de la pantalla (no display:none, que algunos bots detectan) */
+  .contact-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .contact-form__alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-danger) 45%, transparent);
+    border-radius: var(--btn-radius);
+    background: color-mix(in srgb, var(--color-danger) 8%, var(--color-lab-tile));
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-lab-ink);
+  }
+  .contact-form__alert-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    color: var(--color-danger);
+  }
+  /* Botón de envío: el .btn de siempre, en su versión violeta llena
+     (texto oscuro sobre el violeta: 6,2:1). */
+  .contact-form__submit {
+    --btn-n-bg-0: var(--color-lab-accent);
+    --btn-n-bg-1: var(--color-accent);
+    --btn-n-bg-2: var(--color-lab-accent);
+    --btn-n-bd: rgb(255 255 255 / 0.25);
+    --btn-h-bg-0: var(--color-accent-strong);
+    --btn-h-bg-1: var(--color-lab-accent);
+    --btn-h-bg-2: var(--color-accent-strong);
+    --btn-a-bg-0: var(--color-accent);
+    --btn-a-bg-1: color-mix(in srgb, var(--color-accent) 85%, black);
+    --btn-a-bg-2: var(--color-accent);
+    --btn-ink: var(--color-bg);
+    --btn-arrow: var(--color-bg);
+    --btn-fallback-bd: rgb(255 255 255 / 0.25);
+  }
+  .contact-form__submit[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.75;
+  }
+  .contact-form__spinner {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.625rem;
+    border: 2px solid color-mix(in srgb, var(--color-bg) 30%, transparent);
+    border-top-color: var(--color-bg);
+    border-radius: 9999px;
+    animation: contact-spin 0.8s linear infinite;
+  }
+  @keyframes contact-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form__spinner {
+      animation: none;
+    }
+    .contact-field__control {
+      transition: none;
+    }
+  }
+  /* Éxito / correo abierto: ocupa el lugar del formulario */
+  .contact-form__result {
+    margin-top: 1rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-lab-accent) 40%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-lab-accent) 7%, var(--color-lab-tile));
+    color: var(--color-lab-ink);
+  }
+  .contact-form__result:focus-visible {
+    outline-offset: 4px;
+  }
+  .contact-form__result-title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   /* --- Proyectos (Projects.tsx) -------------------------------------
@@ -1683,6 +2004,14 @@ html[data-fx='alto'] {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
+}
+
+/* Con el formulario a la derecha (≥ 900 px), la órbita queda de fondo,
+   más tenue, para no competir con los campos. */
+@media (min-width: 56.25rem) {
+  .contact-orbit {
+    opacity: 0.4;
+  }
 }
 
 /* Header: la capa translúcida aparece con opacidad (no se anima el blur).

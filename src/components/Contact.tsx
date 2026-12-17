@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react';
 import { contact, contactSection, hero } from '../config/site';
 import { useMotion } from '../lib/motion';
 import { revealStep } from '../lib/style';
+import ContactForm from './ContactForm';
 import ContactOrbit from './ContactOrbit';
 import CopyEmail from './ui/CopyEmail';
 import InstagramSpot from './ui/InstagramSpot';
@@ -30,23 +31,32 @@ export default function Contact() {
           {/* Órbita decorativa, detrás del texto y fuera de su recorrido (ver ContactOrbit) */}
           <ContactOrbit />
 
-          <div className="max-w-3xl">
-            <h2 id="contacto-title" data-reveal className="max-w-[16ch] text-h2">
-              {contactSection.title}
-            </h2>
-            <p data-reveal style={revealStep(1)} className="mt-6 max-w-[38rem] text-lead text-muted">
-              {contactSection.text}
-            </p>
+          {/* Celular y tablet: una columna (texto, WhatsApp, formulario, otros
+              canales). Desde 900 px: el contenido de siempre a la izquierda y el
+              formulario a la derecha (.contact-layout en index.css). */}
+          <div className="contact-layout">
+            <div className="contact-layout__intro">
+              <h2 id="contacto-title" data-reveal className="max-w-[16ch] text-h2">
+                {contactSection.title}
+              </h2>
+              <p data-reveal style={revealStep(1)} className="mt-6 max-w-[38rem] text-lead text-muted">
+                {contactSection.text}
+              </p>
+            </div>
 
-            <div data-reveal style={revealStep(2)} className="mt-12">
+            <div data-reveal style={revealStep(2)} className="contact-layout__wa">
               <WhatsAppButton className="w-full sm:w-auto">
                 {contactSection.cta}
               </WhatsAppButton>
               <PrivacyNote className="mt-5" />
             </div>
 
+            <div data-reveal style={revealStep(3)} className="contact-layout__form">
+              <ContactForm />
+            </div>
+
             {/* Otros canales: correo copiable, Instagram (solo con URL) y ubicación */}
-            <dl data-reveal style={revealStep(3)} className="mt-12 grid gap-y-3 border-t border-line pt-8">
+            <dl data-reveal style={revealStep(4)} className="contact-layout__channels grid gap-y-3 border-t border-line pt-8">
               <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
                 <dt className="eyebrow text-muted">{contact.labels.email}</dt>
                 <dd>
