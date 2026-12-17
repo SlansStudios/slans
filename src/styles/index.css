@@ -883,7 +883,11 @@ html[data-fx='alto'] {
   }
   .case-dialog__scroll {
     position: relative;
-    flex: 1;
+    /* Base auto, no 0 (flex: 1): el <dialog> no tiene alto fijo, solo
+       max-height, y Safari/WebKit (todo navegador de iPhone) resuelve una
+       base 0 a alto cero: la ventana quedaba como una línea. Con auto mide
+       su contenido y encoge hasta el max-height, donde scrollea. */
+    flex: 1 1 auto;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
