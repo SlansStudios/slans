@@ -226,7 +226,7 @@ export const privacy = {
   /** Ruta de la página. */
   path: asset('/privacidad/'),
   /** Fecha de la última actualización (AAAA-MM-DD). Cambiala cuando edites la política. */
-  lastUpdated: '2026-12-03',
+  lastUpdated: '2026-12-17',
   footerLabel: 'Privacidad',
   /** Línea discreta junto al contacto por WhatsApp (con número configurado). */
   whatsappNote: 'Al continuar se abre WhatsApp. Más información en nuestra',

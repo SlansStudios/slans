@@ -5,10 +5,11 @@ import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
  * Política de privacidad de la marca (brand.name).
- * Refleja lo que el sitio hace realmente (auditado): sin formularios, sin
- * cookies, sin analítica ni recursos de terceros, sin almacenamiento local
- * (solo el dato temporal splash-visto en sessionStorage, para la bienvenida);
- * contacto solo por WhatsApp.
+ * Refleja lo que el sitio hace realmente (auditado): sin cookies, sin
+ * analítica ni recursos de terceros, sin almacenamiento local (solo el dato
+ * temporal splash-visto en sessionStorage, para la bienvenida). Contacto por
+ * WhatsApp, por correo y por el formulario de Contacto (ContactForm.tsx),
+ * que envía a Formspree solo al tocar "Enviar mensaje".
  * Los datos del titular salen de `legal` (src/config/site.ts) y se omiten
  * mientras estén vacíos.
  */
@@ -87,17 +88,22 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Este sitio no tiene formularios, registro de usuarios, pagos ni suscripciones: para navegarlo no te pedimos
-          ningún dato.
+          Para navegar este sitio no te pedimos ningún dato: no tiene registro de usuarios, pagos ni suscripciones.
         </p>
         <p>
-          Los únicos datos personales que recibimos son los que vos decidís enviarnos por WhatsApp cuando hacés una
-          consulta:
+          Los únicos datos personales que recibimos son los que vos decidís enviarnos cuando nos hacés una consulta, por
+          alguno de estos canales:
         </p>
         <ul>
-          <li>tu nombre, tal como figura en tu cuenta de WhatsApp o como nos lo indiques;</li>
-          <li>tu número de teléfono;</li>
-          <li>el contenido de tu consulta, incluidos los archivos que quieras compartir.</li>
+          <li>
+            por el formulario de contacto: tu nombre y apellido, tu correo electrónico, tu teléfono (si lo completás),
+            el servicio que te interesa y tu mensaje;
+          </li>
+          <li>
+            por WhatsApp: tu nombre, tal como figura en tu cuenta o como nos lo indiques, tu número de teléfono y el
+            contenido de tu consulta, incluidos los archivos que quieras compartir;
+          </li>
+          <li>por correo electrónico: tu dirección de correo y lo que nos escribas.</li>
         </ul>
         <p>
           Además, como ocurre con cualquier sitio web, el servicio de alojamiento
@@ -145,13 +151,37 @@ const sections: PolicySection[] = [
     ),
   },
   {
+    id: 'formulario',
+    title: 'Formulario de contacto',
+    body: (
+      <>
+        <p>
+          Para enviar el formulario tenés que aceptar esta política. Los datos que completás se envían a Formspree, un
+          servicio de un tercero que recibe el formulario y nos lo reenvía por correo electrónico. No los usamos para
+          nada distinto de lo que se explica en esta política.
+        </p>
+        <p>
+          Formspree tiene sus servidores en Estados Unidos, así que al enviar el formulario tus datos se transfieren a
+          ese país. Al marcar la casilla y enviarlo, aceptás esa transferencia. Formspree trata los datos según sus
+          propios términos y su propia política de privacidad, que te recomendamos revisar.
+        </p>
+        <p>
+          Tu navegador se conecta con Formspree solo cuando tocás «Enviar mensaje»; mientras navegás el sitio, no. Si en
+          algún momento el formulario no puede enviarse por esa vía, se abre tu propio programa de correo con el mensaje
+          listo, y en ese caso nada pasa por Formspree.
+        </p>
+      </>
+    ),
+  },
+  {
     id: 'cookies',
     title: 'Cookies y almacenamiento local',
     body: (
       <>
         <p>
           Este sitio no usa cookies, ni herramientas de analítica, ni píxeles de seguimiento, ni contenido de terceros
-          como mapas o videos incrustados. Las tipografías se sirven desde el propio sitio.
+          como mapas o videos incrustados. Las tipografías se sirven desde el propio sitio. La única conexión con un
+          servicio externo es la del formulario de contacto, y solo en el momento en que lo enviás.
         </p>
         <p>
           Tampoco guarda información en el almacenamiento local de tu navegador (<Mono>localStorage</Mono>).
@@ -169,10 +199,10 @@ const sections: PolicySection[] = [
     title: 'Cuánto tiempo los conservamos',
     body: (
       <p>
-        Conservamos las conversaciones el tiempo necesario para atender tu consulta y, si contratás un servicio, durante
-        el proyecto. Si nos pedís que las borremos, lo hacemos, salvo que una obligación legal nos exija conservar cierta
-        información (por ejemplo, la vinculada a la facturación). Tené en cuenta que WhatsApp conserva su propia copia de
-        los mensajes según sus políticas.
+        Conservamos las conversaciones y los mensajes que nos enviás el tiempo necesario para atender tu consulta y, si
+        contratás un servicio, durante el proyecto. Si nos pedís que los borremos, lo hacemos, salvo que una obligación
+        legal nos exija conservar cierta información (por ejemplo, la vinculada a la facturación). Tené en cuenta que
+        WhatsApp y Formspree conservan su propia copia de los mensajes según sus políticas.
       </p>
     ),
   },
@@ -219,8 +249,8 @@ const sections: PolicySection[] = [
     title: 'Seguridad',
     body: (
       <p>
-        Tomamos medidas razonables para proteger los datos que nos compartís: el acceso a las conversaciones y a la
-        información de los proyectos queda limitado a la persona a cargo de <span translate="no">{brand.name}</span>.
+        Tomamos medidas razonables para proteger los datos que nos compartís: el acceso a las conversaciones, a los
+        mensajes y a la información de los proyectos queda limitado a la persona a cargo de <span translate="no">{brand.name}</span>.
         Ningún sistema es completamente infalible; si detectamos un problema que afecte tus datos, te lo vamos a informar.
       </p>
     ),
