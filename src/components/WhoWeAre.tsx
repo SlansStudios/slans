@@ -6,13 +6,13 @@ import { Button } from './ui/Button';
 import Section from './ui/Section';
 
 /**
- * Quiénes somos: primera sección del sitio (#/sitio), así que su título es
+ * Quiénes somos: primera sección del sitio (/sitio), así que su título es
  * el <h1> de la vista y recibe el foco al llegar desde el Inicio.
  * Texto y botón a la izquierda, video 16:9 a la derecha; en celular, el
  * video debajo. Con el video oculto (whoSection.video.visible) y sin foto,
  * la columna derecha no se dibuja.
  * El botón "Ver nuestros trabajos" lleva con scroll suave a la sección
- * Proyectos (#/sitio/proyectos); si no hay proyectos cargados, no aparece.
+ * Proyectos (/sitio/proyectos); si no hay proyectos cargados, no aparece.
  */
 export default function WhoWeAre() {
   const hasPhoto = Boolean(founderPhoto);

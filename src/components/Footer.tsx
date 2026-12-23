@@ -9,12 +9,7 @@ const linkClass =
   // 44 px de alto en táctiles (hasta 1024 px); en escritorio basta con 36 px.
   'inline-flex min-h-11 min-w-11 items-center text-muted transition-colors duration-200 hover:text-ink lg:min-h-9';
 
-interface FooterProps {
-  /** Prefijo de los enlaces: '' en la página principal; en otras páginas, la carpeta de la página (BASE). */
-  base?: string;
-}
-
-export default function Footer({ base = '' }: FooterProps) {
+export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -22,7 +17,7 @@ export default function Footer({ base = '' }: FooterProps) {
       <div className="container-site">
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
           <div className="sm:col-span-2 lg:col-span-4">
-            <a href={`${base}${inicioHref}`} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
+            <a href={inicioHref} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
               <Logo variant="horizontal" height={80} mobileVariant="vertical" mobileHeight={160} />
             </a>
             <p className="mt-4 font-display text-[1.25rem] font-bold tracking-[-0.015em]">{brand.slogan}</p>
@@ -35,7 +30,7 @@ export default function Footer({ base = '' }: FooterProps) {
             <ul className="mt-4">
               {nav.map((item) => (
                 <li key={item.target}>
-                  <a href={`${base}${sitioHref(item.target)}`} className={linkClass}>
+                  <a href={sitioHref(item.target)} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -48,7 +43,7 @@ export default function Footer({ base = '' }: FooterProps) {
             <ul className="mt-4">
               {services.map((service) => (
                 <li key={service.id}>
-                  <a href={`${base}${sitioHref(`servicio-${service.id}`)}`} className={linkClass}>
+                  <a href={sitioHref(`servicio-${service.id}`)} className={linkClass}>
                     {service.title}
                   </a>
                 </li>

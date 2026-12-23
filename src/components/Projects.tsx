@@ -63,7 +63,7 @@ function keepInPlace(el: HTMLElement) {
 }
 
 /**
- * Proyectos (#/sitio/proyectos): sección propia, entre Quiénes somos y
+ * Proyectos (/sitio/proyectos): sección propia, entre Quiénes somos y
  * Servicios. Listado editorial separado por líneas finas, en forma de
  * acordeón: todos arrancan cerrados y solo puede haber uno abierto a la
  * vez. Cada proyecto es un botón (aria-expanded / aria-controls): funciona

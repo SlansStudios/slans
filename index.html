@@ -71,7 +71,8 @@
           d.setAttribute('data-fx', niveles[n]);
           var forzar = /[?&]splash=1(&|$)/.test(location.search);
           var h = location.hash;
-          var inicio = h === '' || h === '#' || h === '#/' || h === '#inicio';
+          var ruta = location.pathname.replace(/index\.html$/, '');
+          var inicio = ruta === '%BASE%' && (h === '' || h === '#' || h === '#/' || h === '#inicio');
           var visto = false;
           if (c.enabled && c.frecuencia === 'sesion') {
             // Dato temporal (se borra al cerrar la pestaña): solo para no repetir la bienvenida.

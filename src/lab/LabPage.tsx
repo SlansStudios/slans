@@ -7,7 +7,7 @@ import { useFocusHeading, type ViewProps } from './shared';
 import './lab.css';
 
 /**
- * Slans Lab (#/lab): bocetos de diseño. Cada tarjeta lleva al boceto en la
+ * Slans Lab (/lab): bocetos de diseño. Cada tarjeta lleva al boceto en la
  * misma pestaña (LabSketches), así Atrás vuelve acá.
  * Textos e imágenes: `lab` en src/config/site.ts.
  */

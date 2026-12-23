@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <Footer base={BASE} />
+      <Footer />
     </>
   );
 }

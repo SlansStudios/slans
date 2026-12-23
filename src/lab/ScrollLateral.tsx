@@ -8,7 +8,7 @@ import '@fontsource-variable/inter/wght.css';
 import './scroll.css';
 
 /**
- * Boceto: portfolio de scroll lateral (#/lab/scroll-lateral).
+ * Boceto: portfolio de scroll lateral (/lab/scroll-lateral).
  *
  * - Primera pantalla: una tira horizontal de paneles de alto completo, sin
  *   encabezado. La rueda del mouse (vertical) mueve la tira hacia el costado

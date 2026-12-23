@@ -11,7 +11,7 @@ import WhatsAppButton from './ui/WhatsAppButton';
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const navIds = nav.map((item) => item.target);
 
-/** Header del sitio (#/sitio). En el Inicio no hay header: el banner va solo. */
+/** Header del sitio (/sitio). En el Inicio no hay header: el banner va solo. */
 export default function Header({ className = '' }: { className?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -80,7 +80,7 @@ export default function Header({ className = '' }: { className?: string }) {
           className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1"
           onClick={() => menuOpen && closeMenu(false)}
         >
-          {/* Escritorio: firma + STUDIO; celular: solo la firma. Lleva al Inicio (#/). */}
+          {/* Escritorio: firma + STUDIO; celular: solo la firma. Lleva al Inicio (/). */}
           <Logo variant="horizontal" height={44} mobileVariant="symbol" mobileHeight={40} />
         </a>
 

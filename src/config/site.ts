@@ -114,11 +114,11 @@ interface ProjectBase {
 }
 
 /**
- * Proyecto con página propia dentro del sitio (Slans Lab → #/lab): en
+ * Proyecto con página propia dentro del sitio (Slans Lab → /lab): en
  * Proyectos, su botón abre la ventana del Lab (LabModal) en lugar de un caso de estudio.
  */
 export interface RouteProject extends ProjectBase {
-  /** Ruta interna, p. ej. '#/lab'. */
+  /** Ruta interna, p. ej. asset('/lab'). */
   route: string;
   /** Texto del botón, p. ej. 'Entrar al Lab'. */
   routeLabel: string;
@@ -294,7 +294,7 @@ export type SplashEtapa =
   | { tipo: 'inicio'; ms: number; entrada: 'izquierda' | 'abajo' };
 
 /**
- * Pantalla de bienvenida al entrar por el Inicio (#/). La firma es UNA sola
+ * Pantalla de bienvenida al entrar por el Inicio (/). La firma es UNA sola
  * en toda la secuencia: la firma 3D del hero (HeroSignature), que durante la
  * bienvenida se dibuja encima del violeta; solo cambian la opacidad de su
  * relleno sólido, la de sus contornos y su posición/escala (transform).
@@ -303,7 +303,7 @@ export type SplashEtapa =
  *   se vio en la pestaña.
  * - Se saltea con cualquier tecla (Escape, Enter…), clic o toque.
  * - Para verla de nuevo mientras se trabaja: agregar ?splash=1 a la URL
- *   (por ejemplo http://localhost:5173/?splash=1#/).
+ *   (por ejemplo http://localhost:5173/?splash=1).
  * El fondo violeta y los textos están en index.html (se ven desde el primer
  * pintado; vite.config.ts copia estos valores); la lógica, en
  * src/lib/splash.ts.
@@ -423,10 +423,10 @@ export const seo = {
 };
 
 /**
- * Las dos vistas de la página (ruteo por hash, ver src/lib/route.ts):
- * - Inicio (#/): solo el banner.
- * - Sitio (#/sitio): Quiénes somos, Proyectos, Servicios, Proceso, Preguntas y Contacto.
- *   Cada sección tiene su enlace directo: #/sitio/proyectos, #/sitio/contacto…
+ * Las dos vistas de la página (ver src/lib/route.ts):
+ * - Inicio (/): solo el banner.
+ * - Sitio (/sitio): Quiénes somos, Proyectos, Servicios, Proceso, Preguntas y Contacto.
+ *   Cada sección tiene su enlace directo: /sitio/proyectos, /sitio/contacto…
  * title: lo que muestra la pestaña del navegador en cada vista.
  */
 export const views = {
@@ -475,7 +475,7 @@ export const hero = {
   signatureLabel: `Firma de ${brand.name}`,
   /** SIN USO: el banner quedó solo con "Conocé Slans". Si vuelve, abría WhatsApp con contact.defaultMessage. */
   primaryCta: 'Hablemos por WhatsApp',
-  /** Botón del Inicio: lleva al resto del sitio (#/sitio), que empieza en Quiénes somos. */
+  /** Botón del Inicio: lleva al resto del sitio (/sitio), que empieza en Quiénes somos. */
   secondaryCta: 'Conocé Slans',
   /** Botón de pausa de la firma (oculto hasta recibir el foco; Escape también pausa). */
   pauseLabel: 'Pausar animación',
@@ -620,7 +620,7 @@ export const whoSection = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Proyectos (sección #/sitio/proyectos y su caso de estudio)          */
+/* Proyectos (sección /sitio/proyectos y su caso de estudio)          */
 /* ------------------------------------------------------------------ */
 
 export const projectsSection = {
@@ -800,13 +800,13 @@ export const projects: Project[] = [
       'Página del Lab',
       'Boceto: portfolio de estilos',
     ]),
-    route: '#/lab',
+    route: asset('/lab'),
     routeLabel: 'Entrar al Lab',
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Slans Lab (#/lab): bocetos de diseño                                */
+/* Slans Lab (/lab): bocetos de diseño                                */
 /* ------------------------------------------------------------------ */
 
 /**
@@ -827,7 +827,7 @@ export const lab = {
       title: 'Portfolio de estilos',
       description:
         'Una tira horizontal de pantallas que se recorre con la rueda del mouse. Cada pantalla se anima recién cuando pasás por encima.',
-      route: '#/lab/scroll-lateral',
+      route: asset('/lab/scroll-lateral'),
       /** Captura (las genera `npm run trabajos`): 800 × 500 y la grande, 1280 × 800. */
       image: asset('/trabajos/slans-lab-2.webp'),
       imageLarge: asset('/trabajos/grande/slans-lab-2.webp'),

@@ -4,7 +4,7 @@ import './lab.css';
 
 /**
  * Tarjetas de los bocetos del Lab. Cada una es un enlace a la ruta del boceto
- * (#/lab/...) en la MISMA pestaña: así Atrás vuelve al Lab (o a Proyectos).
+ * (/lab/...) en la MISMA pestaña: así Atrás vuelve al Lab (o a Proyectos).
  * Las usan la página del Lab (LabPage) y la ventana del Lab en Proyectos
  * (LabModal); este archivo se descarga aparte, con lab.css.
  */

@@ -20,7 +20,7 @@ const ScrollLateral = lazy(() => import('./lab/ScrollLateral'));
 // TEMPORAL: vista de desarrollo de la pieza 6; en producción la ruta no existe y no se empaqueta.
 const FirmaDeLuz = import.meta.env.DEV ? lazy(() => import('./lab/FirmaDeLuz')) : null;
 
-/** El salto al contenido no cambia el hash (lo usa el ruteo): enfoca el <main> visible. */
+/** El salto al contenido no cambia la dirección (la usa el ruteo): enfoca el <main> visible. */
 function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   const main = document.getElementById('contenido');
@@ -31,10 +31,10 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
 
 /**
  * Vistas (ver src/lib/route.ts):
- * - Inicio (#/): solo el banner, ocupa el primer pantallazo.
- * - Sitio (#/sitio): header, secciones y footer. Quiénes somos va primero,
+ * - Inicio (/): solo el banner, ocupa el primer pantallazo.
+ * - Sitio (/sitio): header, secciones y footer. Quiénes somos va primero,
  *   y después Proyectos, Servicios, Proceso, Preguntas y Contacto.
- * - Lab (#/lab) y sus bocetos (#/lab/scroll-lateral): páginas
+ * - Lab (/lab) y sus bocetos (/lab/scroll-lateral): páginas
  *   propias, sin el header ni el footer del sitio.
  * Al pasar de una a otra, la nueva entra con un fundido y un leve
  * desplazamiento (opacity + translate; nada con "reducir movimiento").

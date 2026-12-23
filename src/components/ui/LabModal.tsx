@@ -45,7 +45,7 @@ export default function LabModal({ open, onClose, returnFocusRef }: Props) {
       // Al elegir un boceto, la ventana se cierra antes de cambiar de página (así
       // devuelve el scroll del sitio y no lo arrastra a la página del boceto).
       onClickCapture={(event) => {
-        if ((event.target as Element).closest('a[href^="#/"]')) onClose();
+        if ((event.target as Element).closest('a[href]')) onClose();
       }}
       onPointerDown={(event) => (pressedOnBackdrop.current = event.target === event.currentTarget)}
       onClick={(event) => {

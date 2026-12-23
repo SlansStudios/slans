@@ -75,7 +75,7 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Slans Lab (#/lab y sus bocetos, src/lab/): la paleta de Slans en su
+  /* Slans Lab (/lab y sus bocetos, src/lab/): la paleta de Slans en su
      versión del Lab. Contrastes sobre lab-bg #0f0f14 / lab-tile #14141c. */
   --color-lab-bg: #0f0f14;
   --color-lab-tile: #14141c;
@@ -175,7 +175,7 @@ html[data-fx='bajo'] .header-backdrop {
   background-color: rgb(16 16 20 / 0.96);
 }
 
-/* Secciones debajo del primer pantallazo de #/sitio: el navegador no las
+/* Secciones debajo del primer pantallazo de /sitio: el navegador no las
    dibuja ni las acomoda hasta que se acercan a la pantalla (content-visibility).
    auto en contain-intrinsic-size: recuerda el alto real una vez dibujadas.
    Ninguna tiene resplandores que se salgan de su caja (la contención de
@@ -1974,7 +1974,7 @@ html[data-fx='alto'] {
 }
 
 /* Header: la capa translúcida aparece con opacidad (no se anima el blur).
-   Solo existe en la vista Sitio (#/sitio); en el Inicio no hay header. */
+   Solo existe en la vista Sitio (/sitio); en el Inicio no hay header. */
 
 /* ==================================================================
    Cambio de vista Inicio ⇄ Sitio (App.tsx, src/lib/route.ts)

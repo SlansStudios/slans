@@ -1,19 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { views } from '../config/site';
+import { BASE, views } from '../config/site';
 
 /**
- * Ruteo por hash, sin librerías. Vistas:
- * - Inicio  →  #/          (solo el banner)
- * - Sitio   →  #/sitio     (Quiénes somos, Proyectos, Servicios, Proceso, Preguntas, Contacto)
- *              #/sitio/<id> lleva directo a una sección (o a cualquier id de la vista),
- *              p. ej. #/sitio/proyectos.
- * - Lab     →  #/lab                  (bocetos de diseño, src/lab/LabPage.tsx)
- *              #/lab/scroll-lateral   (boceto: portfolio de scroll lateral)
+ * Ruteo con rutas limpias (History API), sin librerías. Vistas:
+ * - Inicio  →  /          (solo el banner)
+ * - Sitio   →  /sitio     (Quiénes somos, Proyectos, Servicios, Proceso, Preguntas, Contacto)
+ *              /sitio/<id> lleva directo a una sección (o a cualquier id de la vista),
+ *              p. ej. /sitio/proyectos.
+ * - Lab     →  /lab                  (bocetos de diseño, src/lab/LabPage.tsx)
+ *              /lab/scroll-lateral   (boceto: portfolio de scroll lateral)
  *   Se cargan aparte (React.lazy en App.tsx): no pesan en el sitio.
+ * La Política (/privacidad/) es otra página, fuera de este ruteo.
  *
- * Como cada cambio es una entrada del historial, funcionan Atrás/Adelante,
- * los enlaces directos y la recarga. Los enlaces viejos (#servicios,
- * /#contacto, #inicio) se reescriben solos a la ruta nueva.
+ * Los enlaces son <a href> comunes: un clic normal cambia de vista con
+ * history.pushState; con Ctrl, rueda, etc. los abre el navegador. El servidor
+ * tiene que devolver index.html en cualquier ruta (public/_redirects).
+ * Funcionan Atrás/Adelante, los enlaces directos y la recarga. Los enlaces
+ * viejos con hash (/#/sitio, /#contacto, #inicio) y las rutas que no existen
+ * se reescriben solos a la ruta limpia.
  *
  * Accesibilidad al cambiar de vista: cambia el <title>, el foco pasa al
  * encabezado principal de la vista nueva y, al volver con Atrás/Adelante, se
@@ -23,23 +27,16 @@ import { views } from '../config/site';
 
 export type View = 'inicio' | 'sitio' | 'lab' | 'lab-scroll' | 'lab-luz'; // TEMPORAL: 'lab-luz'
 
-export const inicioHref = '#/';
-export const sitioHref = (section?: string) => (section ? `#/sitio/${section}` : '#/sitio');
-export const labHref = '#/lab';
+export const inicioHref = BASE;
+export const sitioHref = (section?: string) => `${BASE}sitio${section ? `/${section}` : ''}`;
+export const labHref = `${BASE}lab`;
 
-/** Rutas de los bocetos del Lab (después de #/lab/). */
+/** Rutas de los bocetos del Lab (después de /lab/). */
 const labSketches: Record<string, View> = {
   'scroll-lateral': 'lab-scroll',
   // TEMPORAL: vista de desarrollo de la pieza 6 (src/lab/FirmaDeLuz.tsx). No existe en producción.
   ...(import.meta.env.DEV ? { 'firma-de-luz': 'lab-luz' as const } : {}),
 };
-
-/**
- * URL completa (carpeta de publicación + hash) para abrir una ruta en una
- * pestaña nueva.
- * Ej.: pageHref('#/lab/scroll-lateral') → '/#/lab/scroll-lateral'.
- */
-export const pageHref = (hash: string) => `${import.meta.env.BASE_URL}${hash}`;
 
 /** Encabezado principal de cada vista (recibe el foco al llegar). */
 const mainHeading: Record<View, string> = {
@@ -71,32 +68,46 @@ export interface Route {
   seq: number;
 }
 
-type Parsed = { view: View; section: string | null };
+/** href: la ruta limpia (con la carpeta de publicación). */
+type Parsed = { view: View; section: string | null; href: string };
 
-function parse(hash: string): Parsed | string {
-  const h = hash.replace(/^#/, '');
-  if (h === '' || h === '/') return { view: 'inicio', section: null };
-  if (h === 'inicio') return inicioHref;
-  const m = /^\/sitio(?:\/([\w-]+))?\/?$/.exec(h);
-  if (m) return { view: 'sitio', section: m[1] ?? null };
-  const lab = /^\/lab(?:\/([\w-]+))?\/?$/.exec(h);
-  if (lab) {
-    if (!lab[1]) return { view: 'lab', section: null };
-    return Object.hasOwn(labSketches, lab[1]) ? { view: labSketches[lab[1]], section: null } : labHref;
+const inicio: Parsed = { view: 'inicio', section: null, href: inicioHref };
+const sitio = (section: string | null): Parsed => ({ view: 'sitio', section, href: sitioHref(section ?? undefined) });
+
+/** Vista de una ruta sin la carpeta de publicación ('sitio/proyectos'), o null si no existe. */
+function parsePath(path: string): Parsed | null {
+  const [page, sub, ...rest] = path.replace(/^\/+|\/+$/g, '').split('/');
+  if (rest.length > 0) return null;
+  if (!sub && (page === '' || page === 'index.html')) return inicio;
+  if (page === 'sitio' && (!sub || /^[\w-]+$/.test(sub))) return sitio(sub ?? null);
+  if (page === 'lab') {
+    if (sub && Object.hasOwn(labSketches, sub)) return { view: labSketches[sub], section: null, href: `${labHref}/${sub}` };
+    return { view: 'lab', section: null, href: labHref };
   }
-  // Enlace viejo a una sección (#servicios): ahora vive en el sitio.
-  if (/^[\w-]+$/.test(h)) return sitioHref(h);
-  return inicioHref;
+  return null;
+}
+
+/** Ruta de una URL sin la carpeta de publicación. */
+const withoutBase = (pathname: string) => (pathname.startsWith(BASE) ? pathname.slice(BASE.length) : '');
+
+function parseLocation(): Parsed {
+  const hash = location.hash.slice(1);
+  // Enlace viejo con hash (/#/sitio/proyectos).
+  if (hash.startsWith('/')) return parsePath(hash) ?? inicio;
+  const parsed = parsePath(withoutBase(location.pathname)) ?? inicio;
+  // Ancla a una sección (/#contacto, /sitio#contacto): vive en el sitio.
+  if (/^[\w-]+$/.test(hash) && (parsed.view === 'inicio' || parsed.view === 'sitio')) {
+    return hash === 'inicio' ? inicio : sitio(hash);
+  }
+  return parsed;
 }
 
 const newKey = () => Math.random().toString(36).slice(2, 10);
 
 function readLocation(seq: number, from?: View): Route {
-  let parsed = parse(location.hash);
-  if (typeof parsed === 'string') {
-    history.replaceState(history.state, '', parsed);
-    parsed = parse(parsed) as Parsed;
-  }
+  const { href, ...parsed } = parseLocation();
+  // Ruta limpia, sin perder los parámetros (?utm_source=…).
+  if (location.pathname + location.hash !== href) history.replaceState(history.state, '', href + location.search);
   const saved = (history.state as { k?: string } | null)?.k;
   const key = saved ?? newKey();
   if (!saved) history.replaceState({ ...(history.state ?? {}), k: key }, '');
@@ -136,9 +147,40 @@ function goToSection(id: string, smooth: boolean, moveFocus: boolean) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     return false;
   }
-  el.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'instant', block: 'start' });
+  const behavior = smooth && !reducedMotion() ? 'smooth' : 'instant';
+  el.scrollIntoView({ behavior, block: 'start' });
+  if (behavior === 'instant') {
+    // Las secciones de arriba toman su alto real recién al dibujarse
+    // (content-visibility) y corren la página: se reubica en los cuadros siguientes.
+    let frames = 10;
+    const settle = () => {
+      if (!el.isConnected) return;
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (--frames > 0) requestAnimationFrame(settle);
+    };
+    requestAnimationFrame(settle);
+  }
   if (moveFocus) focusEl(el.querySelector<HTMLElement>('h1, h2, h3') ?? el);
   return true;
+}
+
+/** Dirección canónica y Open Graph de la vista (la sección no cuenta: es la misma página). */
+function updateMeta(route: Route) {
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) return;
+  const path = withoutBase(route.view === 'sitio' ? sitioHref() : location.pathname);
+  canonical.href = new URL(`/${path}`, canonical.href).href;
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical.href);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', views[route.view].title);
+}
+
+/** Ruta interna a la que lleva un clic, o null si lo resuelve el navegador (otra página, PDF, pestaña nueva, ancla). */
+function internalHref(e: MouseEvent): string | null {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+  const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+  if (a.origin !== location.origin || a.hash || !a.pathname.startsWith(BASE)) return null;
+  return parsePath(withoutBase(a.pathname))?.href ?? null;
 }
 
 export function useViewRouter(): Route {
@@ -158,23 +200,32 @@ export function useViewRouter(): Route {
         focusMemo.set(k, a.id ? { id: a.id } : { href: a.getAttribute('href') ?? undefined });
       }
     };
-    const onHash = () => {
+    // Atrás/Adelante, o un hash escrito a mano en la barra de direcciones.
+    const onPop = () => {
       remember();
       setRoute((r) => readLocation(r.seq + 1, r.view));
     };
-    // El mismo enlace dos veces no cambia el hash: igual tiene que llevar a la sección.
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element | null)?.closest?.('a[href^="#/"]');
-      if (a && a.getAttribute('href') === location.hash) {
-        e.preventDefault();
-        setRoute((r) => ({ ...r, restoring: false, from: r.view, seq: r.seq + 1 }));
-      }
+      const href = internalHref(e);
+      if (!href) return;
+      e.preventDefault();
+      // En otra tarea: primero terminan los onClick de React (cerrar el menú o
+      // una ventana, que devuelve el scroll) y después cambia la vista.
+      window.setTimeout(() => {
+        // El mismo enlace dos veces no suma al historial: igual lleva a la sección.
+        if (href === location.pathname) {
+          setRoute((r) => ({ ...r, restoring: false, from: r.view, seq: r.seq + 1 }));
+          return;
+        }
+        remember();
+        history.pushState(null, '', href);
+        setRoute((r) => readLocation(r.seq + 1, r.view));
+      });
     };
-    window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onPop);
     document.addEventListener('click', onClick);
     return () => {
-      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onPop);
       document.removeEventListener('click', onClick);
     };
   }, []);
@@ -186,6 +237,7 @@ export function useViewRouter(): Route {
     handled.current = route.seq;
     current.current = route;
     document.title = views[route.view].title;
+    updateMeta(route);
 
     // Carga inicial: el foco queda donde lo pone el navegador.
     if (initial) {

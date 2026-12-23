@@ -6,7 +6,7 @@ import { bajarNivel, FPS_MINIMO, sondaFps } from './rendimiento';
  * Pantalla de bienvenida (splash). El fondo violeta, el nombre y el mensaje
  * están en index.html y se ven desde el primer pintado; su script marca
  * <html data-splash="on"> solo si corresponde (primera carga de la sesión
- * por #/, sin "reducir movimiento" ni efectos en "bajo"; ver splash en
+ * por /, sin "reducir movimiento" ni efectos en "bajo"; ver splash en
  * src/config/site.ts). Acá se recorre la lista de etapas (escritorio o
  * celular, según el ancho al empezar).
  *
@@ -390,7 +390,7 @@ export function useSplash(): SplashPhase {
 
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('pointerdown', terminar, true);
-    window.addEventListener('hashchange', terminar);
+    window.addEventListener('popstate', terminar);
     celular.addEventListener('change', terminar);
 
     const p = piezas();
@@ -426,7 +426,7 @@ export function useSplash(): SplashPhase {
       cortar();
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('pointerdown', terminar, true);
-      window.removeEventListener('hashchange', terminar);
+      window.removeEventListener('popstate', terminar);
       celular.removeEventListener('change', terminar);
     };
   }, [phase]);
