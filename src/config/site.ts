@@ -97,6 +97,8 @@ interface ProjectBase {
   name: string;
   /** Etiqueta del listado. */
   type: ProjectType;
+  /** Qué servicio hicimos (opcional): línea chica sobre la descripción del listado. */
+  service?: string;
   /**
    * Logo (opcional): public/trabajos/<id>-logo.webp, recortado al contenido y
    * de 96 px de alto. Decorativo (alt=""): el nombre ya está escrito al lado.
@@ -649,7 +651,7 @@ export const testimonials: Testimonial[] = [
     width: 720,
     height: 1280,
     name: 'Lucas',
-    role: 'Estudiante · Curso universitario',
+    role: 'Estudiante · Curso IDE',
   },
   {
     src: asset('/videos/testimonio-2.mp4'),
@@ -710,6 +712,7 @@ export const projects: Project[] = [
     id: 'tecnoherramientas',
     name: 'Tecnoherramientas',
     type: 'Tienda Shopify',
+    service: 'Plan tienda Shopify + campaña Meta',
     category: 'Ecommerce',
     platform: 'Shopify',
     logo: { src: asset('/trabajos/tecnoherramientas-logo.webp'), width: 111, height: 96 },

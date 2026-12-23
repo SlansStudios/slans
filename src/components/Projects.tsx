@@ -228,6 +228,7 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
             </div>
 
             <div className="proj-body__info">
+              {project.service && <p className="proj-body__service">{project.service}</p>}
               <p className="proj-body__desc">{project.description}</p>
               {project.route !== undefined ? (
                 <Button

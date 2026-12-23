@@ -1090,6 +1090,13 @@ html[data-fx='alto'] {
     align-items: flex-start;
     gap: 1.25rem;
   }
+  .proj-body__service {
+    margin-bottom: -0.75rem; /* pegada a la descripción */
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-accent);
+  }
   .proj-body__desc {
     max-width: 42ch;
     font-size: 0.9375rem;
