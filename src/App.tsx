@@ -1,6 +1,5 @@
 import { lazy, Suspense, type MouseEvent } from 'react';
 import { skipLinkLabel } from './config/site';
-import { ContactProvider } from './context/ContactContext';
 import { useReveal } from './hooks/useReveal';
 import { useInViewClass } from './hooks/useFx';
 import { useMotionEscape } from './lib/motion';
@@ -14,7 +13,6 @@ import Hero from './components/Hero';
 import Process from './components/Process';
 import Projects from './components/Projects';
 import Services from './components/Services';
-import ContactModal from './components/ui/ContactModal';
 
 // Slans Lab y sus bocetos: archivos aparte, se descargan solo al visitarlos.
 const LabPage = lazy(() => import('./lab/LabPage'));
@@ -51,7 +49,7 @@ export default function App() {
   useMotionEscape();
 
   return (
-    <ContactProvider>
+    <>
       <a
         href="#contenido"
         onClick={skipToMain}
@@ -97,8 +95,6 @@ export default function App() {
           </div>
         </>
       )}
-
-      <ContactModal />
-    </ContactProvider>
+    </>
   );
 }

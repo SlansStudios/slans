@@ -12,8 +12,8 @@ Fecha: 22 de noviembre de 2026. Todo el contenido editable sigue en `src/config/
 ## Qué cambió, por bloque
 
 ### Bloque 1. Contacto real
-- WhatsApp `5492996567894` en `contact.whatsappNumber`. Todos los botones son enlaces
-  `https://wa.me/5492996567894?text=…`, con el mensaje codificado.
+- WhatsApp `5492215975348` en `contact.whatsappNumber`. Todos los botones son enlaces
+  `https://wa.me/5492215975348?text=…`, con el mensaje codificado.
 - Mensajes: el general ("Hola, quiero consultar por un proyecto.") y uno por servicio:
   web, tienda online y publicidad en Meta.
 - Contacto:

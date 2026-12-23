@@ -1,7 +1,7 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { contact } from '../../config/site';
 import { whatsappUrl } from '../../lib/whatsapp';
-import { useContact } from '../../context/ContactContext';
+import BrandIcon from './BrandIcon';
 import { Button, type ButtonVariant } from './Button';
 
 interface WhatsAppButtonProps {
@@ -21,9 +21,7 @@ const textClasses =
   'inline-flex min-h-11 items-center gap-2 text-left font-semibold text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent';
 
 /**
- * Contacto por WhatsApp.
- * - Con número configurado: enlace a wa.me en una pestaña nueva.
- * - Sin número: abre el aviso accesible de "contacto próximamente".
+ * Contacto por WhatsApp: enlace a wa.me en una pestaña nueva.
  * En modo botón usa el <Button> único; con asText queda como enlace de texto.
  */
 export default function WhatsAppButton({
@@ -35,37 +33,24 @@ export default function WhatsAppButton({
   className = '',
   onActivate,
 }: WhatsAppButtonProps) {
-  const { openPending } = useContact();
   const url = whatsappUrl(message);
   const newTab = <span className="sr-only"> (abre WhatsApp en una pestaña nueva)</span>;
 
-  const handlePending = (event: MouseEvent<HTMLElement>) => {
-    onActivate?.();
-    openPending(event.currentTarget);
-  };
-
   if (asText) {
-    const classes = `${textClasses} ${className}`.trim();
-    return url ? (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={classes} onClick={onActivate}>
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer" className={`${textClasses} ${className}`.trim()} onClick={onActivate}>
+        <BrandIcon name="whatsapp" className="text-accent" />
         <span>{children}</span>
         {newTab}
       </a>
-    ) : (
-      <button type="button" className={classes} onClick={handlePending} aria-haspopup="dialog">
-        <span>{children}</span>
-      </button>
     );
   }
 
-  return url ? (
+  return (
     <Button href={url} variant={variant} arrow={arrow} className={className} onClick={onActivate}>
+      <BrandIcon name="whatsapp" className="mr-2 -mt-0.5 align-middle" />
       {children}
       {newTab}
-    </Button>
-  ) : (
-    <Button variant={variant} arrow={arrow} className={className} onClick={handlePending} aria-haspopup="dialog">
-      {children}
     </Button>
   );
 }

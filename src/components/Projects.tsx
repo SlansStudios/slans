@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, projectsSection, type CaseProject, type Project } from '../config/site';
 import { revealStep } from '../lib/style';
+import Testimonials from './Testimonials';
 import { Button } from './ui/Button';
 import CaseStudyModal from './ui/CaseStudyModal';
 import LabModal from './ui/LabModal';
@@ -69,6 +70,7 @@ function keepInPlace(el: HTMLElement) {
  * con clic, toque y teclado; el hover solo ilumina, nunca abre ni cierra.
  * "Ver proyecto" abre el caso de estudio (CaseStudyModal); Slans Lab (route)
  * abre la ventana del Lab (LabModal) en lugar de cambiar de página.
+ * Debajo del listado van los testimonios en video (Testimonials.tsx).
  * Todos los datos vienen de `projects` (src/config/site.ts).
  */
 export default function Projects() {
@@ -109,6 +111,8 @@ export default function Projects() {
           />
         ))}
       </ul>
+
+      <Testimonials />
 
       <CaseStudyModal project={caseProject} onClose={() => setCaseProject(null)} returnFocusRef={openerRef} />
       <LabModal open={labOpen} onClose={() => setLabOpen(false)} returnFocusRef={openerRef} />

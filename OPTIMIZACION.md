@@ -247,12 +247,11 @@ perfiles medidos todo visible, 74–75 FPS. El resto de esa corrida (Firefox
 tablets/celulares y WebKit) se cortó porque la computadora se quedó sin
 memoria; esos perfiles pasaron con 15 s de reposo.
 
-## Publicar en GitHub Pages
+## Publicar (Netlify, https://slansstudios.com)
 
-Igual que siempre: commit y push a `main`; la acción de GitHub compila con
-`BASE_PATH=/slans/` y publica. Para probar antes en local:
-`MSYS_NO_PATHCONV=1 BASE_PATH=/slans/ npm run build` y
-`npx vite preview --base /slans/` (en PowerShell: `$env:BASE_PATH='/slans/'`).
+Commit y push a `main`; Netlify compila con `npm run build` y publica `dist`
+(`netlify.toml`). Para probar antes en local: `npm run build` y
+`npx vite preview`.
 Las capturas del banco no se suben (`.gitignore`); se regeneran con los scripts.
 
 ## Cómo repetir las pruebas
@@ -264,8 +263,8 @@ Requisitos: Node 20+, Playwright global (`npm i -g @playwright/cli` y
 `PLAYWRIGHT_PATH`).
 
 ```bash
-# Sitio publicado o local (npm run build && npx vite preview con BASE_PATH=/slans/)
-URL=https://slansstudios.github.io/slans/
+# Sitio publicado o local (npm run build && npx vite preview)
+URL=https://slansstudios.com/
 
 # Fallo de Chrome en Mac (variantes: normal, sin-gpu, sin-composicion-gpu,
 # raster-software, poca-memoria-gpu, muy-poca-memoria-gpu)
@@ -279,6 +278,3 @@ node scripts/banco/banco.mjs $URL optimizacion/chromium.json --navegador=chromiu
 node scripts/banco/banco.mjs $URL optimizacion/firefox.json --navegador=firefox
 node scripts/banco/banco.mjs $URL optimizacion/webkit.json --navegador=webkit
 ```
-
-En Git Bash, para compilar con la base de GitHub Pages:
-`MSYS_NO_PATHCONV=1 BASE_PATH=/slans/ npm run build`.

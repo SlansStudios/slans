@@ -36,8 +36,8 @@ const labSketches: Record<string, View> = {
 
 /**
  * URL completa (carpeta de publicación + hash) para abrir una ruta en una
- * pestaña nueva: funciona en tu compu ('/') y en GitHub Pages ('/slans/').
- * Ej.: pageHref('#/lab/scroll-lateral') → '/slans/#/lab/scroll-lateral'.
+ * pestaña nueva.
+ * Ej.: pageHref('#/lab/scroll-lateral') → '/#/lab/scroll-lateral'.
  */
 export const pageHref = (hash: string) => `${import.meta.env.BASE_URL}${hash}`;
 

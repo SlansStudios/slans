@@ -34,7 +34,7 @@ export interface Service {
   icon: IconName;
   /**
    * PDF del plan (en public/planes/), escrito con asset('/planes/archivo.pdf')
-   * para que funcione en tu compu y en GitHub Pages (/slans/).
+   * para que respete la carpeta de publicación (base en vite.config.ts).
    * Vacío ('') = la tarjeta no muestra "Ver plan" (nunca un enlace roto).
    */
   planPdf: string;
@@ -140,6 +140,16 @@ export interface CaseProject extends ProjectBase {
 
 export type Project = CaseProject | RouteProject;
 
+/** Testimonio en video vertical (9:16). */
+export interface Testimonial {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  name: string;
+  role: string;
+}
+
 /* ------------------------------------------------------------------ */
 /* Marca e identidad                                                   */
 /* ------------------------------------------------------------------ */
@@ -155,8 +165,8 @@ export interface LogoAsset {
 }
 
 /**
- * Carpeta donde está publicada la página ('/' en tu compu, '/slans/' en
- * GitHub Pages). La define Vite (base en vite.config.ts).
+ * Carpeta donde está publicada la página ('/': la raíz del dominio).
+ * La define Vite (base en vite.config.ts).
  */
 export const BASE: string = import.meta.env?.BASE_URL ?? '/';
 
@@ -219,19 +229,17 @@ export const legal = {
   /** Localidad que se muestra en la página y en la política. */
   location: 'La Plata, Argentina',
   /** Proveedor de hosting (p. ej. 'Netlify'). Vacío = texto general sin nombrar a nadie. */
-  hostingProvider: '',
+  hostingProvider: 'Netlify',
 };
 
 export const privacy = {
   /** Ruta de la página. */
   path: asset('/privacidad/'),
   /** Fecha de la última actualización (AAAA-MM-DD). Cambiala cuando edites la política. */
-  lastUpdated: '2026-12-17',
+  lastUpdated: '2026-12-23',
   footerLabel: 'Privacidad',
-  /** Línea discreta junto al contacto por WhatsApp (con número configurado). */
+  /** Línea discreta junto al contacto por WhatsApp. */
   whatsappNote: 'Al continuar se abre WhatsApp. Más información en nuestra',
-  /** Misma línea si el número se vuelve a vaciar (sin prometer nada). */
-  noWhatsappNote: 'Más información sobre tus datos en nuestra',
   whatsappNoteLink: 'política de privacidad',
   /** Mensaje precargado para consultas sobre datos personales. */
   whatsappMessage: 'Hola, quiero hacer una consulta sobre mis datos personales.',
@@ -378,9 +386,9 @@ export const contact = {
   /**
    * Número de WhatsApp en formato internacional, solo dígitos y sin "+".
    * Ejemplo para Argentina: '549XXXXXXXXXX'.
-   * Vacío = los botones abren un aviso de "contacto próximamente".
+   * Lo usan todos los botones y enlaces de WhatsApp de la web.
    */
-  whatsappNumber: '5492996567894',
+  whatsappNumber: '5492215975348',
   /** Mensaje inicial general de WhatsApp. Cada servicio tiene el suyo (services[].whatsappMessage). */
   defaultMessage: 'Hola, quiero consultar por un proyecto.',
   /** Correo de contacto general (se puede copiar con un clic en Contacto). */
@@ -389,7 +397,7 @@ export const contact = {
    * URL del perfil de Instagram. Vacío = la fila de Instagram no se muestra
    * (ni en Contacto ni en el footer). Al cargarla, aparece sola como enlace.
    */
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/slansstudios/',
   location: 'La Plata, Argentina',
   labels: {
     whatsapp: 'WhatsApp',
@@ -399,12 +407,6 @@ export const contact = {
     social: 'Redes',
     instagram: 'Instagram',
     location: 'Ubicación',
-  },
-  /** Aviso que se usa solo si whatsappNumber vuelve a quedar vacío. */
-  pendingDialog: {
-    title: 'El contacto se habilita muy pronto',
-    body: 'Estamos terminando de configurar el canal de WhatsApp. En breve vas a poder escribirnos directamente desde acá.',
-    close: 'Entendido',
   },
 };
 
@@ -592,28 +594,24 @@ export const whoSection = {
    */
 
   /**
-   * Video "así funciona el estudio" (a la derecha del texto, 16:9).
+   * Video de presentación (a la derecha del texto, 16:9).
    * Mientras `src` esté vacío se muestra un marcador "Próximamente".
-   * `visible: false` lo oculta (sin dejar hueco): el texto ocupa el ancho.
-   * Para activarlo: copiá los archivos a public/video/ y completá las rutas
-   * (empiezan con "/", p. ej. '/video/estudio.mp4'). No hace falta tocar código.
+   * `visible: false` lo oculta (sin dejar hueco).
+   * Los archivos van en public/videos/; las rutas empiezan con "/".
    */
   video: {
-    /** OCULTO por ahora (2026-12-09): poner true cuando esté el video de presentación. */
-    visible: false,
-    /** Archivo principal (mp4 H.264 recomendado). */
-    src: '',
-    /** Alternativa opcional (webm); vacío si no hay. */
-    srcWebm: '',
+    visible: true,
+    /** Archivo mp4 (H.264). */
+    src: '/videos/quienes-somos.mp4',
     /** Imagen que se ve antes de reproducir (jpg o webp, 16:9). */
-    poster: '',
-    /** Subtítulos WebVTT opcionales, p. ej. '/video/estudio.es.vtt'. */
+    poster: '/videos/quienes-somos.jpg',
+    /** Subtítulos WebVTT opcionales. Vacío: el video ya los trae incrustados. */
     captions: '',
     captionsLabel: 'Español',
     /** Texto completo del video. Si está vacío, no aparece "Leer transcripción". */
     transcript: '',
     /** Nombre accesible del video y texto del marcador. */
-    title: `Así funciona ${brand.name}`,
+    title: 'Quiénes somos',
     placeholder: `Próximamente: así funciona ${brand.name}`,
     transcriptLabel: 'Leer transcripción',
   },
@@ -637,6 +635,31 @@ export const projectsSection = {
   prevImage: 'Imagen anterior',
   nextImage: 'Imagen siguiente',
 };
+
+/**
+ * Testimonios en video (debajo de los proyectos, dentro de la misma sección).
+ * Vacío = no se muestra el bloque. Mientras `name` o `role` digan
+ * '[COMPLETAR]', ese texto no aparece en la página.
+ */
+export const testimonialsTitle = 'Lo que dicen nuestros clientes';
+export const testimonials: Testimonial[] = [
+  {
+    src: asset('/videos/testimonio-1.mp4'),
+    poster: asset('/videos/testimonio-1.jpg'),
+    width: 720,
+    height: 1280,
+    name: '[COMPLETAR]',
+    role: '[COMPLETAR]',
+  },
+  {
+    src: asset('/videos/testimonio-2.mp4'),
+    poster: asset('/videos/testimonio-2.jpg'),
+    width: 576,
+    height: 1024,
+    name: '[COMPLETAR]',
+    role: '[COMPLETAR]',
+  },
+];
 
 /**
  * Capturas de un proyecto: public/trabajos/<id>.webp (la home) y luego

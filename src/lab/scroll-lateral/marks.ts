@@ -5,7 +5,7 @@ import { loadMark, trimLogo, type SlansMarks } from './motion.mjs';
  * - signature: la firma manuscrita sola, la S. sólida de public/brand/firma-solida.svg
  *   (partículas, fusión y tinta).
  * - symbol: el isotipo actual, public/brand/logo-symbol.webp (vidrio).
- * Las rutas usan la base de despliegue (import.meta.env.BASE_URL: '/' o '/slans/').
+ * Las rutas usan la base de despliegue (import.meta.env.BASE_URL).
  */
 const base = import.meta.env.BASE_URL;
 export const SIGNATURE_URL = `${base}brand/firma-solida.svg`;

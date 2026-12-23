@@ -1,15 +1,13 @@
 import { Play } from 'lucide-react';
 import { asset, whoSection } from '../config/site';
-
-const typeOf = (src: string) => (src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4');
+import VideoPlayer from './ui/VideoPlayer';
 
 /**
- * Video "así funciona el estudio" (Quiénes somos), siempre en 16:9 para
+ * Video de presentación (Quiénes somos), siempre en 16:9 para
  * que no haya saltos de diseño.
  * - Sin archivo (whoSection.video.src vacío): marcador "Próximamente".
- * - Con archivo: controles nativos, sin reproducción automática y
- *   preload="none" (no descarga nada hasta que se aprieta reproducir; solo
- *   el póster, si hay). Subtítulos WebVTT y transcripción opcionales.
+ * - Con archivo: portada y botón de play (VideoPlayer.tsx), sin reproducción
+ *   automática. Subtítulos WebVTT y transcripción opcionales.
  */
 export default function StudioVideo() {
   const v = whoSection.video;
@@ -29,22 +27,17 @@ export default function StudioVideo() {
 
   return (
     <figure>
-      <video
-        className="studio-video"
-        controls
-        playsInline
-        preload="none"
+      <VideoPlayer
+        src={src}
         poster={v.poster.trim() ? asset(v.poster.trim()) : undefined}
-        aria-label={v.title}
-        width={1920}
-        height={1080}
+        title={v.title}
+        width={1280}
+        height={720}
       >
-        {v.srcWebm.trim() && <source src={asset(v.srcWebm.trim())} type="video/webm" />}
-        <source src={src} type={typeOf(src)} />
         {v.captions.trim() && (
           <track kind="captions" src={asset(v.captions.trim())} srcLang="es" label={v.captionsLabel} default />
         )}
-      </video>
+      </VideoPlayer>
 
       {transcript && (
         <details className="studio-video__transcript mt-4">

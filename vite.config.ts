@@ -4,9 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { brand, effects, seo, splash } from './src/config/site.ts';
 
 /**
- * Carpeta donde se publica la página. '/' en tu compu y en un dominio propio;
- * en GitHub Pages ('https://slansstudios.github.io/slans/') el despliegue
- * usa BASE_PATH=/slans/ (ver .github/workflows/deploy.yml).
+ * Carpeta donde se publica la página: '/' (raíz del dominio, en Netlify y en
+ * tu compu). BASE_PATH solo la cambia el despliegue de GitHub Pages
+ * (.github/workflows/deploy.yml) mientras siga activo.
  */
 declare const process: { env: Record<string, string | undefined> };
 const base = process.env.BASE_PATH || '/';

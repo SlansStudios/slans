@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { brand, legal, privacy } from '../config/site';
-import { hasWhatsapp } from '../lib/whatsapp';
 import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
@@ -26,7 +25,6 @@ function Mono({ children }: { children: ReactNode }) {
 
 function ContactChannels() {
   const email = filled(legal.email);
-  const wa = hasWhatsapp();
   const mail = email ? (
     <>
       por correo a{' '}
@@ -35,15 +33,12 @@ function ContactChannels() {
       </a>
     </>
   ) : null;
-  const whatsapp = wa ? (
+  const whatsapp = (
     <WhatsAppButton asText message={privacy.whatsappMessage}>
       por WhatsApp
     </WhatsAppButton>
-  ) : null;
-  if (mail && whatsapp) return <>{mail} o {whatsapp}</>;
-  if (mail) return mail;
-  if (whatsapp) return whatsapp;
-  return <>a través de los canales de contacto de este sitio</>;
+  );
+  return mail ? <>{mail} o {whatsapp}</> : whatsapp;
 }
 
 interface PolicySection {

@@ -1,10 +1,8 @@
 import { ArrowLeft } from 'lucide-react';
 import { BASE, skipLinkLabel } from './config/site';
-import { ContactProvider } from './context/ContactContext';
 import Footer from './components/Footer';
 import Logo from './components/Logo';
 import PrivacyPolicy from './components/PrivacyPolicy';
-import ContactModal from './components/ui/ContactModal';
 
 /**
  * Página /privacidad/: misma estética que la landing, sin efectos de
@@ -12,7 +10,7 @@ import ContactModal from './components/ui/ContactModal';
  */
 export default function PrivacyPage() {
   return (
-    <ContactProvider>
+    <>
       <a
         href="#contenido"
         className="sr-only-focusable fixed top-3 left-3 z-[100] inline-flex min-h-11 items-center rounded-md bg-accent px-5 font-bold text-bg"
@@ -46,7 +44,6 @@ export default function PrivacyPage() {
       </main>
 
       <Footer base={BASE} />
-      <ContactModal />
-    </ContactProvider>
+    </>
   );
 }
