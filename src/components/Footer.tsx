@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { brand, contact, footer, nav, privacy, services } from '../config/site';
+import { REOPEN_EVENT } from '../lib/consent';
 import { inicioHref, sitioHref } from '../lib/route';
 import Logo from './Logo';
 import InstagramSpot from './ui/InstagramSpot';
@@ -85,6 +86,13 @@ export default function Footer() {
             <a href={privacy.path} className={`${linkClass} lg:min-h-9`}>
               {privacy.footerLabel}
             </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(REOPEN_EVENT))}
+              className={`${linkClass} lg:min-h-9`}
+            >
+              Preferencias de cookies
+            </button>
             <p>{brand.footerLine}</p>
           </div>
         </div>

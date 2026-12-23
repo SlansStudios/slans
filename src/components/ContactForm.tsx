@@ -16,6 +16,7 @@ import {
 } from '../lib/contactForm';
 import { whatsappUrl } from '../lib/whatsapp';
 import { Button } from './ui/Button';
+import { track } from '../lib/consent';
 
 type Status = 'idle' | 'sending' | 'success' | 'mailto' | 'error' | 'rejected';
 
@@ -120,6 +121,7 @@ export default function ContactForm() {
       if (result.ok) {
         setValues(emptyValues);
         touched.current.clear();
+        track('Lead');
         showResult('success');
         return;
       }

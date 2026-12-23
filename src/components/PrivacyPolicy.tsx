@@ -4,9 +4,9 @@ import WhatsAppButton from './ui/WhatsAppButton';
 
 /**
  * Política de privacidad de la marca (brand.name).
- * Refleja lo que el sitio hace realmente (auditado): sin cookies, sin
- * analítica ni recursos de terceros, sin almacenamiento local (solo el dato
- * temporal splash-visto en sessionStorage, para la bienvenida). Contacto por
+ * Refleja lo que el sitio hace realmente: el Meta Pixel solo se carga si la
+ * persona acepta el aviso de cookies (CookieConsent.tsx; la elección queda en
+ * localStorage) y el dato temporal splash-visto en sessionStorage (bienvenida). Contacto por
  * WhatsApp, por correo y por el formulario de Contacto (ContactForm.tsx),
  * que envía a Formspree solo al tocar "Enviar mensaje".
  * Los datos del titular salen de `legal` (src/config/site.ts) y se omiten
@@ -170,21 +170,26 @@ const sections: PolicySection[] = [
   },
   {
     id: 'cookies',
-    title: 'Cookies y almacenamiento local',
+    title: 'Cookies, medición y almacenamiento local',
     body: (
       <>
         <p>
-          Este sitio no usa cookies, ni herramientas de analítica, ni píxeles de seguimiento, ni contenido de terceros
-          como mapas o videos incrustados. Las tipografías se sirven desde el propio sitio. La única conexión con un
-          servicio externo es la del formulario de contacto, y solo en el momento en que lo enviás.
+          Este sitio usa el píxel de Meta (Facebook e Instagram) únicamente si lo aceptás en el aviso de cookies. Sirve
+          para medir cuántas personas visitan el sitio y cuántas nos escriben, y para mejorar nuestras campañas de
+          publicidad. Si lo aceptás, tu navegador se conecta con Meta (Estados Unidos), que puede guardar cookies y
+          asociar la visita con tu cuenta de Facebook o Instagram según su propia política de privacidad. Si lo
+          rechazás, o no respondés, no se carga ningún píxel ni contenido de terceros.
         </p>
         <p>
-          Tampoco guarda información en el almacenamiento local de tu navegador (<Mono>localStorage</Mono>).
+          Podés cambiar tu elección en cualquier momento desde «Preferencias de cookies», en el pie de página. Para
+          recordarla, el sitio guarda en tu navegador (<Mono>localStorage</Mono>) un dato con tu respuesta:{' '}
+          <Mono>slans-consent-medicion</Mono>. Las tipografías se sirven desde el propio sitio, sin mapas ni videos
+          incrustados de terceros.
         </p>
         <p>
-          Lo único que anota es un dato temporal en tu navegador (<Mono>sessionStorage</Mono>):{' '}
-          <Mono>splash-visto=1</Mono>. Sirve solo para no repetir la animación de bienvenida mientras navegás; no
-          contiene datos personales, no se envía a ningún lado y se borra solo al cerrar la pestaña.
+          Además, anota un dato temporal en tu navegador (<Mono>sessionStorage</Mono>): <Mono>splash-visto=1</Mono>.
+          Sirve solo para no repetir la animación de bienvenida mientras navegás; no contiene datos personales, no se
+          envía a ningún lado y se borra solo al cerrar la pestaña.
         </p>
       </>
     ),

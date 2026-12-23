@@ -4,6 +4,7 @@ import { useReveal } from './hooks/useReveal';
 import { useInViewClass } from './hooks/useFx';
 import { useMotionEscape } from './lib/motion';
 import { useViewRouter } from './lib/route';
+import CookieConsent from './components/CookieConsent';
 import WhoWeAre from './components/WhoWeAre';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
@@ -60,6 +61,7 @@ export default function App() {
 
       {/* Aviso para lectores de pantalla al volver a una vista con Atrás/Adelante */}
       <p id="anuncio-vista" role="status" className="sr-only" />
+      <CookieConsent />
 
       {view === 'lab' || view === 'lab-scroll' || view === 'lab-luz' ? (
         <div key={view} className={animate ? 'view-enter' : undefined}>

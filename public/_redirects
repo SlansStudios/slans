@@ -1,1 +1,7 @@
-/*  /index.html  200
+# Rutas reales de la app (ruteo en el navegador): devuelven index.html con 200.
+/sitio        /index.html  200
+/sitio/*      /index.html  200
+/lab          /index.html  200
+/lab/*        /index.html  200
+# Cualquier otra dirección: página 404 real (404.html).
+/*            /404.html    404

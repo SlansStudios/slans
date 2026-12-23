@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { BASE, skipLinkLabel } from './config/site';
+import CookieConsent from './components/CookieConsent';
 import Footer from './components/Footer';
 import Logo from './components/Logo';
 import PrivacyPolicy from './components/PrivacyPolicy';
@@ -44,6 +45,7 @@ export default function PrivacyPage() {
       </main>
 
       <Footer />
+      <CookieConsent />
     </>
   );
 }

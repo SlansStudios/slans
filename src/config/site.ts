@@ -1023,3 +1023,9 @@ export const footer = {
   locationTitle: 'Ubicación',
   rights: 'Todos los derechos reservados.',
 };
+
+/** Medición: Meta Pixel (conjunto de datos "Slans Studio - slansstudios.com"). Solo se carga si la persona acepta (CookieConsent). */
+export const analytics = {
+  metaPixelId: '1826948025087363',
+  consentKey: 'slans-consent-medicion',
+};
