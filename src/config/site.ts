@@ -648,16 +648,16 @@ export const testimonials: Testimonial[] = [
     poster: asset('/videos/testimonio-1.jpg'),
     width: 720,
     height: 1280,
-    name: '[COMPLETAR]',
-    role: '[COMPLETAR]',
+    name: 'Lucas',
+    role: 'Estudiante · Curso universitario',
   },
   {
     src: asset('/videos/testimonio-2.mp4'),
     poster: asset('/videos/testimonio-2.jpg'),
     width: 576,
     height: 1024,
-    name: '[COMPLETAR]',
-    role: '[COMPLETAR]',
+    name: 'Matías',
+    role: 'Tecnoherramientas · Tienda Shopify y campaña Meta',
   },
 ];
 

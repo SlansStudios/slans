@@ -21,19 +21,23 @@ export default function Testimonials() {
         {testimonials.map((item, index) => {
           const name = filled(item.name);
           const role = filled(item.role);
+          // Nombre accesible del video y del botón: "testimonio de Lucas, Estudiante, Curso universitario"
+          const title = [name ? `testimonio de ${name}` : `testimonio ${index + 1}`, ...role.split(' · ')]
+            .filter(Boolean)
+            .join(', ');
           return (
             <li key={item.src} data-reveal style={revealStep(index)}>
               <VideoPlayer
                 src={item.src}
                 poster={item.poster}
-                title={name ? `testimonio de ${name}` : `testimonio ${index + 1}`}
+                title={title}
                 width={item.width}
                 height={item.height}
               />
               {(name || role) && (
                 <div className="mt-4">
-                  {name && <p className="font-semibold text-ink">{name}</p>}
-                  {role && <p className="text-small text-muted">{role}</p>}
+                  {name && <p className="text-[1.125rem] font-bold text-ink">{name}</p>}
+                  {role && <p className="mt-1 text-small text-accent">{role}</p>}
                 </div>
               )}
             </li>
