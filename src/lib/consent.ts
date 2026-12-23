@@ -32,7 +32,11 @@ export function setConsent(value: 'si' | 'no') {
     /* sin almacenamiento: la elección vale solo para esta visita */
   }
   if (value === 'si') loadPixel();
-  else if (window.fbq) location.reload(); // para cortar el seguimiento ya cargado
+  else {
+    // Al rechazar: se borran las cookies del Pixel que Meta dejó en este sitio.
+    clearPixelCookies();
+    if (window.fbq) location.reload(); // para cortar el seguimiento ya cargado
+  }
 }
 
 /** Carga el Meta Pixel una sola vez (solo con consentimiento). */
@@ -59,4 +63,15 @@ export function loadPixel() {
 /** Evento de conversión (p. ej. 'Lead'); no hace nada si no hay consentimiento. */
 export function track(event: string) {
   window.fbq?.('track', event);
+}
+
+/** Borra las cookies del Pixel de Meta (_fbp, _fbc) de este sitio. Las de facebook.com las maneja Meta. */
+export function clearPixelCookies() {
+  const hosts = [location.hostname, `.${location.hostname}`, `.${location.hostname.replace(/^www\./, '')}`];
+  for (const name of ['_fbp', '_fbc']) {
+    for (const domain of hosts) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}`;
+    }
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  }
 }

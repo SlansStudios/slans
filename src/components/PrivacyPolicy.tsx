@@ -86,8 +86,9 @@ const sections: PolicySection[] = [
           Para navegar este sitio no te pedimos ningún dato: no tiene registro de usuarios, pagos ni suscripciones.
         </p>
         <p>
-          Los únicos datos personales que recibimos son los que vos decidís enviarnos cuando nos hacés una consulta, por
-          alguno de estos canales:
+          Los datos personales que recibimos directamente son los que vos decidís enviarnos cuando nos hacés una
+          consulta, por alguno de estos canales (si aceptás las cookies de medición, ver más abajo, Meta también recibe
+          datos de tu visita):
         </p>
         <ul>
           <li>
@@ -181,8 +182,8 @@ const sections: PolicySection[] = [
           rechazás, o no respondés, no se carga ningún píxel ni contenido de terceros.
         </p>
         <p>
-          Podés cambiar tu elección en cualquier momento desde «Preferencias de cookies», en el pie de página. Para
-          recordarla, el sitio guarda en tu navegador (<Mono>localStorage</Mono>) un dato con tu respuesta:{' '}
+          Podés cambiar tu elección en cualquier momento desde «Preferencias de cookies», en el pie de página; si
+          rechazás, borramos del sitio las cookies del píxel (_fbp y _fbc). Para recordar tu elección, el sitio guarda en tu navegador (<Mono>localStorage</Mono>) un dato con tu respuesta:{' '}
           <Mono>slans-consent-medicion</Mono>. Las tipografías se sirven desde el propio sitio, sin mapas ni videos
           incrustados de terceros.
         </p>
