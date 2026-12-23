@@ -29,6 +29,8 @@ function afterSplash(fn: () => void) {
 
 /**
  * Aviso de medición. Hasta que la persona acepte, no se carga el Meta Pixel.
+ * Va a 4.5rem del borde: abajo a la derecha Netlify pone su cartel ("Powered by
+ * Netlify", 64 px) y en celular tapaba "Rechazar".
  * Se puede cambiar la elección desde "Preferencias de cookies" del pie.
  */
 export default function CookieConsent() {
@@ -58,7 +60,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-labelledby="consent-title"
       aria-describedby="consent-text"
-      className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-2xl rounded-xl border border-accent/40 bg-surface p-5 shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:mx-0"
+      className="fixed inset-x-3 bottom-[4.5rem] z-[90] mx-auto max-w-2xl rounded-xl border border-accent/40 bg-surface p-5 shadow-2xl sm:inset-x-auto sm:right-4 sm:mx-0"
     >
       <h2 id="consent-title" className="font-display text-[1.0625rem] font-bold">
         Usamos cookies para medir
