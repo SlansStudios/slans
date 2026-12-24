@@ -8,17 +8,17 @@ import BrandIcon from './ui/BrandIcon';
 let dismissed = false;
 
 /**
- * Botón de WhatsApp siempre visible en /sitio, abajo a la izquierda (a la
- * derecha está el cartel de Netlify). Se cierra con la "x".
- * Con la "x" mide 70 px desde el borde: entra justo debajo del aviso de cookies
- * (a 72 px, CookieConsent.tsx). Si crece, en celular los dos se tocan.
+ * Botón de WhatsApp de /sitio, abajo a la derecha. Va a 5rem del borde para
+ * quedar por encima del cartel de Netlify (64 px). Se cierra con la "x".
+ * Mientras el aviso de cookies está abierto se oculta (index.css): ocupan el
+ * mismo lugar.
  */
 export default function FloatingWhatsApp() {
   const [open, setOpen] = useState(!dismissed);
   if (!open) return null;
 
   return (
-    <div className="fixed bottom-2.5 left-4 z-[80]">
+    <div className="whatsapp-flotante fixed right-4 bottom-20 z-[80]">
       <a
         href={whatsappUrl(contact.defaultMessage)}
         target="_blank"

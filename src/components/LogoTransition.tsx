@@ -3,14 +3,19 @@ import { flushSync } from 'react-dom';
 import { splash as config } from '../config/site';
 import { nivelActual } from '../lib/rendimiento';
 import { setLogoTransition } from '../lib/route';
-import { bloquearFoco, medir } from '../lib/splash';
+import { bloquearFoco, medir, pose, poseApertura } from '../lib/splash';
 
-/** El violeta crece desde el logo; se cierra sobre la S; se desvanece. */
+/**
+ * El violeta crece desde el logo; se cierra en el centro; ahí aparece la firma;
+ * ya visible, va a su lugar. APARECE y VIAJA se cuentan desde que empieza el
+ * cierre y se pisan apenas con lo anterior, para que no se note ninguna pausa.
+ */
 const CRECE_MS = 450;
-const CIERRA_MS = 700;
+const CIERRA_MS = 450;
+const APARECE_DESDE = 350;
 const FUNDE_MS = 250;
-/** El texto entra con el violeta ya casi cerrado (fracción de CIERRA_MS): así todo dura ~1,5 s. */
-const TEXTO_DESDE = 0.4;
+const VIAJA_DESDE = 550;
+const VIAJA_MS = 650;
 /** Pase lo que pase, a este tiempo el Inicio queda en su estado final. */
 const TOPE_MS = 3000;
 
@@ -25,8 +30,10 @@ const COMPLETO = 'translate(0px, 0px) scale(1, 1)';
  * (a[data-logo]) fuera del Inicio.
  * 1. Un cuadrado violeta crece desde el logo hasta cubrir la pantalla.
  * 2. Tapado, cambia la vista.
- * 3. El violeta se cierra en un cuadrado sobre la S, con la firma sólida
- *    encima como en la bienvenida, y se desvanece mientras entra el Inicio.
+ * 3. El violeta se cierra en un cuadrado en el centro de la pantalla, con la
+ *    firma sólida encima.
+ * 4. Ahí mismo el cuadrado se desvanece y aparecen los contornos de la firma.
+ * 5. La firma, ya visible, va a su lugar del Inicio y entra el texto.
  * Solo transform y opacity (Web Animations API). El estado va en
  * <html data-transicion="sale | entra">, que lee index.css; al terminar se
  * quita y se cancelan las animaciones: queda el Inicio de siempre.
@@ -109,25 +116,21 @@ export default function LogoTransition() {
         const solida = hero?.querySelector<HTMLElement>('.sig-solida');
         const contornos = hero?.querySelector<HTMLElement>('.sig-scene');
         const m = sig && viaje && trazo ? medir({ sig, viaje, trazo }) : null;
-        if (!hero || !sig || !solida || !contornos || !m || m.s.height === 0) {
+        if (!hero || !sig || !viaje || !solida || !contornos || !m || m.s.height === 0) {
           frame = requestAnimationFrame(entrar); // la firma todavía no está: otro cuadro (hasta el tope)
           return;
         }
 
-        const cierre = cuadrado(
-          m.s.left + m.s.width / 2,
-          m.s.top + m.s.height / 2,
-          config.cuadrado * m.s.height,
-          m.ancho,
-          m.alto,
-        );
-        anim(violeta, [{ transform: COMPLETO }, { transform: cierre }], { duration: CIERRA_MS });
+        // La firma, en el centro y del tamaño de la bienvenida; de ahí va a su lugar.
+        const centro = pose(m, m.ancho / 2, m.alto / 2, poseApertura(m).alto);
+        const enCentro = cuadrado(centro.cx, centro.cy, config.cuadrado * centro.alto, m.ancho, m.alto);
+        anim(violeta, [{ transform: COMPLETO }, { transform: enCentro }], { duration: CIERRA_MS });
         anim(solida, [{ opacity: 0 }, { opacity: 1 }], { duration: FUNDE_MS, easing: 'linear' });
 
-        // En su lugar, el violeta y el relleno dejan paso a los contornos.
-        const fundido = { duration: FUNDE_MS, delay: CIERRA_MS, easing: 'linear' };
+        const fundido = { duration: FUNDE_MS, delay: APARECE_DESDE, easing: 'linear' };
         const opacidad = getComputedStyle(sig).getPropertyValue('--sig-opacity').trim() || '1';
         const fin = [
+          anim(viaje, [{ transform: centro.transform }, { transform: 'none' }], { duration: VIAJA_MS, delay: VIAJA_DESDE }),
           anim(violeta, [{ opacity: 1 }, { opacity: 0 }], fundido),
           anim(solida, [{ opacity: 1 }, { opacity: 0 }], { ...fundido, fill: 'forwards' }),
           anim(contornos, [{ opacity: 0 }, { opacity: opacidad }], fundido),
@@ -135,17 +138,16 @@ export default function LogoTransition() {
 
         // El texto entra como en la última etapa de la bienvenida.
         const desde = celular.matches ? 'translateY(24px)' : 'translateX(-48px)';
-        const delay = CIERRA_MS * TEXTO_DESDE;
         hero.querySelectorAll('.hero-text > *').forEach((el, i) =>
           fin.push(
             anim(el, [{ opacity: 0, transform: desde }, { opacity: 1, transform: 'none' }], {
               duration: config.textoMs,
-              delay: delay + i * config.cascadaMs,
+              delay: VIAJA_DESDE + i * config.cascadaMs,
             }),
           ),
         );
         const eyebrow = hero.querySelector('.hero-eyebrow');
-        if (eyebrow) fin.push(anim(eyebrow, [{ opacity: 0 }, { opacity: 1 }], { duration: config.textoMs, delay }));
+        if (eyebrow) fin.push(anim(eyebrow, [{ opacity: 0 }, { opacity: 1 }], { duration: config.textoMs, delay: VIAJA_DESDE }));
 
         Promise.all(fin.map((a) => a.finished)).then(
           () => terminar(),

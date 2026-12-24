@@ -59,9 +59,6 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h2 className="eyebrow text-muted">{footer.contactTitle}</h2>
             <ul className="mt-4">
-              <li>
-                <WhatsAppButton asText>{footer.contactCta}</WhatsAppButton>
-              </li>
               {contact.email.trim() && (
                 <li>
                   <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>
@@ -69,6 +66,9 @@ export default function Footer() {
                   </a>
                 </li>
               )}
+              <li>
+                <WhatsAppButton asText>{footer.contactCta}</WhatsAppButton>
+              </li>
               {contact.instagramUrl.trim() && (
                 <li>
                   <InstagramSpot className="lg:min-h-9" />

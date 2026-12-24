@@ -134,7 +134,7 @@ interface Pose {
   alto: number;
 }
 
-function pose(m: Medidas, cx: number, cy: number, alto: number): Pose {
+export function pose(m: Medidas, cx: number, cy: number, alto: number): Pose {
   const k = alto / m.s.height;
   const px = m.s.left + m.s.width / 2;
   const py = m.s.top + m.s.height / 2;
@@ -144,7 +144,7 @@ function pose(m: Medidas, cx: number, cy: number, alto: number): Pose {
 }
 
 /** Apertura: S grande y centrada, sin pasarse del ancho en celular. */
-function poseApertura(m: Medidas): Pose {
+export function poseApertura(m: Medidas): Pose {
   const proporcion = m.s.height / m.s.width;
   const alto = Math.min(config.firmaAlto * m.alto, config.firmaAnchoMax * m.ancho * proporcion);
   const cy = Math.max(APERTURA.cy * m.alto, 0.08 * m.alto + alto / 2);
