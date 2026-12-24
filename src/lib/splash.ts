@@ -161,7 +161,7 @@ function poseBienvenida(m: Medidas): Pose {
 }
 
 /** Curva cubic-bezier (la de config.curva) para calcular en qué momento pasa algo. */
-function curva(def: string) {
+export function curva(def: string) {
   const n = /cubic-bezier\(([^)]*)\)/.exec(def)?.[1].split(',').map(Number);
   const [x1, y1, x2, y2] = n && n.length === 4 && n.every(Number.isFinite) ? n : [0.22, 1, 0.36, 1];
   const b = (t: number, a1: number, a2: number) => 3 * a1 * t * (1 - t) ** 2 + 3 * a2 * t * t * (1 - t) + t ** 3;

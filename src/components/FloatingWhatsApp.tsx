@@ -11,7 +11,7 @@ let dismissed = false;
  * Botón de WhatsApp de /sitio, abajo a la derecha. Va a 5rem del borde para
  * quedar por encima del cartel de Netlify (64 px). Se cierra con la "x".
  * Mientras el aviso de cookies está abierto se oculta (index.css): ocupan el
- * mismo lugar.
+ * mismo lugar. El aro oscuro lo separa del violeta del pie.
  */
 export default function FloatingWhatsApp() {
   const [open, setOpen] = useState(!dismissed);
@@ -24,7 +24,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escribinos por WhatsApp"
-        className="flex size-14 items-center justify-center rounded-full bg-whatsapp text-[1.5rem] text-ink-on-color shadow-lg focus-visible:rounded-full"
+        className="flex size-14 items-center justify-center rounded-full bg-whatsapp text-[1.5rem] text-ink-on-color shadow-lg ring-2 ring-bg focus-visible:rounded-full"
       >
         <BrandIcon name="whatsapp" />
       </a>

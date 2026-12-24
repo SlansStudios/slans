@@ -8,6 +8,7 @@ export default function BrandIcon({ name, className = '' }: { name: 'instagram' 
   return (
     <span
       aria-hidden="true"
+      data-pie-icono=""
       className={`inline-block size-[1.3em] shrink-0 bg-current ${className}`}
       style={{ WebkitMaskImage: url, maskImage: url, WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskPosition: 'center', maskPosition: 'center' }}
     />
