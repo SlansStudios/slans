@@ -66,6 +66,8 @@ export interface Route {
   from?: View;
   /** Cambia en cada navegación, incluso al repetir el mismo enlace. */
   seq: number;
+  /** Llegó con la transición del logo: sin el fundido de vista. */
+  porLogo?: boolean;
 }
 
 /** href: la ruta limpia (con la carpeta de publicación). */
@@ -183,6 +185,16 @@ function internalHref(e: MouseEvent): string | null {
   return parsePath(withoutBase(a.pathname))?.href ?? null;
 }
 
+/**
+ * Transición del logo hacia el Inicio (LogoTransition.tsx). Recibe el enlace
+ * y la función que cambia de vista; devuelve false si no corresponde animar.
+ */
+type LogoTransition = (logo: HTMLElement, navegar: () => void) => boolean;
+let logoTransition: LogoTransition | null = null;
+export function setLogoTransition(fn: LogoTransition | null) {
+  logoTransition = fn;
+}
+
 export function useViewRouter(): Route {
   const [route, setRoute] = useState<Route>(() => readLocation(0));
   const current = useRef(route);
@@ -209,6 +221,16 @@ export function useViewRouter(): Route {
       const href = internalHref(e);
       if (!href) return;
       e.preventDefault();
+      // El logo, fuera del Inicio: cambia de vista con el violeta cubriendo la pantalla.
+      const logo = (e.target as Element).closest<HTMLElement>('a[data-logo]');
+      if (logo && href === inicioHref && current.current.view !== 'inicio') {
+        const navegar = () => {
+          remember();
+          history.pushState(null, '', href);
+          setRoute((r) => ({ ...readLocation(r.seq + 1, r.view), porLogo: true }));
+        };
+        if (logoTransition?.(logo, navegar)) return;
+      }
       // En otra tarea: primero terminan los onClick de React (cerrar el menú o
       // una ventana, que devuelve el scroll) y después cambia la vista.
       window.setTimeout(() => {

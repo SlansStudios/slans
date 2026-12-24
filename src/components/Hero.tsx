@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { hero } from '../config/site';
 import { useSignatureMotion } from '../hooks/useSignatureMotion';
 import { useSplash } from '../lib/splash';
@@ -25,13 +25,15 @@ export default function Hero() {
   const { userPaused, still, running, toggle } = useSignatureMotion(heroRef);
   const splash = useSplash();
   const splashActivo = splash === 'run';
+  // Llega con la transición del logo (LogoTransition.tsx): tampoco usa su entrada propia.
+  const [porLogo] = useState(() => document.documentElement.dataset.transicion !== undefined);
 
   return (
     <section
       ref={heroRef}
       id="inicio"
       aria-labelledby="hero-title"
-      className={splash === 'none' ? 'hero' : 'hero hero--desde-splash'}
+      className={splash === 'none' && !porLogo ? 'hero' : 'hero hero--desde-splash'}
     >
       {/* Fondo: recorta la firma (que es más grande que la pantalla). El texto
           queda afuera, en su propia capa por encima: nada lo puede cortar. */}

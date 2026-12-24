@@ -2010,6 +2010,57 @@ html[data-fx='alto'] {
   }
 }
 
+/* --- Transición del logo hacia el Inicio (LogoTransition.tsx) --------
+   <html data-transicion="sale"> mientras el violeta cubre la vista actual y
+   "entra" con el Inicio ya montado. La capa va por encima de todo menos el
+   aviso de cookies (z-index 90). Al entrar, la firma se dibuja sobre el
+   violeta con su relleno sólido y el texto espera oculto, como en la
+   bienvenida (html[data-splash], más arriba). */
+.logo-transition {
+  display: none;
+}
+html[data-transicion] {
+  overflow: hidden;
+}
+html[data-transicion='sale'] {
+  scrollbar-gutter: stable; /* sin barra de scroll, la página no se corre */
+}
+html[data-transicion] .logo-transition {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+}
+.logo-transition__violeta {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+html[data-transicion] .hero {
+  isolation: auto;
+  pointer-events: none;
+}
+html[data-transicion] .hero-frame {
+  z-index: 86;
+}
+html[data-transicion] .hero > .hero-content {
+  z-index: 87;
+}
+html[data-transicion] :is(.hero-text > *, .hero-eyebrow, .sig-scene, .sig-solida) {
+  opacity: 0;
+}
+html[data-transicion] .sig {
+  opacity: 1; /* la opacidad del hero la llevan los contornos (.sig-scene) */
+}
+html[data-transicion] .sig-solida {
+  display: block;
+}
+html[data-transicion] .sig * {
+  animation: none !important;
+}
+
 /* Primera sección del sitio: deja lugar al header fijo */
 .who-first {
   padding-top: var(--header-h);

@@ -76,6 +76,7 @@ export default function Header({ className = '' }: { className?: string }) {
       <div className="container-site flex h-(--header-h) items-center justify-between gap-6">
         <a
           href={inicioHref}
+          data-logo
           aria-label={`${brand.name}, ir al inicio`}
           className="-ml-1 inline-flex min-h-11 min-w-11 items-center rounded-sm px-1"
           onClick={() => menuOpen && closeMenu(false)}

@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="container-site">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pb-20">
           <div className="sm:col-span-2 lg:col-span-4">
-            <a href={inicioHref} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
+            <a href={inicioHref} data-logo className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
               <Logo variant="horizontal" height={80} mobileVariant="vertical" mobileHeight={160} />
             </a>
             <p className="mt-4 font-display text-[1.25rem] font-bold tracking-[-0.015em]">{brand.slogan}</p>

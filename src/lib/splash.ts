@@ -37,7 +37,7 @@ const ENFOCABLES = 'a[href], button, input, select, textarea, summary, [tabindex
  * del contenido (título, texto) sigue disponible para los lectores de
  * pantalla; la bienvenida es aria-hidden.
  */
-function bloquearFoco(bloquear: boolean) {
+export function bloquearFoco(bloquear: boolean) {
   if (bloquear) {
     document.querySelectorAll<HTMLElement>(`#root :is(${ENFOCABLES})`).forEach((el) => {
       if (el.inert) return;
@@ -109,7 +109,7 @@ interface Medidas {
   estiramiento: number;
 }
 
-function medir(p: Piezas): Medidas {
+export function medir(p: Pick<Piezas, 'sig' | 'viaje' | 'trazo'>): Medidas {
   const anterior = p.viaje.style.transform;
   p.viaje.style.transform = 'none';
   const caja = p.sig.getBoundingClientRect();

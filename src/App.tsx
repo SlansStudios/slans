@@ -6,6 +6,7 @@ import { useMotionEscape } from './lib/motion';
 import { useViewRouter } from './lib/route';
 import CookieConsent from './components/CookieConsent';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import LogoTransition from './components/LogoTransition';
 import WhoWeAre from './components/WhoWeAre';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
@@ -39,12 +40,13 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
  * - Lab (/lab) y sus bocetos (/lab/scroll-lateral): páginas
  *   propias, sin el header ni el footer del sitio.
  * Al pasar de una a otra, la nueva entra con un fundido y un leve
- * desplazamiento (opacity + translate; nada con "reducir movimiento").
+ * desplazamiento (opacity + translate; nada con "reducir movimiento"). El logo
+ * hacia el Inicio tiene su propia transición (LogoTransition.tsx).
  */
 export default function App() {
   const route = useViewRouter();
   const { view } = route;
-  const animate = route.from !== undefined && route.from !== view;
+  const animate = route.from !== undefined && route.from !== view && !route.porLogo;
 
   useReveal(view);
   useInViewClass(view);
@@ -63,6 +65,7 @@ export default function App() {
       {/* Aviso para lectores de pantalla al volver a una vista con Atrás/Adelante */}
       <p id="anuncio-vista" role="status" className="sr-only" />
       <CookieConsent />
+      <LogoTransition />
 
       {view === 'lab' || view === 'lab-scroll' || view === 'lab-luz' ? (
         <div key={view} className={animate ? 'view-enter' : undefined}>
