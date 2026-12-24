@@ -43,7 +43,7 @@ export interface Service {
    * "Ver plan". Vacío = no se muestra.
    */
   planPdfSize: string;
-  /** Mensaje inicial de WhatsApp de este servicio (enlace secundario "¿Dudas?"). */
+  /** Mensaje inicial de WhatsApp de este servicio (enlace "Consultanos por WhatsApp"). */
   whatsappMessage: string;
   /**
    * Precio "desde", opcional. Vacío ('') = no se muestra nada y la tarjeta
@@ -494,7 +494,6 @@ export const servicesSection = {
   /** Botón de cada plan: abre su PDF (services[].planPdf) en una pestaña nueva. */
   planCta: 'Ver plan',
   /** Enlace secundario debajo de "Ver plan": abre WhatsApp con el mensaje del servicio. */
-  planQuestion: '¿Dudas?',
   planWhatsapp: 'Consultanos por WhatsApp',
   includesLabel: 'Qué recibís',
   audienceLabel: 'Para quién es',
@@ -654,7 +653,7 @@ export const testimonials: Testimonial[] = [
     width: 720,
     height: 1280,
     name: 'Lucas',
-    role: 'Estudiante · Curso IDE',
+    role: 'IDE · Diseño web',
   },
   {
     src: asset('/videos/testimonio-2.mp4'),
@@ -685,8 +684,8 @@ const capturasProyecto = (id: string, captions: string[]): ProjectImage[] =>
   });
 
 /**
- * Proyectos reales, en el orden en que se muestran (el primero arranca
- * abierto). Vacío = no se muestran ni la sección ni su enlace del menú.
+ * Proyectos reales, en el orden en que se muestran (todos arrancan
+ * cerrados). Vacío = no se muestran ni la sección ni su enlace del menú.
  * Solo trabajos reales: nada de clientes, cifras ni testimonios inventados.
  *
  * Para agregar uno (no hace falta tocar componentes):

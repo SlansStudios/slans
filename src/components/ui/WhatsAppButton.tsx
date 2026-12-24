@@ -11,7 +11,7 @@ interface WhatsAppButtonProps {
   variant?: ButtonVariant;
   /** Flecha ↗ (solo en modo botón). */
   arrow?: boolean;
-  /** Enlace de texto subrayado (footer, "¿Dudas?…") en lugar de botón. */
+  /** Enlace de texto subrayado (footer, servicios) en lugar de botón. */
   asText?: boolean;
   className?: string;
   onActivate?: () => void;

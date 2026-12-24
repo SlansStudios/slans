@@ -91,7 +91,6 @@ export default function Services() {
                     </Button>
                   )}
                   <p className="text-center text-[0.875rem] text-muted">
-                    {s.planQuestion}{' '}
                     <WhatsAppButton asText message={service.whatsappMessage} className="text-[0.875rem]">
                       {s.planWhatsapp}
                     </WhatsAppButton>

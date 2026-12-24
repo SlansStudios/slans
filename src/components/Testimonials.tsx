@@ -21,7 +21,7 @@ export default function Testimonials() {
         {testimonials.map((item, index) => {
           const name = filled(item.name);
           const role = filled(item.role);
-          // Nombre accesible del video y del botón: "testimonio de Lucas, Estudiante, Curso IDE"
+          // Nombre accesible del video y del botón: "testimonio de Lucas, IDE, Diseño web"
           const title = [name ? `testimonio de ${name}` : `testimonio ${index + 1}`, ...role.split(' · ')]
             .filter(Boolean)
             .join(', ');

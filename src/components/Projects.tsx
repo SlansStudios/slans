@@ -52,8 +52,8 @@ function keepInPlace(el: HTMLElement) {
 
 /**
  * Proyectos (/sitio/proyectos): sección propia, entre Quiénes somos y
- * Servicios. Tarjetas de color apiladas, en forma de acordeón: arranca abierta
- * la primera y solo puede haber una abierta a la vez; las demás quedan como
+ * Servicios. Tarjetas de color apiladas, en forma de acordeón: arrancan todas
+ * cerradas y solo puede haber una abierta a la vez; las demás quedan como
  * franjas (número, nombre, plan y "+"). Cada franja es un botón (aria-expanded /
  * aria-controls): funciona con clic, toque y teclado.
  * "Ver proyecto" abre el caso de estudio (CaseStudyModal); Slans Lab (route)
@@ -62,7 +62,7 @@ function keepInPlace(el: HTMLElement) {
  * Todos los datos, colores incluidos, vienen de `projects` (src/config/site.ts).
  */
 export default function Projects() {
-  const [openId, setOpenId] = useState<string | null>(projects[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [caseProject, setCaseProject] = useState<CaseProject | null>(null);
   const [labOpen, setLabOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
