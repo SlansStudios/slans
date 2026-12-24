@@ -209,6 +209,7 @@ html[data-fx='bajo'] .header-backdrop {
   --footer-ink: #101014;
   --footer-title: var(--footer-ink); /* títulos de columnas: negro pleno, 5,55:1 sobre el violeta */
   --footer-line: rgb(16 16 20 / 0.45);
+  --footer-banda: 28; /* transición de scroll: alto del borde suave, en % de la pantalla (38 en escritorio) */
   /* --- Hero: medidas y colores de la firma más abajo (.hero, :root) */
 
   /* --- Efectos del resto de la página -----------------------------
@@ -317,6 +318,7 @@ html[data-fx='alto'] {
   :root {
     --gutter: 3rem; /* 48 px */
     --footer-air: 170px;
+    --footer-banda: 38;
     --section-y: 9rem;
   }
 }
@@ -2284,6 +2286,110 @@ html[data-transicion] .sig * {
 .site-footer ::selection {
   background-color: var(--footer-ink);
   color: var(--footer-bg-4);
+}
+
+/* Transición de scroll del pie (src/lib/pieScroll.ts escribe --footer-p).
+   data-tinta está solo mientras p < 1: sin él vale el pie de arriba, tal cual.
+   - Fondo: el mismo degradé en una capa que sube (y cuyo borde suave pasa de
+     --footer-banda a la medida final) solo con transform.
+   - --footer-borde: altura, en px dentro del pie, donde las letras cambian de
+     color. Es el 35,5 % del degradé: ahí el violeta y el negro contrastan igual
+     con el fondo (2,35:1, el máximo posible entre esos dos colores).
+   - Cada elemento sabe a qué altura está (--y) y corta ahí su propio degradé:
+     no hace falta background-attachment: fixed, que falla en iOS. */
+.site-footer[data-tinta] {
+  --footer-q: calc(1 - var(--footer-p));
+  --footer-escala: calc(1 + var(--footer-q) * var(--footer-estira));
+  --footer-borde: calc(var(--footer-q) * var(--footer-h) + 0.355 * var(--footer-air-n) * var(--footer-escala));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--footer-bg-0);
+}
+.site-footer[data-tinta]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--footer-bg-0) 0%,
+    var(--footer-bg-1) min(14%, var(--footer-air) * 0.41),
+    var(--footer-bg-2) min(34%, var(--footer-air)),
+    var(--footer-bg-3) 64%,
+    var(--footer-bg-4) 100%
+  );
+  transform: translateY(calc(var(--footer-q) * 100%)) scaleY(var(--footer-escala));
+  transform-origin: top;
+  will-change: transform;
+  pointer-events: none;
+}
+/* Íconos, subrayados, línea y foco: un color por elemento, cambia en su centro */
+.site-footer[data-tinta] [data-tinta] {
+  --tinta: color-mix(
+    in srgb,
+    var(--footer-ink) clamp(0%, 50% + (var(--yc) - var(--footer-borde)) * 10%, 100%),
+    var(--footer-bg-2)
+  );
+  --color-ink: var(--tinta);
+  --color-muted: var(--tinta);
+  --color-accent: var(--tinta);
+  --color-accent-strong: var(--tinta);
+  --color-line: color-mix(in srgb, var(--tinta) 45%, transparent);
+  color: var(--tinta);
+}
+.site-footer[data-tinta] [data-tinta='texto'],
+.site-footer[data-tinta] [data-tinta='logo'] {
+  --corte: calc((var(--footer-borde) - var(--y)) * 1px);
+  background-image: linear-gradient(
+    to bottom,
+    var(--footer-bg-2) calc(var(--corte) - 1px),
+    var(--footer-ink) calc(var(--corte) + 1px)
+  );
+}
+.site-footer[data-tinta] [data-tinta='texto'] {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* El recorte dibuja los subrayados siempre opacos, aunque sean transparentes:
+   los de los enlaces comunes van solo con el mouse encima; los de WhatsApp e
+   Instagram, como una segunda capa de fondo en el mismo lugar. */
+.site-footer[data-tinta] [data-tinta='texto']:not(:hover),
+.site-footer[data-tinta] [data-tinta='texto'].decoration-line {
+  text-decoration-line: none;
+}
+.site-footer[data-tinta] [data-tinta='texto'].decoration-line {
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--footer-bg-2) calc(var(--corte) - 1px),
+      var(--footer-ink) calc(var(--corte) + 1px)
+    ),
+    linear-gradient(var(--color-line), var(--color-line));
+  background-position:
+    0 0,
+    100% calc(50% + 13px);
+  background-size:
+    auto,
+    calc(100% - 1.8em) 1px;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+}
+.site-footer[data-tinta] [data-tinta='texto'].decoration-line:hover {
+  --color-line: var(--tinta);
+}
+/* Logo: la misma imagen como máscara del degradé (el <img> y su alt no cambian) */
+.site-footer[data-tinta] [data-tinta='logo'][style*='--logo'] {
+  object-position: -9999px 0;
+  -webkit-mask: var(--logo) 0 0 / 100% 100% no-repeat;
+  mask: var(--logo) 0 0 / 100% 100% no-repeat;
+  filter: none;
+}
+.site-footer[data-tinta] ::selection {
+  background-color: var(--color-ink-on-color);
+  -webkit-text-fill-color: var(--footer-ink);
 }
 /* Lugar abajo para el cartel de Netlify y el botón de WhatsApp, que son fijos.
    Desde 640 px la última línea llega hasta la derecha, donde está el botón. */

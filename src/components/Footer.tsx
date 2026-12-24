@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { MapPin } from 'lucide-react';
 import { brand, contact, footer, nav, privacy, services } from '../config/site';
 import { REOPEN_EVENT } from '../lib/consent';
+import { usePieScroll } from '../lib/pieScroll';
 import { inicioHref, sitioHref } from '../lib/route';
 import Logo from './Logo';
 import InstagramSpot from './ui/InstagramSpot';
@@ -13,12 +15,15 @@ const linkClass =
 /**
  * Pie: fondo violeta en degradé con letra negra. Adentro de .site-footer los
  * colores de texto, íconos y líneas pasan a los tokens --footer-* (index.css).
+ * Al entrar con el scroll arranca negro con letras violetas (src/lib/pieScroll.ts).
  */
 export default function Footer() {
   const year = new Date().getFullYear();
+  const ref = useRef<HTMLElement>(null);
+  usePieScroll(ref);
 
   return (
-    <footer className="site-footer mt-[var(--section-y)]">
+    <footer ref={ref} className="site-footer mt-[var(--section-y)]">
       <div className="container-site">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pb-20">
           <div className="sm:col-span-2 lg:col-span-4">
@@ -74,7 +79,7 @@ export default function Footer() {
                   <InstagramSpot className="lg:min-h-9" />
                 </li>
               )}
-              <li className="flex min-h-11 items-center gap-2 lg:min-h-9">
+              <li data-tinta-texto="" className="flex min-h-11 items-center gap-2 lg:min-h-9">
                 <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
                 {contact.location}
               </li>
@@ -82,7 +87,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-line py-8 text-[0.875rem] sm:flex-row sm:items-center sm:justify-between">
+        <div data-tinta-linea="" className="flex flex-col gap-3 border-t border-line py-8 text-[0.875rem] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} <span translate="no">{brand.name}</span>. {footer.rights}
           </p>
