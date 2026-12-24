@@ -97,8 +97,10 @@ interface ProjectBase {
   name: string;
   /** Etiqueta del listado. */
   type: ProjectType;
-  /** Qué servicio hicimos (opcional): línea chica sobre la descripción del listado. */
+  /** Plan contratado (opcional): etiqueta de la franja. Sin plan se muestra `type`. */
   service?: string;
+  /** Degradado de su tarjeta (135°, de `from` a `to`), con texto blanco encima. */
+  color: { from: string; to: string };
   /**
    * Logo (opcional): public/trabajos/<id>-logo.webp, recortado al contenido y
    * de 96 px de alto. Decorativo (alt=""): el nombre ya está escrito al lado.
@@ -582,7 +584,7 @@ export const services: Service[] = [
 export const whoSection = {
   title: 'Quiénes somos',
   paragraphs: [
-    'Somos un estudio digital independiente con base en La Plata. Trabajamos con emprendedores y negocios. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
+    'Somos un estudio independiente de La Plata. Diseñamos páginas web a medida, tiendas online en Shopify, de la que somos partner, y creamos campañas en Meta para que tu proyecto llegue a más personas. Antes de diseñar, entendemos qué ofrecés, a quién querés llegar y qué necesitás resolver.',
   ],
   /** Botón de la sección: lleva a Proyectos (se oculta si no hay proyectos). */
   cta: 'Ver nuestros trabajos',
@@ -682,8 +684,8 @@ const capturasProyecto = (id: string, captions: string[]): ProjectImage[] =>
   });
 
 /**
- * Proyectos reales, en el orden en que se muestran (todos arrancan
- * cerrados). Vacío = no se muestran ni la sección ni su enlace del menú.
+ * Proyectos reales, en el orden en que se muestran (el primero arranca
+ * abierto). Vacío = no se muestran ni la sección ni su enlace del menú.
  * Solo trabajos reales: nada de clientes, cifras ni testimonios inventados.
  *
  * Para agregar uno (no hace falta tocar componentes):
@@ -697,6 +699,8 @@ const capturasProyecto = (id: string, captions: string[]): ProjectImage[] =>
  *     id: 'nombre-de-la-tienda',
  *     name: 'Nombre de la tienda',
  *     type: 'Tienda Shopify', // 'Tienda Shopify' | 'Web' | 'Campaña Meta' | 'Otro'
+ *     service: 'Plan tienda Shopify', // opcional
+ *     color: { from: '#093f47', to: '#12a7a3' },
  *     category: 'Ecommerce',
  *     platform: 'Shopify',
  *     logo: { src: asset('/trabajos/nombre-de-la-tienda-logo.webp'), width: 96, height: 96 }, // opcional
@@ -713,6 +717,7 @@ export const projects: Project[] = [
     name: 'Tecnoherramientas',
     type: 'Tienda Shopify',
     service: 'Plan tienda Shopify + campaña Meta',
+    color: { from: '#093f47', to: '#12a7a3' },
     category: 'Ecommerce',
     platform: 'Shopify',
     logo: { src: asset('/trabajos/tecnoherramientas-logo.webp'), width: 111, height: 96 },
@@ -739,6 +744,8 @@ export const projects: Project[] = [
     id: 'beauty-by-josefina',
     name: 'Beauty By Josefina',
     type: 'Tienda Shopify',
+    service: 'Plan tienda Shopify',
+    color: { from: '#6e3a92', to: '#d9a6e8' },
     category: 'Ecommerce',
     platform: 'Shopify',
     logo: { src: asset('/trabajos/beauty-by-josefina-logo.webp'), width: 95, height: 96 },
@@ -766,6 +773,8 @@ export const projects: Project[] = [
     id: 'ide',
     name: 'IDE',
     type: 'Curso online',
+    service: 'Plan diseño web',
+    color: { from: '#0a2766', to: '#2a5fd0' },
     category: 'Curso de marca personal',
     platform: 'Web',
     logo: { src: asset('/trabajos/ide-logo.webp'), width: 181, height: 96 },
@@ -794,6 +803,7 @@ export const projects: Project[] = [
     id: 'slans-lab',
     name: 'Slans Lab',
     type: 'Bocetos',
+    color: { from: '#14111f', to: '#4a3a9e' },
     description:
       'Diseños en boceto: ideas y experimentos visuales de Slans Studio antes de pasar a producción.',
     images: capturasProyecto('slans-lab', [

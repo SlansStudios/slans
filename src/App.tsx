@@ -5,6 +5,7 @@ import { useInViewClass } from './hooks/useFx';
 import { useMotionEscape } from './lib/motion';
 import { useViewRouter } from './lib/route';
 import CookieConsent from './components/CookieConsent';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import WhoWeAre from './components/WhoWeAre';
 import Contact from './components/Contact';
 import Faq from './components/Faq';
@@ -95,6 +96,7 @@ export default function App() {
             </main>
             <Footer />
           </div>
+          <FloatingWhatsApp />
         </>
       )}
     </>

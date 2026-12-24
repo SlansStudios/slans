@@ -8,15 +8,19 @@ import WhatsAppButton from './ui/WhatsAppButton';
 
 const linkClass =
   // 44 px de alto en táctiles (hasta 1024 px); en escritorio basta con 36 px.
-  'inline-flex min-h-11 min-w-11 items-center text-muted transition-colors duration-200 hover:text-ink lg:min-h-9';
+  'inline-flex min-h-11 min-w-11 items-center text-ink underline decoration-transparent underline-offset-[6px] transition-colors duration-200 hover:decoration-current lg:min-h-9';
 
+/**
+ * Pie: fondo violeta en degradé con letra negra. Adentro de .site-footer los
+ * colores de texto, íconos y líneas pasan a los tokens --footer-* (index.css).
+ */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-[var(--section-y)] border-t border-line">
+    <footer className="site-footer mt-[var(--section-y)]">
       <div className="container-site">
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pb-20">
           <div className="sm:col-span-2 lg:col-span-4">
             <a href={inicioHref} className="-ml-1 inline-flex min-h-11 items-center rounded-sm px-1">
               <Logo variant="horizontal" height={80} mobileVariant="vertical" mobileHeight={160} />
@@ -70,7 +74,7 @@ export default function Footer() {
                   <InstagramSpot className="lg:min-h-9" />
                 </li>
               )}
-              <li className="flex min-h-11 items-center gap-2 text-muted lg:min-h-9">
+              <li className="flex min-h-11 items-center gap-2 lg:min-h-9">
                 <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
                 {contact.location}
               </li>
@@ -78,7 +82,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-line py-8 text-[0.875rem] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line py-8 text-[0.875rem] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} <span translate="no">{brand.name}</span>. {footer.rights}
           </p>

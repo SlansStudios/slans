@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, projectsSection, type CaseProject, type Project } from '../config/site';
-import { revealStep } from '../lib/style';
+import { useMotion } from '../lib/motion';
+import { cssVar } from '../lib/style';
 import Testimonials from './Testimonials';
 import { Button } from './ui/Button';
 import CaseStudyModal from './ui/CaseStudyModal';
@@ -9,21 +10,8 @@ import Section, { SectionHeader } from './ui/Section';
 
 /** Cada cuánto cambia la captura del proyecto abierto. */
 const ROTATION_MS = 1000;
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 /** Lo que dura la apertura/cierre de un proyecto (igual que en index.css). */
 const TOGGLE_MS = 500;
-
-function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const update = () => setMatches(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [query]);
-  return matches;
-}
 
 /** false mientras la pestaña está oculta: así no rota nada que nadie ve. */
 function usePageVisible() {
@@ -64,21 +52,21 @@ function keepInPlace(el: HTMLElement) {
 
 /**
  * Proyectos (/sitio/proyectos): sección propia, entre Quiénes somos y
- * Servicios. Listado editorial separado por líneas finas, en forma de
- * acordeón: todos arrancan cerrados y solo puede haber uno abierto a la
- * vez. Cada proyecto es un botón (aria-expanded / aria-controls): funciona
- * con clic, toque y teclado; el hover solo ilumina, nunca abre ni cierra.
+ * Servicios. Tarjetas de color apiladas, en forma de acordeón: arranca abierta
+ * la primera y solo puede haber una abierta a la vez; las demás quedan como
+ * franjas (número, nombre, plan y "+"). Cada franja es un botón (aria-expanded /
+ * aria-controls): funciona con clic, toque y teclado.
  * "Ver proyecto" abre el caso de estudio (CaseStudyModal); Slans Lab (route)
  * abre la ventana del Lab (LabModal) en lugar de cambiar de página.
- * Debajo del listado van los testimonios en video (Testimonials.tsx).
- * Todos los datos vienen de `projects` (src/config/site.ts).
+ * Debajo van los testimonios en video (Testimonials.tsx).
+ * Todos los datos, colores incluidos, vienen de `projects` (src/config/site.ts).
  */
 export default function Projects() {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(projects[0]?.id ?? null);
   const [caseProject, setCaseProject] = useState<CaseProject | null>(null);
   const [labOpen, setLabOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
-  const reducedMotion = useMediaQuery(REDUCED_MOTION);
+  const { still, userPaused } = useMotion();
   const pageVisible = usePageVisible();
 
   if (projects.length === 0) return null;
@@ -94,14 +82,14 @@ export default function Projects() {
     <Section id="proyectos" labelledBy="proyectos-title" divider>
       <SectionHeader id="proyectos-title" title={s.title} intro={s.intro} />
 
-      <ul className="proj-list mt-12 md:mt-16">
+      <ul data-reveal="entrada" className="proj-list mt-12 md:mt-16">
         {projects.map((project, index) => (
           <ProjectItem
             key={project.id}
             project={project}
             index={index}
             open={openId === project.id}
-            canRotate={!reducedMotion && pageVisible}
+            canRotate={!still && !userPaused && pageVisible}
             onToggle={toggle}
             onView={(opener) => {
               openerRef.current = opener;
@@ -124,38 +112,42 @@ interface ItemProps {
   project: Project;
   index: number;
   open: boolean;
-  /** Se permite rotar (sin "reducir movimiento" y con la pestaña visible). */
+  /** Se permite rotar (con movimiento, sin pausar y con la pestaña visible). */
   canRotate: boolean;
   onToggle: (id: string, button: HTMLElement) => void;
   onView: (opener: HTMLElement) => void;
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
 /**
- * Un proyecto del listado. Cerrado: nombre y "+". Abierto: fondo violeta muy
- * oscuro, "−", y debajo (celular) o en dos columnas a la derecha (escritorio)
- * la etiqueta, las capturas que rotan, la descripción y "Ver proyecto".
- * Las capturas rotan solo si el proyecto está abierto y en pantalla.
+ * Una tarjeta. Cerrada: franja con número, nombre, plan y "+". Abierta: "−" y,
+ * debajo, las capturas que rotan, la descripción, las etiquetas y el botón.
+ * Las capturas se precargan y rotan solo con la tarjeta abierta y en pantalla.
  */
 function ProjectItem({ project, index, open, canRotate, onToggle, onView }: ItemProps) {
   const s = projectsSection;
   const buttonId = `proyecto-${project.id}-boton`;
   const panelId = `proyecto-${project.id}-panel`;
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [inView, setInView] = useState(false);
   const count = project.images.length;
 
-  // Al abrirse: vuelve a la home y precarga las capturas (no parpadean al rotar).
+  // Al abrirse vuelve a la home.
   useEffect(() => {
-    if (!open) return;
-    setCurrent(0);
+    if (open) setCurrent(0);
+  }, [open]);
+
+  // Precarga las capturas (no parpadean al rotar), recién cuando se ven.
+  useEffect(() => {
+    if (!open || !inView) return;
     for (const image of project.images) {
       const img = new Image();
       img.src = image.src;
       img.decode().catch(() => {});
     }
-  }, [open, project.images]);
+  }, [open, inView, project.images]);
 
   useEffect(() => {
     const media = mediaRef.current;
@@ -175,12 +167,17 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
   }, [open, inView, canRotate, count]);
 
   return (
-    // Estado en data-open y no en className: useReveal agrega la clase is-visible
-    // al <li> y React la borraría al cambiar className.
-    <li className="proj-item" data-open={open || undefined} data-reveal style={revealStep(index)}>
-      <h3 className="proj-item__head">
+    <li
+      className="proj-item"
+      data-open={open || undefined}
+      style={{
+        ...cssVar('--i', index),
+        ...cssVar('--proj-from', project.color.from),
+        ...cssVar('--proj-to', project.color.to),
+      }}
+    >
+      <h3>
         <button
-          ref={buttonRef}
           id={buttonId}
           type="button"
           aria-expanded={open}
@@ -188,7 +185,14 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
           onClick={(event) => onToggle(project.id, event.currentTarget)}
           className="proj-toggle"
         >
-          <span className="proj-toggle__name">{project.name}</span>
+          <span aria-hidden="true" className="proj-toggle__number">
+            {pad(index + 1)}
+          </span>
+          <span className="proj-toggle__text">
+            <span className="proj-toggle__name">{project.name}</span>
+            <span className="sr-only">, </span>
+            <span className="proj-tag">{project.service ?? project.type}</span>
+          </span>
           <span aria-hidden="true" className="proj-toggle__icon" />
         </button>
       </h3>
@@ -196,21 +200,6 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
       <div id={panelId} role="region" aria-labelledby={buttonId} className="proj-panel">
         <div className="proj-panel__clip">
           <div className="proj-body">
-            <div className="proj-body__meta">
-              {project.logo && (
-                <img
-                  className="proj-body__logo"
-                  src={project.logo.src}
-                  width={project.logo.width}
-                  height={project.logo.height}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <p className="eyebrow proj-body__type">{project.type}</p>
-            </div>
-
             {/* Capturas decorativas en el listado: el caso de estudio las describe */}
             <div ref={mediaRef} className="proj-media" aria-hidden="true">
               {project.images.map((image, i) => (
@@ -228,26 +217,23 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
             </div>
 
             <div className="proj-body__info">
-              {project.service && <p className="proj-body__service">{project.service}</p>}
               <p className="proj-body__desc">{project.description}</p>
-              {project.route !== undefined ? (
-                <Button
-                  aria-haspopup="dialog"
-                  onClick={(event) => onView(event.currentTarget)}
-                  className="proj-body__cta"
-                >
-                  {project.routeLabel}
-                </Button>
-              ) : (
-                <Button
-                  aria-haspopup="dialog"
-                  onClick={(event) => onView(event.currentTarget)}
-                  className="proj-body__cta"
-                >
-                  {s.viewLabel}
-                  <span className="sr-only">: {project.name}</span>
-                </Button>
+              {project.route === undefined && (
+                <ul className="proj-body__tags">
+                  <li className="proj-tag">{project.category}</li>
+                  <li className="proj-tag">{project.platform}</li>
+                </ul>
               )}
+              <Button aria-haspopup="dialog" onClick={(event) => onView(event.currentTarget)}>
+                {project.route !== undefined ? (
+                  project.routeLabel
+                ) : (
+                  <>
+                    {s.viewLabel}
+                    <span className="sr-only">: {project.name}</span>
+                  </>
+                )}
+              </Button>
             </div>
           </div>
         </div>

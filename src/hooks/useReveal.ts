@@ -8,6 +8,9 @@ import { useLayoutEffect } from 'react';
  *   los elementos [data-reveal]. Sin JS o con movimiento reducido, todo
  *   se ve desde el inicio.
  * - Cada elemento aparece una sola vez y deja de observarse.
+ * - data-reveal="entrada": el elemento queda quieto y solo dispara la entrada
+ *   de su contenido (index.css: Quiénes somos y las tarjetas de Proyectos). Se
+ *   anima aunque ya esté en pantalla al llegar.
  * - `key` (la vista actual): al cambiar, se buscan los elementos de la vista nueva.
  *   Corre antes de pintar: lo que ya está en pantalla se muestra de entrada
  *   y entra con el fundido de la vista (si no, el cambio se vería vacío).
@@ -36,7 +39,7 @@ export function useReveal(key?: string) {
     const limit = window.innerHeight * 0.92;
     elements.forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < limit && r.bottom > 0) el.classList.add('is-visible');
+      if (el.dataset.reveal !== 'entrada' && r.top < limit && r.bottom > 0) el.classList.add('is-visible');
       else observer.observe(el);
     });
 

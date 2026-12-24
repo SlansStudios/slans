@@ -1,6 +1,7 @@
+import { Fragment } from 'react';
 import { brand, founderName, founderPhoto, projects, whoSection } from '../config/site';
 import { sitioHref } from '../lib/route';
-import { revealStep } from '../lib/style';
+import { cssVar, revealStep } from '../lib/style';
 import StudioVideo from './StudioVideo';
 import { Button } from './ui/Button';
 import Section from './ui/Section';
@@ -11,6 +12,8 @@ import Section from './ui/Section';
  * Texto y botón a la izquierda, video 16:9 a la derecha; en celular, el
  * video debajo. Con el video oculto (whoSection.video.visible) y sin foto,
  * la columna derecha no se dibuja.
+ * Entrada (index.css, "Quiénes somos: entrada"): el título sube palabra por
+ * palabra, el párrafo pasa de borroso a nítido y el video crece desde el centro.
  * El botón "Ver nuestros trabajos" lleva con scroll suave a la sección
  * Proyectos (/sitio/proyectos); si no hay proyectos cargados, no aparece.
  */
@@ -29,14 +32,21 @@ export default function WhoWeAre() {
     >
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className={hasAside ? 'lg:col-span-5' : 'lg:col-span-8'}>
-          <h1 id="quienes-somos-title" data-reveal className="text-h2">
-            {whoSection.title}
+          <h1 id="quienes-somos-title" data-reveal="entrada" className="text-h2">
+            {whoSection.title.split(' ').map((word, index) => (
+              <Fragment key={word}>
+                {index > 0 && ' '}
+                <span className="who-word" style={cssVar('--i', index)}>
+                  {word}
+                </span>
+              </Fragment>
+            ))}
           </h1>
           <div className="mt-8 space-y-5 text-lead text-muted">
-            {whoSection.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} data-reveal style={revealStep(index + 1)} className="max-w-(--container-prose)">
-                {paragraph}
-              </p>
+            {whoSection.paragraphs.map((paragraph) => (
+              <div key={paragraph} data-reveal="entrada" className="max-w-(--container-prose)">
+                <p className="who-text">{paragraph}</p>
+              </div>
             ))}
           </div>
           {projects.length > 0 && (
@@ -49,7 +59,7 @@ export default function WhoWeAre() {
         </div>
 
         {hasAside && (
-          <div data-reveal style={revealStep(1)} className="lg:col-span-6 lg:col-start-7">
+          <div data-reveal="entrada" className="lg:col-span-6 lg:col-start-7">
             {/* Foto opcional: si no está configurada, no se reserva ningún espacio */}
             {hasPhoto && (
               <figure className="mb-8 overflow-hidden rounded-lg border border-line">
@@ -64,7 +74,11 @@ export default function WhoWeAre() {
                 />
               </figure>
             )}
-            {showVideo && <StudioVideo />}
+            {showVideo && (
+              <div className="who-video">
+                <StudioVideo />
+              </div>
+            )}
           </div>
         )}
       </div>
