@@ -27,7 +27,7 @@ export interface Service {
   number: string;
   title: string;
   description: string;
-  /** "Qué recibís": 2 o 3 líneas concretas. */
+  /** "Qué recibís": de 2 a 4 líneas concretas. */
   includes: string[];
   /** "Para quién es". */
   audience: string;
@@ -97,7 +97,7 @@ interface ProjectBase {
   name: string;
   /** Etiqueta del listado. */
   type: ProjectType;
-  /** Plan contratado (opcional): etiqueta de la tarjeta abierta. Sin plan se muestra `type`. */
+  /** Plan contratado (opcional): etiqueta de la tarjeta. Sin plan se muestra `type`. */
   service?: string;
   /** Degradado de su tarjeta (135°, de `from` a `to`), con texto blanco encima. */
   color: { from: string; to: string };
@@ -566,6 +566,7 @@ export const services: Service[] = [
     includes: [
       'Análisis inicial del negocio y propuesta de campañas.',
       'Definición de públicos y configuración de las campañas.',
+      'Armado y adaptación de los anuncios (historias, reels y feed) a partir de tu material. Te decimos qué filmar.',
       'Seguimiento según el servicio contratado.',
     ],
     audience: 'Marcas que quieren crecer a través de publicidad digital.',
@@ -684,8 +685,8 @@ const capturasProyecto = (id: string, captions: string[]): ProjectImage[] =>
   });
 
 /**
- * Proyectos reales, en el orden en que se muestran (todos arrancan
- * cerrados). Vacío = no se muestran ni la sección ni su enlace del menú.
+ * Proyectos reales, en el orden en que se muestran (el primero arranca
+ * abierto). Vacío = no se muestran ni la sección ni su enlace del menú.
  * Solo trabajos reales: nada de clientes, cifras ni testimonios inventados.
  *
  * Para agregar uno (no hace falta tocar componentes):

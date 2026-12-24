@@ -52,9 +52,9 @@ function keepInPlace(el: HTMLElement) {
 
 /**
  * Proyectos (/sitio/proyectos): sección propia, entre Quiénes somos y
- * Servicios. Tarjetas de color apiladas, en forma de acordeón: arrancan todas
- * cerradas y solo puede haber una abierta a la vez; las demás quedan como
- * franjas (número, nombre y "+"). Cada franja es un botón (aria-expanded /
+ * Servicios. Tarjetas de color apiladas, en forma de acordeón: arranca abierta
+ * la primera y solo puede haber una abierta a la vez; las demás quedan como
+ * franjas (número, nombre, plan y "+"). Cada franja es un botón (aria-expanded /
  * aria-controls): funciona con clic, toque y teclado.
  * "Ver proyecto" abre el caso de estudio (CaseStudyModal); Slans Lab (route)
  * abre la ventana del Lab (LabModal) en lugar de cambiar de página.
@@ -62,7 +62,7 @@ function keepInPlace(el: HTMLElement) {
  * Todos los datos, colores incluidos, vienen de `projects` (src/config/site.ts).
  */
 export default function Projects() {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(projects[0]?.id ?? null);
   const [caseProject, setCaseProject] = useState<CaseProject | null>(null);
   const [labOpen, setLabOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -121,8 +121,8 @@ interface ItemProps {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
- * Una tarjeta. Cerrada: franja con número, nombre y "+". Abierta: "−" y, debajo,
- * las capturas que rotan, la descripción, las etiquetas (el plan, primero) y el
+ * Una tarjeta. Cerrada: franja con número, nombre, plan y "+". Abierta: "−" y,
+ * debajo (el plan pasa de la franja al contenido), las capturas que rotan, la descripción, las etiquetas (el plan, primero) y el
  * botón.
  * Las capturas se precargan y rotan solo con la tarjeta abierta y en pantalla.
  */
@@ -189,7 +189,15 @@ function ProjectItem({ project, index, open, canRotate, onToggle, onView }: Item
           <span aria-hidden="true" className="proj-toggle__number">
             {pad(index + 1)}
           </span>
-          <span className="proj-toggle__name">{project.name}</span>
+          <span className="proj-toggle__text">
+            <span className="proj-toggle__name">{project.name}</span>
+            <span className="proj-toggle__plan">
+              <span className="proj-toggle__plan-clip">
+                <span className="sr-only">, </span>
+                <span className="proj-tag">{project.service ?? project.type}</span>
+              </span>
+            </span>
+          </span>
           <span aria-hidden="true" className="proj-toggle__icon" />
         </button>
       </h3>
