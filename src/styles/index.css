@@ -204,8 +204,8 @@ html[data-fx='bajo'] .header-backdrop {
   --footer-bg-0: var(--color-bg);
   --footer-bg-1: #5a48b8;
   --footer-bg-2: #907ae8;
-  --footer-bg-3: #b3a4f5;
-  --footer-bg-4: #ece6ff;
+  --footer-bg-3: #907ae8;
+  --footer-bg-4: #907ae8;
   --footer-ink: #101014;
   --footer-title: rgb(16 16 20 / 0.85); /* títulos de columnas: con 0,7 no llega a AA */
   --footer-line: rgb(16 16 20 / 0.45);
