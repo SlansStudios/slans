@@ -143,6 +143,9 @@ function announce(text: string) {
   window.setTimeout(() => (region.textContent = text), 60);
 }
 
+/** Cuadro pendiente de goToSection: una navegación nueva lo cancela, para que no la pise. */
+let reubicacion = 0;
+
 function goToSection(id: string, smooth: boolean, moveFocus: boolean) {
   const el = document.getElementById(id);
   if (!el) {
@@ -150,7 +153,18 @@ function goToSection(id: string, smooth: boolean, moveFocus: boolean) {
     return false;
   }
   const behavior = smooth && !reducedMotion() ? 'smooth' : 'instant';
-  el.scrollIntoView({ behavior, block: 'start' });
+  const html = document.documentElement;
+  if (behavior === 'smooth' && !html.hasAttribute('data-altos-reales')) {
+    // Con el alto estimado de content-visibility, las secciones cambian de alto
+    // a mitad de camino y el scroll termina en otra. Desde acá miden su alto
+    // real (index.css), y el scroll arranca cuando la página ya se acomodó.
+    html.setAttribute('data-altos-reales', '');
+    reubicacion = requestAnimationFrame(() => {
+      reubicacion = requestAnimationFrame(() => el.scrollIntoView({ behavior, block: 'start' }));
+    });
+  } else {
+    el.scrollIntoView({ behavior, block: 'start' });
+  }
   if (behavior === 'instant') {
     // Las secciones de arriba toman su alto real recién al dibujarse
     // (content-visibility) y corren la página: se reubica en los cuadros siguientes.
@@ -158,9 +172,9 @@ function goToSection(id: string, smooth: boolean, moveFocus: boolean) {
     const settle = () => {
       if (!el.isConnected) return;
       el.scrollIntoView({ behavior: 'instant', block: 'start' });
-      if (--frames > 0) requestAnimationFrame(settle);
+      if (--frames > 0) reubicacion = requestAnimationFrame(settle);
     };
-    requestAnimationFrame(settle);
+    reubicacion = requestAnimationFrame(settle);
   }
   if (moveFocus) focusEl(el.querySelector<HTMLElement>('h1, h2, h3') ?? el);
   return true;
@@ -257,6 +271,7 @@ export function useViewRouter(): Route {
     if (handled.current === route.seq) return;
     const initial = handled.current === -1;
     handled.current = route.seq;
+    cancelAnimationFrame(reubicacion);
     current.current = route;
     document.title = views[route.view].title;
     updateMeta(route);

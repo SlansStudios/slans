@@ -191,6 +191,11 @@ html[data-fx='bajo'] .header-backdrop {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+/* Desde el primer scroll suave a una sección (src/lib/route.ts) miden su alto
+   real: si lo tomaran a mitad de camino, el destino se correría. */
+html[data-altos-reales] :is(#servicios, #proceso, #proyectos, #preguntas, #contacto, #root footer) {
+  content-visibility: visible;
+}
 
 /* Variables de layout usadas fuera de utilidades */
 :root {
