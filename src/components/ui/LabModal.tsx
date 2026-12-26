@@ -16,8 +16,8 @@ interface Props {
 
 /**
  * Ventana del Lab: se abre desde Proyectos ("Entrar al Lab") en lugar de
- * cambiar de página. Muestra los bocetos; cada tarjeta lleva al boceto en la
- * misma pestaña. Mismo <dialog> y comportamiento que el caso de estudio:
+ * cambiar de página. Muestra los bocetos: los del sitio se abren en la misma
+ * pestaña y las webs completas en una nueva (la ventana queda abierta atrás). Mismo <dialog> y comportamiento que el caso de estudio:
  * se cierra con la X, con Escape o con un clic fuera.
  */
 export default function LabModal({ open, onClose, returnFocusRef }: Props) {
@@ -42,10 +42,10 @@ export default function LabModal({ open, onClose, returnFocusRef }: Props) {
         event.preventDefault();
         onClose();
       }}
-      // Al elegir un boceto, la ventana se cierra antes de cambiar de página (así
+      // Al elegir un boceto del sitio, la ventana se cierra antes de cambiar de página (así
       // devuelve el scroll del sitio y no lo arrastra a la página del boceto).
       onClickCapture={(event) => {
-        if ((event.target as Element).closest('a[href]')) onClose();
+        if ((event.target as Element).closest('a[href]:not([target="_blank"])')) onClose();
       }}
       onPointerDown={(event) => (pressedOnBackdrop.current = event.target === event.currentTarget)}
       onClick={(event) => {

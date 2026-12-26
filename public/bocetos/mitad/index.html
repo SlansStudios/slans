@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitad, café de barrio</title>
+<meta name="description" content="Elegí cuánto café querés y pedilo para retirar.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#101014">
+<meta property="og:title" content="Mitad, cafetería. Diseño de Slans Studio">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slansstudios.com/bocetos/mitad/">
+<meta property="og:image" content="https://slansstudios.com/bocetos/mitad/img/slans/compartir.jpg">
+<style>
+@font-face{font-family:"Anybody";src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --azul:#1F35D1; --azul-hondo:#131F86; --azul-claro:#C9D1FF;
+  --leche:#F4F5F9; --blanco:#FFFFFF; --cafe:#2B130A; --caramelo:#C98F5B;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--azul-hondo);background:var(--leche);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.disp{font-family:Anybody,sans-serif;font-weight:900;line-height:.95;letter-spacing:-.01em}
+h2.disp{font-size:clamp(44px,5.6vw,80px);color:var(--azul);text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:28px;font-weight:650;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),background .2s}
+.btn:active{transform:scale(.96)}
+.btn-azul{background:var(--azul);color:#fff}.btn-azul:hover{background:var(--azul-hondo)}
+
+/* ---------- portada ---------- */
+.hero{--bg:#BF8656;--ink:#0A1150;position:relative;isolation:isolate;background:var(--bg);color:var(--ink);height:max(100svh - var(--sl),760px);max-height:1000px;overflow:hidden;display:flex;flex-direction:column}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:26px var(--pad) 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:30px}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;align-items:center;gap:34px;font-weight:600}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.pedido{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px 0 20px;border:2px solid currentColor;border-radius:24px;font-weight:650}
+.pedido b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700}
+.menu-btn{display:none;width:44px;height:44px;place-items:center}.menu-btn svg{width:26px;height:26px}
+.hoja{position:fixed;inset:var(--sl) 0 0;z-index:50;background:var(--azul);color:#fff;display:none;flex-direction:column;padding:20px var(--pad);gap:6px}.hoja.on{display:flex}.hoja a{font-family:Anybody;font-weight:900;font-size:44px;line-height:1.25;text-decoration:none}.hoja button{align-self:flex-end;width:44px;height:44px;display:grid;place-items:center;margin-bottom:24px}.hoja svg{width:22px;height:22px}
+.hero-txt{position:relative;z-index:2;padding:34px var(--pad) 0}
+.hero h1{font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.nombre{width:100%;font-size:clamp(64px,14.2vw,216px);margin-top:6px;margin-left:-.02em;white-space:nowrap;line-height:.98}
+.hero-info{display:flex;flex-direction:column;gap:22px;align-items:flex-start;max-width:400px;margin-top:26px}
+.hero-info p{font-size:20px;line-height:1.4}
+.receta{display:flex;gap:28px;font-size:16px;font-weight:600}
+.receta span{display:flex;flex-direction:column;gap:2px}
+.receta b{font-family:Anybody;font-weight:800;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.fotos{position:absolute;inset:0;z-index:-1}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% 100%;opacity:0}
+.fotos .som{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(10,20,96,0) 0%,rgba(10,20,96,.62) 100%)}
+.azulejos{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.22) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.22) 2px,transparent 2px);background-size:88px 88px;background-position:-2px -2px}
+.desliza{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:28px;color:#fff}
+.desliza .rot{display:flex;justify-content:space-between;font-weight:650;font-size:17px;text-shadow:0 1px 8px rgba(8,14,80,.7)}
+.pista{position:relative;height:52px;margin:0}
+.riel{position:absolute;left:0;right:0;top:20px;height:12px;border-radius:6px;background:linear-gradient(90deg,#FFF9F0 0%,#EBCFAE 22%,#C98F5B 48%,#6B3A20 72%,#210D06 100%);box-shadow:0 0 0 3px #fff,0 4px 14px rgba(6,12,70,.5)}
+.perilla{position:absolute;top:0;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(9,15,70,.45);display:grid;place-items:center;pointer-events:none;transition:transform .2s}
+.perilla i{width:36px;height:36px;border-radius:50%;background:var(--taza,#8B5530);box-shadow:inset 0 0 0 4px rgba(255,255,255,.22)}
+.pista input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab}
+.pista input:active{cursor:grabbing}
+.pista input:active~.perilla{transform:scale(1.14)}
+.pista input:focus-visible~.perilla{outline:3px solid #fff;outline-offset:4px}
+.paradas{display:flex;justify-content:space-between;margin:2px -40px 0}
+.paradas button{width:112px;min-height:32px;font-weight:600;font-size:15px;color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(8,14,80,.8);transition:opacity .2s}
+.paradas button[aria-pressed=true],.paradas button:hover{opacity:1}
+.paradas button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* ---------- carta ---------- */
+.carta{display:grid;grid-template-columns:380px minmax(0,1fr);gap:72px;padding:120px var(--pad) 130px;max-width:1440px;margin:auto}
+.carta-izq{display:flex;flex-direction:column;gap:28px;align-items:flex-start;position:sticky;top:calc(48px + var(--sl));align-self:start}
+.carta-izq h2.disp{font-size:clamp(44px,5vw,72px);white-space:nowrap}
+.filtros{display:flex;flex-wrap:wrap;gap:10px}
+.filtros button{min-height:46px;padding:0 20px;border-radius:23px;border:2px solid var(--azul);color:var(--azul);font-weight:650;font-size:16px}
+.filtros button[aria-pressed=true]{background:var(--azul);color:#fff}
+.previa{width:340px;height:340px;border-radius:50%;display:grid;place-items:center;overflow:hidden;margin-top:12px;transition:background .35s}
+.previa img{width:340px;height:340px;border-radius:50%}
+.lista{list-style:none;padding:0;display:flex;flex-direction:column}
+.fila{display:flex;align-items:center;gap:26px;padding:16px 0;border-top:2px solid rgba(31,53,209,.16);transition:background .2s}
+.fila:last-child{border-bottom:2px solid rgba(31,53,209,.16)}
+.ico{flex:none;width:64px;height:64px;display:grid;place-items:center}
+.ico img{width:64px;height:64px;border-radius:50%}
+.que{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.que strong{font-family:Anybody;font-weight:850;font-size:32px;line-height:1.1;color:var(--azul)}
+.que span{font-size:16px;line-height:1.4;color:#3B4690}
+.fila .precio{font-family:Anybody;font-weight:700;font-size:21px;color:var(--azul-hondo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mas{flex:none;width:48px;height:48px;border-radius:50%;background:var(--azul-claro);color:var(--azul);display:grid;place-items:center;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.9,.3,1.5)}
+.mas:hover,.mas.ok{background:var(--azul);color:#fff}.mas:active{transform:scale(.88)}
+.mas svg{width:20px;height:20px}
+
+/* ---------- vitrina ---------- */
+.vitrina{position:relative;background:var(--azul);color:#fff;padding:104px 0 112px;overflow:hidden}
+.vitrina .azulejos{background-size:120px 120px;opacity:.6}
+.vit-cab{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:0 var(--pad);max-width:1440px;margin:auto}
+.vit-cab div{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.vit-cab h2.disp{color:#fff}
+.vit-cab p{font-size:20px;color:#DDE2FF}
+.flechas{flex-direction:row!important;gap:12px!important}
+.flechas button{width:56px;height:56px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.flechas button:hover{background:#fff;color:var(--azul)}
+.flechas svg{width:22px;height:22px}
+.platos{position:relative;display:flex;gap:44px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:56px var(--pad) 10px;list-style:none;scroll-padding-left:var(--pad)}
+.platos::-webkit-scrollbar{display:none}
+.plato{flex:none;width:300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center}
+.plato .disco{width:300px;height:300px;border-radius:50%;box-shadow:0 26px 40px rgba(6,12,70,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.plato:hover .disco{transform:rotate(14deg) scale(1.03)}
+.disco.vacio{background:radial-gradient(circle,#F3F5F8 0 58%,#E3E7EF 60%,#FAFBFD 63%);border:6px solid #2A45E8;display:grid;place-items:center;color:#5A639E;font-weight:600;font-size:17px;line-height:1.35}
+.plato h3{font-family:Anybody;font-weight:850;font-size:26px;line-height:1.1}
+.plato p{font-size:17px;color:#DDE2FF}
+.plato div.t{display:flex;flex-direction:column;gap:6px;align-items:center}
+.quedan{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:18px;background:#fff;color:var(--azul);font-weight:650;font-size:15px}
+.quedan.poco{background:#FFD9B0;color:#6B2E06}
+
+/* ---------- hay lugar ---------- */
+.lugar{display:grid;grid-template-columns:1.12fr 1fr;background:var(--blanco)}
+.lugar .foto{min-height:720px;background:url(img/local.jpg) 40% center/cover}
+.lugar .panel{display:flex;flex-direction:column;gap:30px;padding:88px var(--pad) 80px 72px;justify-content:center}
+.dias{display:flex;gap:24px;font-weight:650;font-size:17px}
+.dias button{min-height:44px;color:#5A639E;border-bottom:3px solid transparent}
+.dias button[aria-pressed=true]{color:var(--azul);border-color:var(--azul)}
+.estado{font-size:22px;line-height:1.35;color:var(--azul-hondo);min-height:60px}
+.estado b{color:var(--azul)}
+.barras{display:flex;align-items:flex-end;gap:7px;height:200px}
+.barras button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;align-items:stretch;font-size:14px;font-weight:600;color:#5A639E}
+.barras i{display:block;border-radius:8px 8px 3px 3px;background:var(--azul-claro);transition:height .5s cubic-bezier(.2,.8,.2,1),background .2s}
+.barras button:hover i{background:#93A1F5}
+.barras button[aria-pressed=true] i{background:var(--azul)}
+.barras button[aria-pressed=true]{color:var(--azul)}
+.cuentas{display:flex;gap:40px}
+.cuentas div{display:flex;flex-direction:column;gap:2px}
+.cuentas b{font-family:Anybody;font-weight:850;font-size:44px;line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
+.cuentas span{font-size:16px;color:#3B4690}
+
+/* ---------- tarjeta ---------- */
+.fiel{display:grid;grid-template-columns:1fr 1.25fr;background:#E9D3BC;align-items:stretch}
+.fiel .foto{min-height:680px;background:url(img/vaso.jpg) center 70%/cover}
+.fiel .panel{display:flex;flex-direction:column;gap:26px;align-items:flex-start;justify-content:center;padding:80px var(--pad) 80px 88px}
+.fiel p{font-size:20px;max-width:520px;color:#3A1D10}
+.tarjeta{width:100%;max-width:620px;background:#fff;border-radius:18px;padding:28px 32px 30px;box-shadow:0 24px 50px rgba(74,34,12,.22);display:flex;flex-direction:column;gap:24px}
+.tarjeta .cab{display:flex;justify-content:space-between;align-items:center;color:var(--azul)}
+.tarjeta .cab span{font-weight:600;font-size:16px}
+.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px}
+.sello{aspect-ratio:1;border-radius:50%;border:3px solid var(--azul);overflow:hidden;position:relative;display:grid;place-items:center;font-family:Anybody;font-weight:850;font-size:20px;color:var(--azul);background:#fff}
+.sello i{position:absolute;left:0;right:0;bottom:0;height:0;background:#7A4423;transition:height .7s cubic-bezier(.3,1.4,.5,1)}
+.sello.on i{height:52%}.sello.lleno i{height:100%}
+.sello em{position:relative;font-style:normal}
+.sello.on em{opacity:0}
+.sello.regalo{background:var(--azul);color:#fff;font-size:14px;line-height:1.05;text-align:center}
+
+/* ---------- pie ---------- */
+footer{background:var(--leche);padding:110px 0 0;overflow:hidden}
+.pie-datos{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:56px;padding:0 var(--pad);max-width:1440px;margin:auto}
+.pie-datos h3{font-family:Anybody;font-weight:850;font-size:24px;line-height:1.1;color:var(--azul);margin-bottom:16px}
+.pie-datos div{display:flex;flex-direction:column;align-items:flex-start}
+.horas{width:100%;border-collapse:collapse;max-width:320px}
+.horas td{padding:5px 0}.horas td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.horas .hoy td{font-weight:700;color:var(--azul)}
+.marca{position:relative;height:clamp(90px,23.2vw,334px);margin-top:64px}
+.marca svg{position:absolute;left:0;top:0;width:100%;height:auto}
+.creditos{background:var(--azul);color:#fff;padding:18px var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:15px}
+
+/* ---------- pedido ---------- */
+.velo{position:fixed;inset:var(--sl) 0 0;background:rgba(12,18,80,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.cajon{position:fixed;z-index:41;top:var(--sl);right:0;bottom:0;width:min(480px,100%);background:#fff;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1),visibility 0s .45s;display:flex;flex-direction:column;color:var(--azul-hondo)}
+.abierto .velo{opacity:1;pointer-events:auto}.abierto .cajon{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.caj-cab{display:flex;justify-content:space-between;align-items:center;padding:28px 32px 20px}
+.caj-cab h2{font-family:Anybody;font-weight:900;font-size:32px;line-height:1;color:var(--azul)}
+.cerrar{width:44px;height:44px;border-radius:50%;background:var(--leche);display:grid;place-items:center}
+.cerrar svg{width:18px;height:18px}
+.caj-cuerpo{flex:1;overflow:auto;padding:0 32px;display:flex;flex-direction:column;gap:28px}
+.items{list-style:none;padding:0;display:flex;flex-direction:column}
+.items li{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:2px solid rgba(31,53,209,.14)}
+.items .n{flex:1;display:flex;flex-direction:column}
+.items .n b{font-weight:650;font-size:18px;line-height:1.3}.items .n span{font-size:15px;color:#3B4690}
+.paso{display:flex;align-items:center;gap:4px;background:var(--leche);border-radius:22px;padding:4px}
+.paso button{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--azul);font-weight:700;font-size:20px;line-height:1}
+.paso b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.caj-cuerpo h3{font-weight:700;font-size:18px;margin-bottom:12px}
+.turnos{display:flex;flex-wrap:wrap;gap:8px}
+.turnos button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #C2CAF5;font-weight:600;font-size:16px}
+.turnos button[aria-pressed=true]{border-color:var(--azul);background:var(--azul);color:#fff}
+.campo{display:flex;flex-direction:column;gap:8px;font-weight:650}
+.campo input{height:52px;border:2px solid #C2CAF5;border-radius:12px;padding:0 16px;font-weight:500}
+.campo input:focus{outline:0;border-color:var(--azul)}
+.caj-pie{padding:20px 32px 28px;border-top:2px solid rgba(31,53,209,.14);display:flex;flex-direction:column;gap:16px}
+.caj-pie .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:18px}
+.caj-pie .tot b{font-family:Anybody;font-weight:850;font-size:32px;color:var(--azul);font-variant-numeric:tabular-nums}
+.vacio-txt{padding:20px 0;font-size:18px}
+.barra-movil{display:none}
+
+@media (max-width:900px){
+  .nav a{display:none}
+  .top{padding-top:18px}.logo{font-size:26px}.pedido{min-height:44px;padding-left:16px;font-size:16px}
+  .hero{height:max(100svh - var(--sl),732px);max-height:860px}
+  .menu-btn{display:grid}.nav{gap:8px}
+  .hero-txt{padding-top:24px;position:static;z-index:auto}.nombre{font-size:24vw;margin-top:4px;height:.98em;height:24vw;display:flex;align-items:flex-end;margin-bottom:8px}
+  .hero-info{max-width:none;gap:14px;margin-top:12px}.hero-info p{font-size:17px;max-width:330px}
+  .receta{gap:22px;font-size:14px}.receta b{font-size:22px}
+  .hero-info .btn{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:24px;background:#fff;color:var(--azul)}
+  .desliza{bottom:94px}
+  .paradas{display:none}
+  .carta{grid-template-columns:1fr;gap:34px;padding-top:80px;padding-bottom:80px}.carta-izq{position:static;gap:20px}
+  .fila{gap:14px;padding:14px 0}.que strong{font-size:23px}.que span{font-size:15px}.ico,.ico img{width:52px;height:52px}.fila .precio{font-size:17px}
+  .vitrina{padding:76px 0 80px}.flechas{display:none!important}.platos{gap:24px;padding-top:36px}.plato,.plato .disco{width:240px}.plato .disco{height:240px}.vit-cab p{font-size:18px}
+  .lugar,.fiel{grid-template-columns:1fr}.lugar .foto{min-height:300px}.lugar .panel,.fiel .panel{padding:56px var(--pad)}
+  .barras{gap:4px;height:170px}.barras button{font-size:12px}.previa{display:none}.cuentas{gap:26px}.cuentas b{font-size:36px}
+  .fiel .foto{min-height:360px}.tarjeta{padding:22px 20px}.sellos{gap:12px 8px}.sello{font-size:16px}.sello.regalo{font-size:12px}
+  .pie-datos{grid-template-columns:1fr;gap:40px}footer{padding-top:72px}.marca{margin-top:48px}.en-pie .barra-movil.on{transform:translateY(150%)}.creditos{flex-direction:column;gap:4px}
+  .barra-movil{position:fixed;z-index:30;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 24px;border-radius:30px;background:var(--azul);color:#fff;font-weight:650;box-shadow:0 0 0 3px #fff,0 12px 30px rgba(9,15,70,.4);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+  .barra-movil.on{transform:none}
+  .caj-cab,.caj-cuerpo,.caj-pie{padding-left:20px;padding-right:20px}
+}
+/* Pantallas de celular bajas (navegador de Instagram, barras visibles): los ml van en columna y no pisan el vaso */
+@media (max-width:900px) and (max-height:800px){.receta{flex-direction:column;gap:8px}}
+/* ---------- marco de Slans Studio: barra de arriba y pie. Colores y medidas de slansstudios.com ---------- */
+@font-face{font-family:"Manrope Slans";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Grotesk Slans";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--sl:52px;--sl-negro:#101014;--sl-violeta:#907ae8;--sl-medio:#5a48b8}
+html{scroll-padding-top:var(--sl)}
+.sl-barra{position:sticky;top:0;z-index:80;height:var(--sl);background:var(--sl-negro);color:#f7f7f8;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);font:600 15px/1 "Manrope Slans",system-ui,sans-serif;letter-spacing:0}
+.sl-barra a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap;transition:color .2s}
+.sl-barra a:hover{color:#b3a4f5}
+.sl-barra svg{width:18px;height:18px;transition:transform .25s cubic-bezier(.22,1,.36,1)}.sl-volver:hover svg{transform:translateX(-4px)}
+.sl-marca img{width:26px;height:33px;margin-top:-1px}.sl-marca .de{color:#a2a2b0;font-weight:500}
+.sl-barra :focus-visible,.sl-pie :focus-visible{outline:2px solid #b3a4f5;outline-offset:3px;border-radius:4px}
+.sl-pie{--aire:170px;--tinta:var(--sl-negro);--linea:rgb(16 16 20/.45);position:relative;isolation:isolate;overflow:clip;padding:var(--aire) var(--pad) 28px;color:var(--tinta);background:linear-gradient(180deg,var(--sl-negro) 0%,var(--sl-medio) min(14%,var(--aire)*.41),var(--sl-violeta) min(34%,var(--aire)));font:500 16px/1.5 "Manrope Slans",system-ui,sans-serif;letter-spacing:0;word-spacing:0}
+.sl-cols{max-width:1296px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4.4fr) repeat(3,minmax(0,2.2fr));gap:32px;padding-bottom:72px}
+.sl-logo{position:relative;display:inline-block;text-decoration:none}.sl-logo img{display:block;width:146px;height:80px;max-width:none;filter:brightness(0) invert(.065)}
+.sl-logo .v{display:none}.sl-logo .copia{display:none;position:absolute;inset:0}
+.sl-pie .lema{margin:16px 0 0;max-width:340px;font:700 20px/1.35 "Grotesk Slans","Manrope Slans",sans-serif;letter-spacing:-.015em}
+.sl-pie .aviso{margin:14px 0 0;max-width:340px}
+.sl-pie h2{margin:0 0 12px;font:700 12px/1.4 "Manrope Slans",sans-serif;letter-spacing:.14em;word-spacing:0;text-transform:uppercase;color:inherit}
+.sl-pie ul{list-style:none;margin:0;padding:0}.sl-pie li a{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:inherit;font-weight:600;text-decoration:underline transparent;text-underline-offset:6px;transition:text-decoration-color .2s}.sl-pie li a:hover{text-decoration-color:currentColor}
+.sl-pie .ic{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;max-width:none}.sl-pie .ic [r="0.6"]{fill:currentColor}
+.sl-fin{max-width:1296px;margin:0 auto;border-top:1px solid var(--linea);padding-top:26px;display:flex;justify-content:space-between;gap:12px 24px;font-size:14px}.sl-fin p{margin:0;font-size:14px;line-height:1.5;max-width:none}
+/* La primera vez espera negro con letras violetas; al llegar, el violeta sube y queda fijo (igual que en slansstudios.com) */
+.sl-pie[data-pie]{background:var(--sl-negro)}
+.sl-pie[data-pie]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--sl-negro) 0%,var(--sl-medio) min(14%,var(--aire)*.41),var(--sl-violeta) min(34%,var(--aire)));transform:translateY(100%) scaleY(var(--escala,1));transform-origin:top;will-change:transform;pointer-events:none}
+.sl-pie[data-pie=corre]::before{transform:none;transition:transform var(--dura) cubic-bezier(.22,1,.36,1)}
+.sl-pie[data-pie=espera]{--tinta:var(--sl-violeta);--linea:rgb(144 122 232/.45)}
+.sl-pie[data-pie=corre] :is(a,h2,p,li,.ic,.sl-fin){transition:color .25s linear var(--retardo,0s),border-color .25s linear var(--retardo,0s)}
+.sl-pie[data-pie] :is(h2,p,li){color:var(--tinta)}
+.sl-pie[data-pie] .sl-logo img{filter:none}.sl-pie[data-pie] .copia{display:block;clip-path:inset(var(--desde,9999px) 0 0 0)}.sl-pie[data-pie] .copia img{filter:brightness(0) invert(.065)}
+.sl-pie[data-pie=corre] .copia{clip-path:inset(var(--hasta) 0 0 0);transition:clip-path var(--dura) cubic-bezier(.22,1,.36,1)}
+@media (max-width:900px){.sl-cols{grid-template-columns:1fr 1fr;gap:40px 24px}.sl-cols>:first-child,.sl-cols>:last-child{grid-column:1/-1}}
+@media (max-width:600px){
+  :root{--sl:48px}.sl-barra{font-size:14px;gap:10px}.sl-marca .de{display:none}.sl-barra a{gap:8px}
+  .sl-pie{--aire:140px}.sl-cols{padding-bottom:48px}.sl-logo .h{display:none}.sl-logo .v{display:block;width:133px;height:160px}.sl-pie li a{min-height:44px}.sl-fin{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sl-barra" data-fig="Barra de Slans"><a class="sl-volver" href="/lab" data-slans><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Volver a Slans</a><a class="sl-marca" href="/" data-slans aria-label="Diseñado por Slans Studio, ir al inicio"><span class="de">Diseñado por</span><img src="img/slans/logo-symbol.webp" alt="" width="26" height="33" data-img="slans/logo-symbol"><span>Slans Studio</span></a></div>
+<section class="hero" id="inicio" data-fig="Portada">
+  <div class="fotos" id="fotos" aria-hidden="true"></div>
+  <header class="top">
+    <a class="logo disp" href="#inicio" aria-label="Mitad, inicio"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M3 17h28a14 14 0 0 1-28 0z" fill="currentColor"/></svg><span>Mitad</span></a>
+    <nav class="nav" aria-label="Principal"><a href="#carta">Carta</a><a href="#vitrina">Vitrina</a><a href="#lugar">¿Hay lugar?</a><a href="#pie">Dónde estamos</a>
+      <button class="pedido" data-abrir><span>Tu pedido</span><b data-cant>0</b></button><button class="menu-btn" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button></nav>
+  </header>
+  <div class="hero-txt">
+    <h1>¿Cuánto café querés hoy?</h1>
+    <div class="nombre disp" id="nombre" aria-live="polite">Cortado</div>
+    <div class="hero-info">
+      <p id="desc"></p>
+      <div class="receta" id="receta"></div>
+      <button class="btn btn-ink" id="sumarHero"></button>
+    </div>
+  </div>
+  <div class="desliza">
+    <div class="rot" aria-hidden="true"><span>Más leche</span><span>Más café</span></div>
+    <div class="pista"><div class="riel"></div>
+      <input id="nivel" type="range" min="0" max="6" step="0.01" value="4" aria-label="Cantidad de café, de más leche a más café">
+      <div class="perilla"><i></i></div></div>
+    <div class="paradas" id="paradas"></div>
+  </div>
+</section>
+
+<div class="hoja" id="hoja"><button aria-label="Cerrar menú"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><a href="#carta">Carta</a><a href="#vitrina">Vitrina</a><a href="#lugar">¿Hay lugar?</a><a href="#tarjeta">Tarjeta</a><a href="#pie">Dónde estamos</a></div>
+
+<section class="carta" id="carta" data-fig="Carta">
+  <div class="carta-izq">
+    <h2 class="disp">La carta</h2>
+    <p>Todo se puede pedir para retirar en el mostrador. Las leches de almendra y avena no tienen recargo.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="previa" id="previa" aria-hidden="true"></div>
+  </div>
+  <ul class="lista" id="lista"></ul>
+</section>
+
+<section class="vitrina" id="vitrina" data-fig="Vitrina">
+  <div class="azulejos" data-tiles="120"></div>
+  <div class="vit-cab"><div><h2 class="disp">En la vitrina, ahora</h2><p>Lo que ves es lo que hay. Se actualiza cada vez que sale una bandeja del horno.</p></div>
+    <div class="flechas"><button aria-label="Anteriores" data-mover="-1"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11H4M10 5l-6 6 6 6"/></svg></button><button aria-label="Siguientes" data-mover="1"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg></button></div></div>
+  <ul class="platos" id="platos"></ul>
+</section>
+
+<section class="lugar" id="lugar" data-fig="Hay lugar">
+  <div class="foto" role="img" aria-label="Interior del café con mostrador de azulejos azules" data-img="local"></div>
+  <div class="panel">
+    <h2 class="disp">¿Hay lugar?</h2>
+    <div class="dias" id="dias"></div>
+    <p class="estado" id="estado" aria-live="polite"></p>
+    <div class="barras" id="barras"></div>
+    <div class="cuentas" id="cuentas"></div>
+  </div>
+</section>
+
+<section class="fiel" id="tarjeta" data-fig="Tarjeta de la casa">
+  <div class="foto" role="img" aria-label="Leche cayendo en un vaso de café sobre azulejos azules" data-img="vaso"></div>
+  <div class="panel">
+    <h2 class="disp">El décimo va de la casa</h2>
+    <p>La tarjeta vive en tu teléfono. Mostrala en el mostrador y se carga un sello con cada café.</p>
+    <div class="tarjeta"><div class="cab"><div class="logo disp" style="font-size:24px"><svg viewBox="0 0 34 34" style="width:26px;height:26px" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M3 17h28a14 14 0 0 1-28 0z" fill="currentColor"/></svg><span>Mitad</span></div><span id="llevas"></span></div>
+      <div class="sellos" id="sellos"></div></div>
+    <button class="btn btn-azul" id="sellar">Probar un sello</button>
+  </div>
+</section>
+
+<footer id="pie" data-fig="Pie">
+  <div class="pie-datos">
+    <div><h3>Dónde estamos</h3><p>Pasaje del Molino 214, esquina plaza<br>A dos cuadras de la estación</p><p style="margin-top:16px"><a href="#pie">Cómo llegar</a></p></div>
+    <div><h3>Horarios</h3><table class="horas"><tr><td>Lunes a jueves</td><td>8 a 20 h</td></tr><tr class="hoy"><td>Viernes</td><td>8 a 21 h</td></tr><tr><td>Sábado</td><td>9 a 21 h</td></tr><tr><td>Domingo</td><td>9 a 14 h</td></tr></table></div>
+    <div><h3>Hablemos</h3><p><a href="#pie">WhatsApp</a></p><p><a href="#pie">Instagram</a></p><p>hola@mitad.cafe</p></div>
+  </div>
+  <div class="marca" id="marca" aria-hidden="true"></div>
+  <div class="creditos"><span>Mitad café, mitad barrio.</span><span>hola@mitad.cafe</span></div>
+</footer>
+<footer class="sl-pie" aria-label="Slans Studio" data-fig="Pie de Slans">
+  <div class="sl-cols">
+    <div><a class="sl-logo" href="/" data-slans><img class="h" src="img/slans/logo-horizontal.webp" alt="Slans Studio" width="146" height="80"><img class="v" src="img/slans/logo-vertical.webp" alt="Slans Studio" width="133" height="160"><span class="copia" aria-hidden="true"><img class="h" src="img/slans/logo-horizontal.webp" alt="" width="146" height="80"><img class="v" src="img/slans/logo-vertical.webp" alt="" width="133" height="160"></span></a>
+      <p class="lema">Web, ecommerce y publicidad. Con identidad propia.</p>
+      <p class="aviso">Mitad es un boceto de Slans Lab. La marca, los precios y los datos son inventados.</p></div>
+    <nav aria-label="Slans Lab"><h2>Slans Lab</h2><ul><li><a href="../la-larga/" data-slans>Ver La Larga, restaurante</a></li><li><a href="/lab" data-slans>Otros bocetos</a></li></ul></nav>
+    <nav aria-label="Slans Studio"><h2>El estudio</h2><ul><li><a href="/sitio/proyectos" data-slans>Proyectos</a></li><li><a href="/sitio/servicios" data-slans>Servicios</a></li><li><a href="/sitio/contacto" data-slans>Contacto</a></li></ul></nav>
+    <div><h2>Contacto</h2><ul><li><a href="https://wa.me/5492215975348?text=Hola%2C%20vi%20el%20boceto%20de%20Mitad%20en%20Slans%20Lab%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.6 21.4Z"/> <g transform="translate(6.6 6.6) scale(0.45)" stroke-width="3.6"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></g></svg>Quiero una web así</a></li><li><a href="https://www.instagram.com/slansstudios/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25"/> <circle cx="12" cy="12" r="4.2"/> <circle cx="17.4" cy="6.6" r="0.6"/></svg>Instagram</a></li><li><a href="mailto:slanscontacto@gmail.com">slanscontacto@gmail.com</a></li></ul></div>
+  </div>
+  <div class="sl-fin"><p>© 2026 Slans Studio. Todos los derechos reservados.</p><p>Diseño, comunicación y estrategia.</p></div>
+</footer>
+
+<button class="barra-movil" data-abrir><span>Ver pedido (<span data-cant>0</span>)</span><span data-total>$0</span></button>
+<div class="velo" data-cerrar></div>
+<aside class="cajon" role="dialog" aria-modal="true" aria-label="Tu pedido" data-fig="Pedido">
+  <div class="caj-cab"><h2>Tu pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <div class="caj-cuerpo">
+    <ul class="items" id="items"></ul>
+    <div><h3>¿Cuándo pasás?</h3><div class="turnos" id="turnos"></div></div>
+    <label class="campo">Tu nombre<input id="quien" autocomplete="given-name" placeholder="Para llamarte cuando esté listo"></label>
+  </div>
+  <div class="caj-pie"><div class="tot"><span>Total</span><b data-total>$0</b></div><button class="btn btn-azul" id="enviar">Enviar pedido por WhatsApp</button></div>
+</aside>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pesos=n=>'$'+n.toLocaleString('es-AR');
+/* c, l, e = ml de café, leche y espuma · w = ancho de la letra · fotos en img/k: <id>.jpg escritorio, -m celular, -c círculo */
+const CAFES=[
+ {id:'lagrima',n:'Lágrima',c:15,l:150,e:20,w:138,p:3600,bg:'#E2D8CC',ink:'#1F35D1',taza:'#EAD2B6',d:'Leche caliente con apenas una gota de café. Para los que vienen por la medialuna.'},
+ {id:'latte',n:'Latte',c:30,l:190,e:15,w:140,p:4900,bg:'#DAC2A9',ink:'#182BB0',taza:'#DDB68C',d:'Suave y largo. El de quedarse leyendo en la ventana.'},
+ {id:'capuchino',n:'Capuchino',c:40,l:95,e:75,w:113,p:4900,bg:'#D6B491',ink:'#132090',taza:'#CF9F6E',d:'Tercios casi iguales y mucha espuma. Con cacao si lo pedís.'},
+ {id:'flat',n:'Flat white',c:55,l:105,e:8,w:112,p:4700,bg:'#C7A075',ink:'#0F1970',taza:'#B57C4B',d:'Doble de café con leche sedosa, casi sin espuma.'},
+ {id:'cortado',n:'Cortado',c:45,l:45,e:6,w:100,p:3600,bg:'#BF8656',ink:'#0A1150',taza:'#8F5630',d:'Mitad y mitad. El que nos dio el nombre.'},
+ {id:'espresso',n:'Espresso',c:38,l:0,e:4,w:72,p:3200,bg:'#43200E',ink:'#F6E7D6',taza:'#3A190C',d:'Corto, denso y con crema. Se toma en tres sorbos.'},
+ {id:'ristretto',n:'Ristretto',c:20,l:0,e:3,w:50,p:3200,bg:'#1B0C05',ink:'#F3DCC4',taza:'#180803',d:'La primera mitad del espresso, la más dulce y espesa.'}];
+const COMIDA=[
+ {id:'medialunas',n:'Medialunas',d:'De manteca, tibias. Van de a tres.',p:4200,img:'medialunas',t:['comer'],q:9,h:'Salieron 7:40'},
+ {id:'chipa',n:'Chipá',d:'Con queso sardo, recién horneado.',p:4400,img:'chipa',t:['comer','sin'],q:14,h:'Salieron 9:10'},
+ {id:'tostada',n:'Tostada de palta',d:'Pan de masa madre, palta y huevo.',p:8900,img:'tostada',t:['comer'],q:6,h:'Se arma en el momento'},
+ {id:'carrot',n:'Torta de zanahoria',d:'Con nueces y crema de queso.',p:6900,img:'carrot',t:['comer'],q:2,h:'Horneada ayer a la tarde'}];
+const FRIO=[{id:'cold',n:'Café frío',d:'Dieciocho horas de infusión, con hielo.',p:5200,c:170,l:0,e:0,w:120,t:['frio']},{id:'tonica',n:'Tónica y espresso',d:'Con rodaja de pomelo.',p:5600,c:38,l:0,e:0,w:86,agua:130,t:['frio']}];
+
+/* ---- portada ---- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{a=hex(a);b=hex(b);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const hero=$('.hero'),nivel=$('#nivel');let actual=-1;
+$('#fotos').innerHTML=CAFES.map(c=>`<picture><source media="(max-width:900px)" srcset="img/k/${c.id}-m.jpg"><img src="img/k/${c.id}.jpg" alt="" data-img="k/${c.id}"${c.id==='cortado'?' fetchpriority="high"':''}></picture>`).join('')+'<div class="som"></div>';
+const fotos=$$('#fotos img');
+$('#paradas').innerHTML=CAFES.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+function pintar(v){
+  const i=Math.min(5,Math.floor(v)),t=v-i,a=CAFES[i],b=CAFES[i+1],L=(x,y)=>x+(y-x)*t,r=Math.round(v),q=CAFES[r];
+  const ti=t<.42?0:t>.58?1:(t-.42)/.16; // la tinta cambia rápido para no perder contraste
+  hero.style.setProperty('--bg',mix(a.bg,b.bg,t));hero.style.setProperty('--ink',mix(a.ink,b.ink,i===4?ti:t));hero.style.setProperty('--taza',mix(a.taza,b.taza,t));
+  const m=Math.min(1,Math.max(0,(t-.38)/.24)); // fundido corto, para que casi siempre se vea un solo café
+  fotos.forEach((f,j)=>f.style.opacity=j===i?1:j===i+1?m:0);
+  $('.perilla').style.left=v/6*100+'%';
+  const nom=$('#nombre');nom.style.fontStretch=L(a.w,b.w)+'%';
+  if(r!==actual){actual=r;nom.textContent=q.n;$('#desc').textContent=q.d;nivel.setAttribute('aria-valuetext',q.n);
+    $('#receta').innerHTML=[['café',q.c],['leche',q.l],['espuma',q.e]].filter(x=>x[1]).map(([k,n])=>`<span><b>${n} ml</b>${k==='espuma'&&!q.l?'crema':k}</span>`).join('');
+    $('#sumarHero').textContent='Sumar al pedido, '+pesos(q.p);
+    $$('#paradas button').forEach((x,j)=>x.setAttribute('aria-pressed',j===r));}
+  ajustar();
+}
+/* el nombre siempre entra en el ancho disponible */
+function ajustar(){const n=$('#nombre'),s=n.firstElementChild||n;n.style.fontSize='';const d=n.parentElement,w=d.clientWidth-parseFloat(getComputedStyle(d).paddingLeft)*2,b=parseFloat(getComputedStyle(n).fontSize),a=n.scrollWidth;if(a>w)n.style.fontSize=(b*w/a).toFixed(2)+'px'}
+addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
+let anim;function ir(a){cancelAnimationFrame(anim);const de=+nivel.value,t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:650;
+  (function f(n){const k=Math.min(1,(n-t0)/D),s=1-Math.pow(1-k,3);nivel.value=de+(a-de)*s;pintar(+nivel.value);if(k<1)anim=requestAnimationFrame(f)})(t0)}
+nivel.addEventListener('input',()=>{cancelAnimationFrame(anim);pintar(+nivel.value)});
+nivel.addEventListener('change',()=>ir(Math.round(nivel.value)));
+nivel.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();ir(Math.max(0,Math.min(6,Math.round(nivel.value)+d)))}});
+$('#paradas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i)});
+pintar(4);
+/* ---- carta ---- */
+const src=x=>x.img?'c/'+x.img:'k/'+x.id+'-c';
+const TODO=[...CAFES.map(c=>({...c,t:['cafe'],d:c.d.split('. ')[0].replace(/\.$/,'')+'.'})),...FRIO,...COMIDA],porId=Object.fromEntries(TODO.map(x=>[x.id,x]));
+const MAS='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg>';
+let filtro='todo';
+const F=[['todo','Todo'],['cafe','Café'],['frio','Frío'],['comer','Para comer'],['sin','Sin TACC']];
+function carta(){$('#filtros').innerHTML=F.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===filtro}">${n}</button>`).join('');
+ $('#lista').innerHTML=TODO.filter(x=>filtro==='todo'||x.t.includes(filtro)).map(x=>`<li class="fila" data-k="${x.id}"><span class="ico"><img src="img/${src(x)}.jpg" alt="" data-img="${src(x)}"></span><span class="que"><strong style="font-stretch:${x.w||100}%">${x.n}</strong><span>${x.d}</span></span><span class="precio">${pesos(x.p)}</span><button class="mas" data-sumar="${x.id}" aria-label="Sumar ${x.n}">${MAS}</button></li>`).join('')}
+function previa(k){const x=porId[k],p=$('#previa');if(p.dataset.k===k)return;p.dataset.k=k;p.innerHTML=`<img src="img/${src(x)}.jpg" alt="" data-img="${src(x)}">`;const im=p.firstElementChild;im.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&im.animate([{transform:'translateY(26px) scale(.94)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'})}
+$('#lista').addEventListener('mouseover',e=>{const f=e.target.closest('.fila');if(f)previa(f.dataset.k)});$('#lista').addEventListener('focusin',e=>{const f=e.target.closest('.fila');if(f)previa(f.dataset.k)});
+$('#filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;carta()}});carta();previa('latte');
+/* ---- vitrina ---- */
+$('#platos').innerHTML=COMIDA.map(x=>`<li class="plato"><img class="disco" src="img/c/${x.img}.jpg" alt="${x.n}" data-img="c/${x.img}"><div class="t"><h3>${x.n}</h3><p>${x.h}, ${pesos(x.p)}</p></div><span class="quedan ${x.q<4?'poco':''}">${x.q<4?'Últimas '+x.q:'Quedan '+x.q}</span></li>`).join('')+`<li class="plato"><div class="disco vacio"><span>Se terminó.<br>Vuelve mañana<br>a las 8</span></div><div class="t"><h3>Alfajor de maicena</h3><p>Se fue a las 10:25</p></div><span class="quedan">Avisame cuando vuelva</span></li>`;
+$$('[data-mover]').forEach(b=>b.onclick=()=>$('#platos').scrollBy({left:b.dataset.mover*344,behavior:'smooth'}));
+/* ---- ocupación ---- */
+const OC={'Hoy, viernes':[35,62,70,48,40,55,42,38,66,92,88,60,34],'Sábado':[0,48,76,90,85,70,55,58,80,96,94,72,50],'Domingo':[0,40,72,95,90,64,20,0,0,0,0,0,0]};let dia='Hoy, viernes',hora=11;
+function lugar(){const o=OC[dia];$('#dias').innerHTML=Object.keys(OC).map(k=>`<button aria-pressed="${k===dia}">${k}</button>`).join('');
+ $('#barras').innerHTML=o.map((v,i)=>`<button data-h="${i+8}" aria-pressed="${i+8===hora}" aria-label="${i+8} horas, ${v}% ocupado"><i style="height:${Math.max(3,v*.8)}%"></i><span>${i+8}</span></button>`).join('');
+ const v=o[hora-8],lib=Math.round(14*(1-v/100)),txt=v===0?'cerrado':v<45?'tranquilo':v<75?'con movimiento':v<90?'casi lleno':'lleno, puede haber espera';
+ $('#estado').innerHTML=`<b>${dia}, ${hora} h: ${txt}.</b> ${v===0?'Probá otro horario.':v<75?'Buen momento para venir con la compu.':'Pedí para retirar y no hacés fila.'}`;
+ $('#cuentas').innerHTML=[[v?lib:0,'mesas libres'],[v?Math.round(lib/3):0,'con enchufe'],[v?Math.max(1,Math.round(6*(1-v/100))):0,'banquetas en la barra']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}
+$('#dias').onclick=e=>{const b=e.target.closest('button');if(b){dia=b.textContent;lugar()}};
+$('#barras').onclick=$('#barras').onmouseover=e=>{const b=e.target.closest('button');if(b&&+b.dataset.h!==hora){hora=+b.dataset.h;lugar()}};lugar();
+/* ---- tarjeta ---- */
+let sellos=6;function tarjeta(){const s=$('#sellos');if(!s.children.length)s.innerHTML=Array.from({length:10},(_,i)=>`<div class="sello ${i===9?'regalo':''}"><i></i><em>${i===9?'De la casa':i+1}</em></div>`).join('');
+ [...s.children].forEach((x,i)=>x.classList.toggle('on',i<sellos&&i<9));$('#llevas').textContent=sellos>=9?'El próximo es gratis':`Llevás ${sellos}, te faltan ${9-sellos}`}
+$('#sellar').onclick=()=>{sellos=sellos>=9?0:sellos+1;tarjeta()};tarjeta();
+const MARCA_W=1428.8,MARCA='M19.69 0V-213.3H157.76L203.29 -59.59H203.64L249.17 -213.3H387.24V0H302.89V-156.52H302.26L254.41 -1.39H152.53L104.67 -156.52H104.04V0ZM439.21 0V-185.71H523.63V0ZM439.21 -248.06H523.63V-199.38H439.21ZM705.45 3.05Q670.25 3.05 642.92 -10.36Q615.59 -23.78 615.59 -54.48V-130.56H551.79V-185.71H615.59V-232.32H699.74V-185.71H781.87V-130.56H699.74V-74.21Q699.74 -58.5 708.49 -53.71Q717.23 -48.92 732.46 -48.92Q749 -48.92 766.86 -55.46V-3.41Q737.86 3.05 705.45 3.05ZM916.76 2.69Q891 2.69 871.16 -1.09Q851.32 -4.87 837.37 -12.41Q823.41 -19.94 816.32 -31.27Q809.22 -42.61 809.22 -57.44Q809.22 -71.88 816.42 -82.6Q823.62 -93.32 838.02 -100.48Q852.42 -107.63 873.82 -111.27Q895.22 -114.91 923.33 -114.91H1002.06V-116.17Q1002.06 -122.42 995.58 -126.55Q989.11 -130.69 977.23 -132.87Q965.36 -135.04 948.83 -135.04Q937.6 -135.04 926.28 -133.36Q914.96 -131.68 906.1 -128.38Q897.24 -125.08 892.79 -120.35L813.39 -155.11Q820.34 -162.57 834.84 -168.65Q849.34 -174.73 868.17 -178.88Q886.99 -183.03 907.73 -185.38Q928.46 -187.72 948.16 -187.72Q993.06 -187.72 1023.77 -178.83Q1054.49 -169.94 1070.38 -152.41Q1086.28 -134.88 1086.28 -108.5V0H1012.5L1006.3 -24.48Q1001.61 -18.49 992.69 -13.6Q983.77 -8.71 971.83 -5.05Q959.89 -1.38 945.82 0.65Q931.75 2.69 916.76 2.69ZM931.71 -46.34Q945.26 -46.34 958.86 -49.08Q972.47 -51.82 983.43 -56.82Q994.39 -61.82 1000.11 -67.9V-72.99H931.99Q922.02 -72.99 914.69 -72.24Q907.37 -71.49 902.78 -70.07Q898.2 -68.65 895.94 -66.05Q893.67 -63.45 893.67 -59.76Q893.67 -56.11 896.2 -53.65Q898.72 -51.19 903.7 -49.62Q908.68 -48.04 915.77 -47.19Q922.86 -46.34 931.71 -46.34ZM1318.03 0 1317.24 -17.29Q1317.21 -17.28 1317.1 -17.22Q1281.82 1.35 1232.58 1.35Q1183.63 1.35 1152.76 -22.45Q1121.89 -46.25 1121.89 -93.45Q1121.89 -140.65 1152.76 -164.01Q1183.63 -187.37 1232.58 -187.37Q1281.68 -187.37 1316.89 -168.81V-248.06H1400.72V0ZM1316.89 -101.75Q1316.89 -112.48 1298.96 -122.37Q1281.02 -132.26 1259.06 -132.26Q1234.33 -132.26 1220.98 -122.51Q1207.63 -112.75 1207.63 -92.89Q1207.63 -73.07 1220.98 -63.32Q1234.33 -53.57 1259.06 -53.57Q1281.02 -53.57 1298.96 -63.6Q1316.89 -73.63 1316.89 -84.44V-101.75Z';
+/* ---- marca del pie: letras llenas hasta la mitad ---- */
+$('#marca').innerHTML=`<svg viewBox="0 0 1440 336"><defs><clipPath id="mk"><rect x="-720" y="-126" width="2880" height="200"/></clipPath></defs><g transform="translate(${(1440-MARCA_W)/2} 322)"><path d="${MARCA}" fill="none" stroke="#1F35D1" stroke-width="5"/><path d="${MARCA}" fill="#1F35D1" clip-path="url(#mk)"/></g></svg>`;
+/* ---- pedido ---- */
+const ped=new Map();let turno='En 10 min';
+function pedido(){let n=0,t=0;ped.forEach((q,k)=>{n+=q;t+=q*porId[k].p});$$('[data-cant]').forEach(x=>x.textContent=n);$$('[data-total]').forEach(x=>x.textContent=pesos(t));$('.barra-movil').classList.toggle('on',n>0);
+ $('#items').innerHTML=n?[...ped].map(([k,q])=>`<li><span class="n"><b>${porId[k].n}</b><span>${pesos(porId[k].p*q)}</span></span><span class="paso"><button data-menos="${k}" aria-label="Quitar uno">−</button><b>${q}</b><button data-sumar="${k}" aria-label="Sumar uno">+</button></span></li>`).join(''):'<li class="vacio-txt">Todavía no sumaste nada. Elegí un café con el deslizador o algo de la carta.</li>';
+ $('#turnos').innerHTML=['En 10 min','11:30','11:45','12:00','12:15'].map(x=>`<button aria-pressed="${x===turno}">${x}</button>`).join('');$('#enviar').disabled=!n;$('#enviar').style.opacity=n?1:.45}
+const sumar=k=>{ped.set(k,(ped.get(k)||0)+1);pedido()};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sumar]'),m=e.target.closest('[data-menos]');
+ if(s){sumar(s.dataset.sumar);if(s.classList.contains('mas')){s.classList.add('ok');setTimeout(()=>s.classList.remove('ok'),500)}}
+ if(m){const k=m.dataset.menos,q=ped.get(k)-1;q?ped.set(k,q):ped.delete(k);pedido()}
+ if(e.target.closest('[data-abrir]')){document.body.classList.add('abierto');$('.cerrar').focus()}
+ if(e.target.closest('[data-cerrar]'))document.body.classList.remove('abierto')});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('abierto')});
+$('#turnos').onclick=e=>{const b=e.target.closest('button');if(b){turno=b.textContent;pedido()}};
+$('#sumarHero').onclick=()=>sumar(CAFES[Math.round(nivel.value)].id);
+$('#enviar').onclick=()=>{const b=$('#enviar');b.textContent='Listo, te esperamos';setTimeout(()=>b.textContent='Enviar pedido por WhatsApp',2200)};
+pedido();
+$('.menu-btn').onclick=()=>{$('#hoja').classList.add('on');$('.menu-btn').setAttribute('aria-expanded','true')};$('#hoja').onclick=e=>{if(e.target.closest('a,button')){$('#hoja').classList.remove('on');$('.menu-btn').setAttribute('aria-expanded','false')}};
+{ /* ---- marco de Slans Studio ---- */
+/* Se abre en una pestaña aparte: "Volver" la cierra y la página de Slans queda donde estaba. Si se entró directo por el enlace, va a Slans Lab. */
+const volver=document.querySelector('.sl-volver');
+volver.addEventListener('click',e=>{if(volver.target||!window.opener||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.close();setTimeout(()=>{location.href=volver.href},300)});
+const pie=document.querySelector('.sl-pie');
+/* Los botones fijos del celular se corren cuando aparece el pie de Slans */
+new IntersectionObserver(([x])=>document.body.classList.toggle('en-pie',x.isIntersecting)).observe(pie);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(forced-colors:active)').matches){
+  const chica=matchMedia('(max-width:47.99rem)').matches,DURA=chica?2000:2400,VISIBLE=chica?.2:.3,BANDA=chica?.28:.35,TINTE=250,PUNTO=.355;
+  const b=(t,p,q)=>3*p*t*(1-t)**2+3*q*t*t*(1-t)+t**3,tiempo=y=>{let l=0,h=1;for(let i=0;i<30;i++){const t=(l+h)/2;b(t,1,1)<y?l=t:h=t}return b((l+h)/2,.22,.36)};
+  const correr=()=>{
+    const k=pie.getBoundingClientRect(),aire=parseFloat(getComputedStyle(pie).paddingTop)||1,estira=Math.max(0,BANDA*innerHeight/aire-1),punto=q=>q*k.height+PUNTO*aire*(1+q*estira);
+    pie.querySelectorAll('a,h2,p,li,.ic,.sl-fin').forEach(el=>{const r=el.getBoundingClientRect(),y=r.top-k.top+(el.matches('.sl-fin')?0:r.height/2),q=Math.min(1,Math.max(0,(y-punto(0))/(punto(1)-punto(0))));el.style.setProperty('--retardo',Math.round(Math.min(DURA-TINTE,Math.max(0,tiempo(1-q)*DURA-TINTE/2)))+'ms')});
+    const y0=pie.querySelector('.sl-logo').getBoundingClientRect().top-k.top,s=(v,x)=>pie.style.setProperty(v,x);
+    s('--dura',DURA+'ms');s('--escala',1+estira);s('--desde',(punto(1)-y0).toFixed(1)+'px');s('--hasta',(punto(0)-y0).toFixed(1)+'px');
+    void getComputedStyle(pie,'::before').transform;pie.dataset.pie='corre';setTimeout(()=>pie.removeAttribute('data-pie'),DURA+100)};
+  pie.dataset.pie='espera';
+  const parte=Math.min(VISIBLE,.5*innerHeight/(pie.offsetHeight||1)),v=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=parte-.01)){v.disconnect();correr()}},{threshold:parte});v.observe(pie)}
+}
+</script>
+</body>
+</html>

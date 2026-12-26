@@ -48,15 +48,26 @@
 
 .lab__grid {
   display: grid;
-  gap: 1.25rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   list-style: none;
   padding: 0;
 }
-@media (min-width: 48rem) {
+/* Tarjetas pegadas: cada una pisa 1 px de la anterior, así el borde no se duplica */
+.lab__grid > li + li {
+  margin-top: -1px;
+}
+@media (min-width: 60rem) {
   .lab__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* En fila, los títulos ocupan dos líneas: así las descripciones quedan parejas */
+  .lab__grid .lab-card__title {
+    max-width: 7em;
+    min-height: 2.1em;
+  }
+  .lab__grid > li + li {
+    margin-top: 0;
+    margin-left: -1px;
   }
 }
 
@@ -66,7 +77,8 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--color-lab-line);
+  position: relative;
+  border: 1px solid var(--color-lab-accent);
   border-radius: var(--radius-lg);
   background: var(--color-lab-tile);
   color: inherit;
@@ -85,7 +97,7 @@
 .lab-card__media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 43 / 40;
   overflow: hidden;
   background: var(--color-lab-tile-2);
   border-bottom: 1px solid var(--color-lab-line);
@@ -136,19 +148,35 @@
 }
 .lab-card__title {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-size: clamp(1.625rem, 1.25rem + 1vw, 2rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.05;
+  text-wrap: balance;
   letter-spacing: -0.02em;
 }
 .lab-card__desc {
   color: var(--color-lab-muted);
-  line-height: 1.6;
+  line-height: 1.4;
+}
+/* Tablet: una por fila, con la captura al costado */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .lab-card {
+    flex-direction: row;
+  }
+  .lab-card__media {
+    flex: 0 0 42%;
+    border-right: 1px solid var(--color-lab-line);
+    border-bottom: 0;
+  }
+  .lab-card__body {
+    justify-content: center;
+  }
 }
 
 @media (hover: hover) {
   .lab-card:hover {
-    border-color: var(--color-lab-accent);
+    z-index: 1; /* el borde completo por encima de las vecinas */
+    border-color: var(--color-accent-strong);
     background: var(--color-lab-tile-2);
   }
   .lab-card:hover .lab-card__icon {
@@ -160,9 +188,6 @@
   color: var(--color-lab-accent);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lab-card:hover {
-    transform: translateY(-4px);
-  }
   .lab-card:hover .lab-card__media img {
     transform: scale(1.03);
   }

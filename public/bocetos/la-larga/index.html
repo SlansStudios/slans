@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Larga, cocina de horno y brasas</title>
+<meta name="description" content="Una mesa de catorce metros, horno de barro y reservas sin hora de salida.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#101014">
+<meta property="og:title" content="La Larga, restaurante con reservas. Diseño de Slans Studio">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slansstudios.com/bocetos/la-larga/">
+<meta property="og:image" content="https://slansstudios.com/bocetos/la-larga/img/slans/compartir.jpg">
+<style>
+@font-face{font-family:"Piazzolla";src:url(fonts/piazzolla.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Piazzolla";font-style:italic;src:url(fonts/piazzolla-italic.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--vino:#4C0C21;--hondo:#2B0512;--borra:#6B1A33;--rosa:#F2B5AB;--rosa-claro:#FBE6DF;--vela:#FFC766;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Piazzolla,Georgia,serif;font-size:19px;line-height:1.45;color:var(--rosa-claro);background:var(--vino);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--vela);outline-offset:4px;border-radius:6px}
+.ui{font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em;word-spacing:.09em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(46px,6vw,88px);color:var(--rosa)}
+.btn{font-family:"Instrument Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:12px;font-weight:650;font-size:17px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:translateY(2px)}
+.b-vela{background:var(--vela);color:var(--hondo)}.b-vela:hover{background:#FFD88F}
+.b-vino{background:var(--vino);color:var(--rosa-claro)}.b-vino:hover{background:var(--borra)}
+.b-linea{border:2px solid var(--rosa);color:var(--rosa-claro)}.b-linea:hover{background:var(--rosa);color:var(--vino)}
+.btn[disabled]{opacity:.4;cursor:default}
+.plato{border-radius:50%;box-shadow:0 30px 50px rgba(20,0,6,.55),0 6px 12px rgba(20,0,6,.4)}
+.tela{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,190,180,.028) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px)}
+
+/* ---------- portada ---------- */
+.hero{position:relative;height:max(100svh - var(--sl),780px);max-height:1000px;overflow:hidden;background:var(--vino)}
+.top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:26px var(--pad)}
+.logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:-.01em;word-spacing:.1em;text-decoration:none;color:var(--rosa);line-height:1}
+.logo svg{width:58px;height:28px}
+.nav{display:flex;align-items:center;gap:34px;font-size:17px;font-weight:550}
+.nav a:not(.btn){text-decoration:none;padding:12px 0}.nav a:not(.btn):hover{color:var(--vela)}
+.nav .btn{min-height:48px;padding:0 22px;font-size:16px}
+.hero-txt{position:relative;z-index:3;padding:12px var(--pad) 0;display:flex;flex-direction:column;gap:max(44px,4vw);align-items:flex-start}
+.hero h1{font-size:clamp(100px,17.4vw,262px);line-height:.79;letter-spacing:-.018em;color:var(--rosa);margin-left:-.03em;padding-top:.06em}
+.hero p{font-size:22px;line-height:1.4;max-width:440px}
+.p1{position:absolute;z-index:2;width:min(46vw,680px);right:-3vw;top:78px}
+.p2{position:absolute;z-index:1;width:min(22vw,320px);right:38vw;top:62%}
+.p3{position:absolute;z-index:1;width:min(19vw,280px);right:-5vw;top:74%}
+.cubierto{position:absolute;z-index:1;fill:none;stroke:var(--rosa);stroke-width:2.5;stroke-dasharray:7 5;stroke-linecap:round}
+.reserva-rapida{position:absolute;z-index:7;left:var(--pad);right:var(--pad);bottom:34px;background:var(--rosa-claro);color:var(--vino);border-radius:14px;padding:14px 14px 14px 32px;display:flex;align-items:center;gap:32px;box-shadow:0 24px 50px rgba(20,0,6,.5)}
+.reserva-rapida::after{content:"";position:absolute;inset:6px;border:2px dashed rgba(76,12,33,.28);border-radius:10px;pointer-events:none}
+.rr{display:flex;flex-direction:column;gap:2px;flex:1;position:relative;z-index:1}
+.rr span{font-size:15px;font-weight:550;color:#7E3A4B}
+.rr .v{display:flex;align-items:center;gap:12px;font-weight:650;font-size:20px;min-height:40px}
+.rr .v button{width:36px;height:36px;border-radius:50%;background:#F5CFC6;display:grid;place-items:center;font-size:20px;line-height:1;font-weight:600}
+.rr .v button:hover{background:var(--rosa)}
+.rr .v b{font-weight:650;white-space:nowrap;min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
+.reserva-rapida .btn{z-index:1;min-height:64px;padding:0 34px;font-size:18px}
+
+/* ---------- la mesa ---------- */
+.viaje{position:relative;height:calc(var(--largo,4300px) - 100vw + 100svh - var(--sl))}
+.ventana{position:sticky;top:var(--sl);height:calc(100svh - var(--sl));min-height:720px;overflow:hidden;background:var(--hondo)}
+.mesa{position:absolute;left:0;top:0;height:100%;width:var(--largo,4300px);will-change:transform}
+.tablon{position:absolute;left:0;right:0;top:84px;bottom:84px;background:var(--vino);box-shadow:0 0 0 3px rgba(242,181,171,.18),0 20px 60px rgba(0,0,0,.6)}
+.sillas{position:absolute;left:0;right:0;height:66px;display:flex;gap:76px;padding-left:60px}
+.sillas i{flex:none;width:150px;height:66px;background:#4A2316;border:3px solid #7C4129}
+.sillas.a{top:6px}.sillas.a i{border-radius:46px 46px 10px 10px;border-bottom:0}
+.sillas.b{bottom:6px}.sillas.b i{border-radius:10px 10px 46px 46px;border-top:0}
+.luz{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,199,102,.34),rgba(255,170,80,.12) 38%,rgba(255,170,80,0) 68%);pointer-events:none}
+.candela{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FFF6DC 0 16%,#FFC766 30%,#C2602A 62%,#5B2417 74%,#8A4A35 80%)}
+.intro{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:560px;display:flex;flex-direction:column;gap:24px}
+.intro p{font-size:22px;max-width:440px}
+.tiempo{position:absolute;display:flex;flex-direction:column;gap:10px;width:360px}
+.tiempo b{font-weight:300;font-style:italic;font-size:34px;line-height:1;color:var(--vela);font-variant-numeric:tabular-nums}
+.tiempo h3{font-size:44px;color:var(--rosa)}
+.tiempo p{font-size:19px}
+.mesa .plato{position:absolute}
+.final{position:absolute;display:flex;flex-direction:column;gap:22px;width:620px;top:50%;transform:translateY(-50%)}
+.final h2{font-size:104px}
+.final p{font-size:22px;max-width:460px}
+.avance{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:104px;height:4px;border-radius:2px;background:rgba(242,181,171,.22)}
+.avance i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(var(--av,.06));background:var(--vela);border-radius:2px}
+
+/* ---------- carta ---------- */
+.carta{position:relative;background:var(--rosa-claro);color:var(--vino);padding:120px var(--pad) 130px}
+.carta .in{max-width:1296px;margin:auto;display:flex;flex-direction:column;gap:60px}
+.c-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.carta h2{color:var(--vino)}
+.tog{display:flex;gap:10px}
+.tog button{font-family:"Instrument Sans";min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--vino);font-weight:600;font-size:16px}
+.tog button[aria-pressed=true]{background:var(--vino);color:var(--rosa-claro)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
+.cols section{display:flex;flex-direction:column;gap:6px}
+.cols h3{font-size:30px;margin-bottom:14px}
+.cols li{padding:14px 0;border-top:2px solid rgba(76,12,33,.16);display:flex;flex-direction:column;gap:3px;transition:opacity .25s;cursor:default}
+.cols li .l{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.cols li strong{font-weight:700;font-size:22px;line-height:1.2}
+.cols li .pr{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.cols li p{font-size:17px;line-height:1.35;color:#6E2B3E;max-width:300px}
+.cols li em{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-size:14px;color:#8A3B22}
+.cols li.no{opacity:.22}
+.cols li:hover strong{color:#A3203F}
+.flota{position:fixed;z-index:30;width:270px;height:270px;left:0;top:0;pointer-events:none;opacity:0;transform:scale(.7) rotate(-20deg);transition:opacity .25s,transform .45s cubic-bezier(.2,1.2,.3,1)}
+.flota.on{opacity:1;transform:none}
+
+/* ---------- espacios ---------- */
+.espacios{background:var(--hondo);padding:120px 0 0}
+.espacios .cab{padding:0 var(--pad) 52px;max-width:1440px;margin:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.espacios .cab p{max-width:380px;font-size:20px}
+.paneles{display:flex;height:660px;gap:6px}
+.pan{position:relative;flex:1;overflow:hidden;transition:flex .7s cubic-bezier(.2,.8,.2,1);text-align:left}
+.pan.on{flex:2.9}
+.pan .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pan.on .im{transform:scale(1.03)}
+.pan .som{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,5,18,0) 40%,rgba(43,5,18,.9) 100%)}
+.pan .tx{position:absolute;left:36px;right:36px;bottom:34px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.pan h3{font-size:46px;color:#fff;text-wrap:nowrap}
+.pan .mas{display:flex;flex-direction:column;gap:20px;align-items:flex-start;width:460px;max-width:100%;transition:opacity .35s .15s}
+.pan:not(.on) .mas{opacity:0;position:absolute;pointer-events:none}
+.pan:not(.on) h3{font-size:34px}
+
+/* ---------- reserva ---------- */
+.reserva{position:relative;background:var(--vino);padding:120px var(--pad) 120px}
+.reserva .in{max-width:1296px;margin:auto;display:flex;flex-direction:column;gap:48px}
+.r-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.r-cab p{max-width:420px;font-size:20px}
+.r-cuerpo{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:start}
+.pasos{display:flex;flex-direction:column;gap:36px}
+.paso{display:flex;flex-direction:column;gap:14px}
+.paso h3{font-size:26px;letter-spacing:-.01em;color:var(--rosa)}
+.mantel{position:relative;background:var(--hondo);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 14px}
+.mantel button{aspect-ratio:1;border-radius:50%;border:2.5px dashed rgba(242,181,171,.5);display:grid;place-items:center;font-family:"Instrument Sans";font-weight:650;font-size:20px;color:var(--rosa);transition:background .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.mantel button.on{background:var(--rosa-claro);border:2.5px solid var(--rosa-claro);color:var(--vino);box-shadow:inset 0 0 0 8px var(--rosa-claro),inset 0 0 0 10px #EFC4BA,0 8px 16px rgba(0,0,0,.35)}
+.mantel button:hover{transform:scale(1.05)}
+.nota{font-size:17px;color:#E9B9B0}
+.dias{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dias button{font-family:"Instrument Sans";min-height:68px;border-radius:12px;border:2px solid rgba(242,181,171,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1.25}
+.dias b{font-size:21px;font-weight:650}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.horas button{font-family:"Instrument Sans";min-height:50px;border-radius:12px;border:2px solid rgba(242,181,171,.35);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.dias button[aria-pressed=true],.horas button[aria-pressed=true]{background:var(--rosa-claro);border-color:var(--rosa-claro);color:var(--vino)}
+.horas button.lleno,.dias button.lleno{opacity:.42;text-decoration:line-through}
+.salon{background:var(--hondo);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.salon .pl{padding:24px 24px 8px;position:relative}
+.salon svg text{font-family:"Instrument Sans",sans-serif;font-weight:600}
+.leyenda{display:flex;gap:26px;padding:0 28px 20px;font-size:15px;font-weight:550;align-items:center}
+.leyenda span{display:flex;align-items:center;gap:9px}
+.leyenda i{width:18px;height:18px;border-radius:50%;border:2px solid var(--rosa)}
+.leyenda i.oc{background:#5A2233;border-color:#5A2233}.leyenda i.el{background:var(--vela);border-color:var(--vela)}
+.lug{cursor:pointer}
+.lug .s{fill:none;stroke:#F2B5AB;stroke-width:2.5;transition:fill .2s}
+.lug .t{fill:#4C0C21;stroke:#F2B5AB;stroke-width:2.5;transition:fill .2s}
+.lug:hover .s,.lug:hover .t{fill:rgba(255,199,102,.35)}
+.lug.oc{cursor:not-allowed}.lug.oc .s,.lug.oc .t{fill:#5A2233;stroke:#5A2233}
+.lug.el .s,.lug.el .t{fill:#FFC766;stroke:#FFC766}
+.resumen{background:var(--rosa-claro);color:var(--vino);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 18px 18px 28px}
+.resumen p{font-size:20px;line-height:1.3;font-weight:600}
+.resumen small{display:block;font-family:"Instrument Sans";font-weight:500;font-size:15px;color:#7E3A4B}
+.datos{padding:44px 48px 40px;display:flex;flex-direction:column;gap:26px;min-height:560px}
+.datos h3{font-size:44px;color:var(--rosa)}
+.fin{display:flex;gap:14px;margin-top:auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.campo{font-family:"Instrument Sans";display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px}
+.campo input{height:56px;border-radius:12px;border:2px solid rgba(242,181,171,.45);background:transparent;padding:0 18px;font-size:18px;font-weight:500}
+.campo input::placeholder{color:#C98F92}
+.campo input:focus{outline:0;border-color:var(--vela)}
+.motivos{display:flex;flex-wrap:wrap;gap:10px}
+.motivos button{font-family:"Instrument Sans";min-height:46px;padding:0 18px;border-radius:12px;border:2px solid rgba(242,181,171,.35);font-weight:600;font-size:16px}
+.motivos button[aria-pressed=true]{background:var(--rosa-claro);color:var(--vino);border-color:var(--rosa-claro)}
+.lista{padding:48px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;min-height:640px}
+.tarj{position:relative;background:var(--rosa-claro);color:var(--vino);border-radius:16px;padding:40px 40px 34px;display:flex;flex-direction:column;gap:22px;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.tarj::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(76,12,33,.3);border-radius:10px;pointer-events:none}
+.tarj .quien{font-weight:300;font-style:italic;font-size:68px;line-height:.95;letter-spacing:-.02em}
+.tarj .det{font-size:22px;line-height:1.35;font-weight:600}
+.tarj .cod{font-family:"Instrument Sans";font-size:16px;font-weight:550;color:#7E3A4B}
+.acc{display:flex;flex-direction:column;gap:12px}
+.acc .btn{width:100%}
+.acc p{font-size:17px;margin-top:8px}
+.sin{padding:48px;display:flex;flex-direction:column;gap:26px;min-height:640px;justify-content:center;align-items:flex-start}
+.sin h3{font-size:52px;color:var(--rosa);max-width:620px}
+.sin p{max-width:560px;font-size:20px}
+.alt{display:flex;flex-wrap:wrap;gap:12px}
+[hidden]{display:none!important}
+
+/* ---------- pie ---------- */
+.pie{position:relative;min-height:860px;background:var(--hondo);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.pie .im{position:absolute;inset:0;background:url(img/salon.jpg) 50% 30%/cover}
+.pie .som{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,5,18,.25) 0%,rgba(43,5,18,.2) 35%,rgba(43,5,18,.94) 78%,#2B0512 100%)}
+.pie .in{position:relative;padding:0 var(--pad) 40px;display:flex;flex-direction:column;gap:44px}
+.pie h2{font-size:clamp(84px,13vw,190px);line-height:.85}
+.pd{display:grid;grid-template-columns:1.1fr 1fr 1.4fr;gap:56px;font-size:18px}
+.pd h3{font-size:24px;color:var(--rosa);margin-bottom:12px;letter-spacing:-.01em}
+.pd div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cred{font-size:15px;color:#E0B1A9;display:flex;justify-content:space-between;gap:20px}
+.fija{display:none}
+.menu-btn,.hoja{display:none}
+
+@media (max-width:900px){
+  body{font-size:18px}
+  .nav a{display:none!important}.menu-btn{display:grid;width:44px;height:44px;place-items:center;color:var(--rosa)}.menu-btn svg{width:26px;height:26px}
+  .hoja.on{display:flex}.hoja{position:fixed;inset:var(--sl) 0 0;z-index:60;background:var(--vino);flex-direction:column;padding:20px var(--pad)}.hoja a{font-weight:800;font-size:46px;line-height:1.3;text-decoration:none;color:var(--rosa);letter-spacing:-.02em}.hoja button{align-self:flex-end;width:44px;height:44px;display:grid;place-items:center;margin-bottom:24px}.hoja svg{width:22px}
+  .top{padding:18px var(--pad)}.logo{font-size:26px}.logo svg{width:50px}
+  .hero{height:max(100svh - var(--sl),780px);max-height:860px}.hero-txt{padding-top:16px;gap:38px}.hero h1{font-size:29vw}.hero p{font-size:18px;max-width:320px}
+  .p1{width:366px;right:-92px;top:auto;bottom:22px}.p2{width:180px;right:auto;left:-44px;top:auto;bottom:84px}.p3,.cubierto{display:none}
+  .reserva-rapida{display:none}
+  .fija{display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:12px;min-height:64px;border-radius:14px;background:var(--vela);color:var(--hondo);align-items:center;justify-content:space-between;padding:0 22px;font-family:"Instrument Sans";font-weight:650;font-size:18px;text-decoration:none;box-shadow:0 14px 34px rgba(20,0,6,.55);transition:transform .35s}
+  .fija small{font-weight:550;font-size:15px}.fija.off{transform:translateY(140%)}
+  .viaje{height:auto!important}.ventana{position:relative;height:720px;min-height:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.ventana::-webkit-scrollbar{display:none}
+  .mesa{transform:none!important;position:relative;width:2510px}.avance{display:none}
+  .intro{width:330px}.intro p{font-size:18px}
+  .carta{padding:80px var(--pad)}.c-cab,.r-cab,.espacios .cab{flex-direction:column;align-items:flex-start;gap:20px}.cols{grid-template-columns:1fr;gap:48px}.carta .in{gap:40px}
+  .cols li p{max-width:none}.flota{display:none}
+  .espacios{padding-top:80px}.paneles{flex-direction:column;height:auto}.pan,.pan.on{flex:none;height:150px;transition:height .5s cubic-bezier(.2,.8,.2,1)}.pan.on{height:460px}.pan .tx{left:20px;right:20px;bottom:22px}.pan h3{font-size:36px}.pan:not(.on) h3{font-size:30px}
+  .reserva{padding:80px var(--pad)}.r-cuerpo{grid-template-columns:minmax(0,1fr);gap:36px}.salon{margin:0 calc(var(--pad)*-1);border-radius:0}.salon .pl{overflow-x:auto;padding:16px 0 4px}.salon .pl svg{width:680px;max-width:none}
+  .leyenda{padding:8px 20px 18px;gap:18px;font-size:14px}.resumen{flex-direction:column;align-items:stretch;padding:20px}.resumen .btn{width:100%}
+  .datos{padding:36px 20px}.datos h3{font-size:36px}.dos{grid-template-columns:1fr}.fin{flex-direction:column}
+  .lista{grid-template-columns:minmax(0,1fr);padding:36px 20px;gap:32px}.tarj{padding:32px 28px}.tarj .quien{font-size:54px}.sin{padding:40px 20px}.sin h3{font-size:38px}
+  .pie .som{background:linear-gradient(180deg,rgba(43,5,18,.1) 0%,rgba(43,5,18,.55) 26%,rgba(43,5,18,.95) 52%,#2B0512 100%)}.pie{min-height:900px}.pd{grid-template-columns:1fr;gap:28px}.en-pie .fija{transform:translateY(140%)}.pie .in{padding-bottom:36px;gap:32px}.cred{flex-direction:column;gap:4px}
+}
+/* ---------- marco de Slans Studio: barra de arriba y pie. Colores y medidas de slansstudios.com ---------- */
+@font-face{font-family:"Manrope Slans";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Grotesk Slans";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--sl:52px;--sl-negro:#101014;--sl-violeta:#907ae8;--sl-medio:#5a48b8}
+html{scroll-padding-top:var(--sl)}
+.sl-barra{position:sticky;top:0;z-index:80;height:var(--sl);background:var(--sl-negro);color:#f7f7f8;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);font:600 15px/1 "Manrope Slans",system-ui,sans-serif;letter-spacing:0}
+.sl-barra a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap;transition:color .2s}
+.sl-barra a:hover{color:#b3a4f5}
+.sl-barra svg{width:18px;height:18px;transition:transform .25s cubic-bezier(.22,1,.36,1)}.sl-volver:hover svg{transform:translateX(-4px)}
+.sl-marca img{width:26px;height:33px;margin-top:-1px}.sl-marca .de{color:#a2a2b0;font-weight:500}
+.sl-barra :focus-visible,.sl-pie :focus-visible{outline:2px solid #b3a4f5;outline-offset:3px;border-radius:4px}
+.sl-pie{--aire:170px;--tinta:var(--sl-negro);--linea:rgb(16 16 20/.45);position:relative;isolation:isolate;overflow:clip;padding:var(--aire) var(--pad) 28px;color:var(--tinta);background:linear-gradient(180deg,var(--sl-negro) 0%,var(--sl-medio) min(14%,var(--aire)*.41),var(--sl-violeta) min(34%,var(--aire)));font:500 16px/1.5 "Manrope Slans",system-ui,sans-serif;letter-spacing:0;word-spacing:0}
+.sl-cols{max-width:1296px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4.4fr) repeat(3,minmax(0,2.2fr));gap:32px;padding-bottom:72px}
+.sl-logo{position:relative;display:inline-block;text-decoration:none}.sl-logo img{display:block;width:146px;height:80px;max-width:none;filter:brightness(0) invert(.065)}
+.sl-logo .v{display:none}.sl-logo .copia{display:none;position:absolute;inset:0}
+.sl-pie .lema{margin:16px 0 0;max-width:340px;font:700 20px/1.35 "Grotesk Slans","Manrope Slans",sans-serif;letter-spacing:-.015em}
+.sl-pie .aviso{margin:14px 0 0;max-width:340px}
+.sl-pie h2{margin:0 0 12px;font:700 12px/1.4 "Manrope Slans",sans-serif;letter-spacing:.14em;word-spacing:0;text-transform:uppercase;color:inherit}
+.sl-pie ul{list-style:none;margin:0;padding:0}.sl-pie li a{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:inherit;font-weight:600;text-decoration:underline transparent;text-underline-offset:6px;transition:text-decoration-color .2s}.sl-pie li a:hover{text-decoration-color:currentColor}
+.sl-pie .ic{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;max-width:none}.sl-pie .ic [r="0.6"]{fill:currentColor}
+.sl-fin{max-width:1296px;margin:0 auto;border-top:1px solid var(--linea);padding-top:26px;display:flex;justify-content:space-between;gap:12px 24px;font-size:14px}.sl-fin p{margin:0;font-size:14px;line-height:1.5;max-width:none}
+/* La primera vez espera negro con letras violetas; al llegar, el violeta sube y queda fijo (igual que en slansstudios.com) */
+.sl-pie[data-pie]{background:var(--sl-negro)}
+.sl-pie[data-pie]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--sl-negro) 0%,var(--sl-medio) min(14%,var(--aire)*.41),var(--sl-violeta) min(34%,var(--aire)));transform:translateY(100%) scaleY(var(--escala,1));transform-origin:top;will-change:transform;pointer-events:none}
+.sl-pie[data-pie=corre]::before{transform:none;transition:transform var(--dura) cubic-bezier(.22,1,.36,1)}
+.sl-pie[data-pie=espera]{--tinta:var(--sl-violeta);--linea:rgb(144 122 232/.45)}
+.sl-pie[data-pie=corre] :is(a,h2,p,li,.ic,.sl-fin){transition:color .25s linear var(--retardo,0s),border-color .25s linear var(--retardo,0s)}
+.sl-pie[data-pie] :is(h2,p,li){color:var(--tinta)}
+.sl-pie[data-pie] .sl-logo img{filter:none}.sl-pie[data-pie] .copia{display:block;clip-path:inset(var(--desde,9999px) 0 0 0)}.sl-pie[data-pie] .copia img{filter:brightness(0) invert(.065)}
+.sl-pie[data-pie=corre] .copia{clip-path:inset(var(--hasta) 0 0 0);transition:clip-path var(--dura) cubic-bezier(.22,1,.36,1)}
+@media (max-width:900px){.sl-cols{grid-template-columns:1fr 1fr;gap:40px 24px}.sl-cols>:first-child,.sl-cols>:last-child{grid-column:1/-1}}
+@media (max-width:600px){
+  :root{--sl:48px}.sl-barra{font-size:14px;gap:10px}.sl-marca .de{display:none}.sl-barra a{gap:8px}
+  .sl-pie{--aire:140px}.sl-cols{padding-bottom:48px}.sl-logo .h{display:none}.sl-logo .v{display:block;width:133px;height:160px}.sl-pie li a{min-height:44px}.sl-fin{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sl-barra" data-fig="Barra de Slans"><a class="sl-volver" href="/lab" data-slans><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Volver a Slans</a><a class="sl-marca" href="/" data-slans aria-label="Diseñado por Slans Studio, ir al inicio"><span class="de">Diseñado por</span><img src="img/slans/logo-symbol.webp" alt="" width="26" height="33" data-img="slans/logo-symbol"><span>Slans Studio</span></a></div>
+<section class="hero" id="inicio" data-fig="Portada">
+  <div class="tela"></div>
+  <header class="top">
+    <a class="logo" href="#inicio" aria-label="La Larga, inicio"><svg viewBox="0 0 58 28" aria-hidden="true"><rect x="1.5" y="9" width="55" height="10" rx="3" fill="#F2B5AB"/><g fill="#F2B5AB"><circle cx="9" cy="3.4" r="3"/><circle cx="22.3" cy="3.4" r="3"/><circle cx="35.6" cy="3.4" r="3"/><circle cx="49" cy="3.4" r="3"/><circle cx="9" cy="24.6" r="3"/><circle cx="22.3" cy="24.6" r="3"/><circle cx="35.6" cy="24.6" r="3"/><circle cx="49" cy="24.6" r="3"/></g></svg><span>La Larga</span></a>
+    <nav class="nav ui" aria-label="Principal"><a href="#mesa">La mesa</a><a href="#carta">Carta</a><a href="#espacios">Espacios</a><a href="#pie">Cómo llegar</a><a class="btn b-vela" href="#reserva">Reservar</a>
+      <button class="menu-btn" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button></nav>
+  </header>
+  <img class="plato p1" src="img/c/bife.jpg" alt="Ojo de bife a las brasas con papas y chimichurri" data-img="c/bife">
+  <img class="plato p2" src="img/c/pan.jpg" alt="" data-img="c/pan">
+  <img class="plato p3" src="img/c/burrata.jpg" alt="" data-img="c/burrata">
+  <div class="hero-txt">
+    <h1>Hacela<br>larga.</h1>
+    <p>Cocina de horno y brasas en una mesa de catorce metros. Tu reserva tiene hora de llegada, nunca de salida.</p>
+  </div>
+  <div class="reserva-rapida ui">
+    <div class="rr"><span>¿Cuántos son?</span><div class="v"><button data-p="-1" aria-label="Una persona menos">−</button><b data-pers></b><button data-p="1" aria-label="Una persona más">+</button></div></div>
+    <div class="rr"><span>¿Qué día?</span><div class="v"><button data-d="-1" aria-label="Día anterior">‹</button><b data-dia></b><button data-d="1" aria-label="Día siguiente">›</button></div></div>
+    <div class="rr"><span>¿A qué hora?</span><div class="v"><button data-h="-1" aria-label="Más temprano">‹</button><b data-hora></b><button data-h="1" aria-label="Más tarde">›</button></div></div>
+    <a class="btn b-vino" href="#reserva">Elegir la mesa</a>
+  </div>
+</section>
+
+<div class="hoja" id="hoja"><button aria-label="Cerrar menú"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><a href="#mesa">La mesa</a><a href="#carta">Carta</a><a href="#espacios">Espacios</a><a href="#reserva">Reservar</a><a href="#pie">Cómo llegar</a></div>
+
+<section class="viaje" id="mesa" aria-label="Una noche en la mesa larga">
+  <div class="ventana" data-fig="La mesa"><div class="mesa" id="recorrido"></div><div class="avance"><i></i></div></div>
+</section>
+
+<section class="carta" id="carta" data-fig="Carta"><div class="in">
+  <div class="c-cab"><h2>La carta de esta semana</h2><div class="tog" id="tog"><button data-t="v" aria-pressed="false">Vegetariano</button><button data-t="s" aria-pressed="false">Sin TACC</button></div></div>
+  <div class="cols" id="cols"></div>
+</div></section>
+<img class="plato flota" id="flota" alt="" src="img/c/trucha.jpg" data-img="c/trucha">
+
+<section class="espacios" id="espacios" data-fig="Espacios">
+  <div class="cab"><h2>¿Dónde te sentás?</h2><p>La misma cocina en tres lugares distintos. Elegí el tuyo y la reserva arranca desde ahí.</p></div>
+  <div class="paneles" id="paneles"></div>
+</section>
+
+<section class="reserva" id="reserva" data-fig="Reserva"><div class="in">
+  <div class="r-cab"><h2>Poné la mesa</h2><p>Elegís cuántos, cuándo y el lugar exacto. La confirmación llega en el momento.</p></div>
+  <div class="r-cuerpo">
+    <div class="pasos">
+      <div class="paso"><h3>¿Cuántos son?</h3><div class="mantel" id="mantel"></div><p class="nota">¿Son más de ocho? <a href="#pie">Escribinos</a> y armamos la mesa.</p></div>
+      <div class="paso"><h3 id="mes">Enero</h3><div class="dias" id="dias"></div></div>
+      <div class="paso"><h3>¿A qué hora llegan?</h3><div class="horas" id="horas"></div></div>
+    </div>
+    <div class="salon">
+      <div id="v-plano"><div class="pl" id="plano"></div>
+        <div class="leyenda ui"><span><i></i>Libre</span><span><i class="oc"></i>Ocupado</span><span><i class="el"></i>Tu lugar</span></div>
+        <div class="resumen"><p id="res"></p><button class="btn b-vino" id="seguir">Seguir</button></div></div>
+      <form id="v-datos" class="datos" hidden><h3>¿A nombre de quién?</h3>
+        <div class="dos"><label class="campo">Nombre<input id="nom" required autocomplete="name" placeholder="Como quieras que te recibamos"></label><label class="campo">WhatsApp<input id="tel" required inputmode="tel" autocomplete="tel" placeholder="11 0000 0000"></label></div>
+        <div class="paso"><span class="ui" style="font-weight:600;font-size:16px">¿Festejan algo?</span><div class="motivos" id="motivos"></div></div>
+        <label class="campo">Alergias o pedidos (opcional)<input id="ped" placeholder="Una silla alta, sin frutos secos"></label>
+        <p class="nota">Podés cambiar o cancelar sin cargo hasta cuatro horas antes.</p>
+        <div class="fin"><button class="btn b-vela" type="submit">Confirmar la reserva</button><button class="btn b-linea" type="button" id="volver">Volver al plano</button></div></form>
+      <div id="v-lista" class="lista" hidden><div class="tarj"><span class="cod">Reservado para</span><div class="quien" id="t-quien"></div><p class="det" id="t-det"></p><span class="cod" id="t-cod"></span></div>
+        <div class="acc"><button class="btn b-vela">Agregar al calendario</button><button class="btn b-linea">Mandar al grupo</button><button class="btn b-linea" id="otra">Cambiar la reserva</button><p>Te escribimos ese mismo día para confirmar que vienen.</p></div></div>
+      <div id="v-sin" class="sin" hidden><h3 id="s-tit"></h3><p id="s-txt"></p><div class="alt" id="s-alt"></div><button class="btn b-linea" id="avisar">Avisame si se libera un lugar</button></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="pie" id="pie" data-fig="Pie">
+  <div class="im" data-img="salon"></div><div class="som"></div>
+  <div class="in"><h2>Quedate.</h2>
+    <div class="pd"><div><h3>Dónde</h3><p>Camino del Bajo 1480</p><p>Hay estacionamiento en la puerta</p><p style="margin-top:10px"><a href="#pie">Cómo llegar</a></p></div>
+      <div><h3>Cuándo</h3><p>Martes a domingo, desde las 20</p><p>Domingos también al mediodía</p></div>
+      <div><h3>Bueno saber</h3><p>El patio recibe perros. El descorche no se cobra la primera botella. Casi toda la carta tiene versión sin TACC.</p></div></div>
+    <div class="cred ui"><span>hola@lalarga.rest</span><span>Camino del Bajo 1480</span></div></div>
+</footer>
+<footer class="sl-pie" aria-label="Slans Studio" data-fig="Pie de Slans">
+  <div class="sl-cols">
+    <div><a class="sl-logo" href="/" data-slans><img class="h" src="img/slans/logo-horizontal.webp" alt="Slans Studio" width="146" height="80"><img class="v" src="img/slans/logo-vertical.webp" alt="Slans Studio" width="133" height="160"><span class="copia" aria-hidden="true"><img class="h" src="img/slans/logo-horizontal.webp" alt="" width="146" height="80"><img class="v" src="img/slans/logo-vertical.webp" alt="" width="133" height="160"></span></a>
+      <p class="lema">Web, ecommerce y publicidad. Con identidad propia.</p>
+      <p class="aviso">La Larga es un boceto de Slans Lab. La marca, los precios y los datos son inventados.</p></div>
+    <nav aria-label="Slans Lab"><h2>Slans Lab</h2><ul><li><a href="../mitad/" data-slans>Ver Mitad, cafetería</a></li><li><a href="/lab" data-slans>Otros bocetos</a></li></ul></nav>
+    <nav aria-label="Slans Studio"><h2>El estudio</h2><ul><li><a href="/sitio/proyectos" data-slans>Proyectos</a></li><li><a href="/sitio/servicios" data-slans>Servicios</a></li><li><a href="/sitio/contacto" data-slans>Contacto</a></li></ul></nav>
+    <div><h2>Contacto</h2><ul><li><a href="https://wa.me/5492215975348?text=Hola%2C%20vi%20el%20boceto%20de%20La%20Larga%20en%20Slans%20Lab%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2.6 21.4Z"/> <g transform="translate(6.6 6.6) scale(0.45)" stroke-width="3.6"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></g></svg>Quiero una web así</a></li><li><a href="https://www.instagram.com/slansstudios/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25"/> <circle cx="12" cy="12" r="4.2"/> <circle cx="17.4" cy="6.6" r="0.6"/></svg>Instagram</a></li><li><a href="mailto:slanscontacto@gmail.com">slanscontacto@gmail.com</a></li></ul></div>
+  </div>
+  <div class="sl-fin"><p>© 2026 Slans Studio. Todos los derechos reservados.</p><p>Diseño, comunicación y estrategia.</p></div>
+</footer>
+<a class="fija" href="#reserva"><span>Reservar</span><small data-corto></small></a>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pesos=n=>'$'+n.toLocaleString('es-AR');
+/* ---- la mesa: una noche de punta a punta ---- */
+const chico=matchMedia('(max-width:900px)');
+const NOCHE=[['20:30','El pan llega solo','Masa madre recién salida del horno, manteca batida y oliva. No se pide ni se cobra.','pan'],['21:00','Algo para el medio','Burrata con tomates asados a la leña, para compartir con quien tengas enfrente.','burrata'],['21:45','La pasta de hoy','Sorrentinos de calabaza amasados a la tarde, manteca de salvia y avellanas.','sorrentinos'],['22:15','Lo que sale del fuego','Trucha entera o un ojo de bife de medio kilo, con papas al rescoldo.','trucha'],['23:20','Flan, con todo','Crema y dulce de leche. Preguntar cuál de los dos es de mala educación.','flan']];
+const SL=$('.sl-barra').offsetHeight;
+function mesa(){const m=chico.matches,P=m?250:400,paso=m?390:660,ini=m?370:820,H=m?720:Math.max(720,Math.min(innerHeight-SL,1000));let h='';
+ const largo=m?2700:4980;document.documentElement.style.setProperty('--largo',largo+'px');
+ h+=`<div class="sillas a">${'<i></i>'.repeat(Math.ceil(largo/226))}</div><div class="sillas b">${'<i></i>'.repeat(Math.ceil(largo/226))}</div><div class="tablon"><div class="tela"></div></div>`;
+ h+=`<div class="intro"><h2>Una noche, de punta a punta</h2><p>${m?'Deslizá':'Seguí bajando'} y recorré la mesa: de la primera rebanada de pan al último café.</p></div>`;
+ NOCHE.forEach(([t,a,b,i],k)=>{const x=ini+k*paso,arr=k%2===0;
+  if(m){const y=arr?112:350;h+=`<img class="plato" style="width:${P}px;left:${x}px;top:${arr?110:350}px" src="img/c/${i}.jpg" alt="${a}" data-img="c/${i}"><div class="tiempo" style="width:270px;left:${x}px;top:${arr?392:112}px"><b>${t}</b><h3 style="font-size:32px">${a}</h3><p style="font-size:17px">${b}</p></div>`}
+  else{const yp=arr?120:H-120-P,yt=arr?120+P+34:128;h+=`<div class="luz" style="left:${x+P-60}px;top:${arr?H-560:20}px"></div><img class="plato" style="width:${P}px;left:${x}px;top:${yp}px" src="img/c/${i}.jpg" alt="${a}" data-img="c/${i}"><div class="tiempo" style="left:${x+20}px;top:${yt}px"><b>${t}</b><h3>${a}</h3><p>${b}</p></div><div class="candela" style="left:${x+P+178}px;top:${arr?H-322:258}px"></div>`}});
+ const fx=ini+5*paso+(m?20:60);
+ h+=`<div class="luz" style="left:${fx+(m?-80:260)}px;top:${H/2-260}px"></div><div class="final" style="left:${fx}px;${m?'width:320px':''}"><h2 ${m?'style="font-size:58px"':''}>Y después, la sobremesa</h2><p>Nadie te trae la cuenta hasta que la pidas. El café va y viene las veces que haga falta.</p><a class="btn b-vela" style="align-self:flex-start" href="#reserva">Reservar un lugar</a></div>`;
+ $('#recorrido').innerHTML=h;mover()}
+function mover(){if(chico.matches)return;const v=$('.viaje'),r=v.getBoundingClientRect(),max=v.offsetHeight-v.firstElementChild.offsetHeight,k=Math.max(0,Math.min(1,(SL-r.top)/max)),w=$('#recorrido').offsetWidth-innerWidth;$('#recorrido').style.transform=`translate3d(${-k*w}px,0,0)`;$('.avance').style.setProperty('--av',Math.max(.06,k))}
+addEventListener('scroll',mover,{passive:true});addEventListener('resize',mesa);mesa();
+/* ---- carta ---- */
+const C=[['Para empezar',[['Pan de la casa','Manteca batida y oliva',0,'v','pan'],['Burrata y tomates al horno','Albahaca y sal gruesa',16800,'vs','burrata'],['Mollejas al limón','Crocantes, con chimichurri',17500,'s','mollejas'],['Provoleta con miel','Romero y pan tostado',12900,'v','provoleta'],['Berenjena al rescoldo','Yogur, granada y menta',11500,'vs','berenjena']]],['Del horno y las brasas',[['Ojo de bife','Medio kilo, papas y chimichurri',28500,'s','bife'],['Trucha entera','Hinojo, eneldo y limón quemado',26900,'s','trucha'],['Sorrentinos de calabaza','Manteca de salvia y avellanas',19800,'v','sorrentinos'],['Pollo de campo','Horno de barro, uvas y ajo',22400,'s','pollo'],['Coliflor entera','Tahini y almendras tostadas',15900,'vs','coliflor']]],['Para el final',[['Flan con todo','Crema y dulce de leche',8900,'vs','flan'],['Higos asados','Queso azul y nueces',9400,'vs','higos'],['Copa de la casa','Malbec de altura',6500,'vsb','copa'],['Vermú con soda','Naranja y aceituna',5900,'vsb','vermu'],['Limonada de romero','Jarra para compartir',4800,'vsb','limonada']]]];
+const filt=new Set();
+function carta(){$('#cols').innerHTML=C.map(([t,l])=>`<section><h3>${t}</h3><ul>${l.map(([n,d,p,g,i])=>`<li ${i?`data-f="${i}"`:''} class="${[...filt].some(f=>!g.includes(f))?'no':''}"><div class="l"><strong>${n}</strong><span class="pr">${p?pesos(p):'Invita la casa'}</span></div><p>${d}</p>${g&&!g.includes('b')?`<em>${[g.includes('v')?'Vegetariano':'',g.includes('s')?'Sin TACC':''].filter(Boolean).join(', ')}</em>`:''}</li>`).join('')}</ul></section>`).join('')}
+carta();$('#tog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;filt.has(t)?filt.delete(t):filt.add(t);b.setAttribute('aria-pressed',filt.has(t));carta()};
+const fl=$('#flota');$('#cols').addEventListener('mousemove',e=>{const l=e.target.closest('li[data-f]');if(!l){fl.classList.remove('on');return}const s='img/c/'+l.dataset.f+'.jpg';if(!fl.src.endsWith(s))fl.src=(window.IMG&&IMG['c/'+l.dataset.f])||s;fl.style.left=Math.min(innerWidth-300,e.clientX+34)+'px';fl.style.top=Math.max(10,Math.min(innerHeight-290,e.clientY-135))+'px';fl.classList.add('on')});$('#cols').addEventListener('mouseleave',()=>fl.classList.remove('on'));
+/* Al acercarse a la carta se bajan las fotos de los platos, así al pasar el mouse aparecen al instante */
+if(matchMedia('(hover:hover)').matches)new IntersectionObserver((x,o)=>{if(!x[0].isIntersecting)return;o.disconnect();C.forEach(([,l])=>l.forEach(p=>{if(p[4])new Image().src=(window.IMG&&IMG['c/'+p[4]])||'img/c/'+p[4]+'.jpg'}))},{rootMargin:'600px'}).observe($('#carta'));
+/* ---- espacios ---- */
+const E=[['larga','La mesa larga','salon','Catorce metros y veintiocho lugares. Te sentás con los tuyos y terminás brindando con los de al lado.','50% 60%'],['patio','El patio','patio','Cinco mesas bajo el árbol, con velas y mantel. El más pedido de noviembre a marzo.','50% 60%'],['barra','La barra','barra','Seis banquetas frente al fuego. Ideal para dos, o para venir solo y charlar con la cocina.','50% 45%']];let esp=0;
+$('#paneles').innerHTML=E.map(([k,n,i,d,pos],j)=>`<div class="pan" data-j="${j}" tabindex="0" role="group" aria-label="${n}"><div class="im" data-img="${i}" style="background-image:url(img/${i}.jpg);background-position:${pos}"></div><div class="som"></div><div class="tx"><h3>${n}</h3><div class="mas"><p>${d}</p><a class="btn b-vela" href="#reserva" data-zona="${k}">Reservar acá</a></div></div></div>`).join('');
+const act=j=>{esp=j;$$('.pan').forEach((p,i)=>p.classList.toggle('on',i===j))};act(0);
+$('#paneles').addEventListener('mouseover',e=>{const p=e.target.closest('.pan');if(p&&!chico.matches)act(+p.dataset.j)});$('#paneles').addEventListener('click',e=>{const p=e.target.closest('.pan');if(p)act(+p.dataset.j)});$('#paneles').addEventListener('focusin',e=>{const p=e.target.closest('.pan');if(p)act(+p.dataset.j)});
+/* ---- reserva ---- */
+const D=[['vie',8,'viernes'],['sáb',9,'sábado'],['dom',10,'domingo'],['mar',12,'martes'],['mié',13,'miércoles'],['jue',14,'jueves']],H=['20:00','20:30','21:00','21:30','22:00','22:30'];
+const R={p:2,d:0,h:3,sel:null,mot:'Nada en especial',v:'plano'};
+const LL=(i,h)=>i===1&&h>0&&h<5; // el sábado está completo en horario central
+const azar=(a,b)=>{const x=Math.sin(a*127.1+b*311.7+5.3)*43758.5;return x-Math.floor(x)};
+/* larga: 14 pares · barra: 6 · patio: 5 mesas */
+const PAT=[[282,2],[408,4],[534,2],[660,4],[780,2]];
+const ocup=(z,i)=>azar(R.d*7+R.h+1,i+(z==='larga'?0:z==='barra'?40:60))<(z==='larga'?.38:.45)||LL(R.d,R.h);
+function posible(z,i){if(z==='patio')return PAT[i][1]>=R.p&&!ocup(z,i);if(z==='barra')return R.p<=6&&bloque(i)!==null;return bloqueL(i)!==null}
+function bloque(i){for(let s=Math.max(0,i-R.p+1);s<=i;s++){if(s+R.p<=6){let ok=true;for(let k=s;k<s+R.p;k++)if(ocup('barra',k))ok=false;if(ok)return Array.from({length:R.p},(_,k)=>s+k)}}return null}
+/* en la larga se sientan enfrentados: lugares pares arriba, impares abajo */
+function bloqueL(i){const n=Math.ceil(R.p/2),c=i>>1;for(const s of [c,...Array.from({length:n-1},(_,k)=>c-1-k)]){if(s<0||s+n>14)continue;const L=[];for(let k=s;k<s+n;k++)L.push(k*2,k*2+1);const u=L.slice(0,R.p%2?L.length-1:L.length);if(u.every(k=>!ocup('larga',k>>1)))return u}return null}
+function plano(){let s='';const cls=(oc,el)=>`lug${oc?' oc':''}${el?' el':''}`,S=R.sel,en=(z,i)=>S&&S.z===z&&S.l.includes(i);
+ s+=`<rect x="8" y="8" width="844" height="340" rx="12" fill="none" stroke="#F2B5AB" stroke-opacity=".5" stroke-width="2.5"/><rect x="8" y="366" width="844" height="186" rx="12" fill="none" stroke="#F2B5AB" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="9 7"/>`;
+ s+=`<path d="M10 118H66A58 58 0 0 1 66 234H10Z" fill="#6B1A33"/><path d="M10 146H56A30 30 0 0 1 56 206H10Z" fill="#FF9A3D"/><path d="M10 158H50A18 18 0 0 1 50 194H10Z" fill="#FFD27A"/><rect x="142" y="44" width="26" height="264" rx="8" fill="#4C0C21" stroke="#F2B5AB" stroke-width="2.5"/>`;
+ s+=`<text x="142" y="334" fill="#F2B5AB" font-size="17">Barra del horno</text><text x="262" y="76" fill="#F2B5AB" font-size="17">Mesa larga</text><text x="30" y="396" fill="#F2B5AB" font-size="17">Patio</text>`;
+ for(let i=0;i<6;i++){const o=ocup('barra',i);s+=`<g class="${cls(o,en('barra',i))}" data-z="barra" data-i="${i}"><circle cx="196" cy="${66+i*44}" r="15" class="s"/></g>`}
+ s+=`<rect x="244" y="142" width="586" height="84" rx="12" fill="#4C0C21" stroke="#F2B5AB" stroke-width="2.5"/>`;
+ for(let i=0;i<28;i++){const c=i>>1,up=i%2===0,x=268+c*41.4,o=ocup('larga',c),e=en('larga',i);s+=`<g class="${cls(o,e)}" data-z="larga" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${up?120:248}" r="15" class="s"/><circle cx="${x.toFixed(1)}" cy="${up?162:206}" r="12" fill="${e?'#FBE6DF':'none'}" stroke="#F2B5AB" stroke-opacity="${o?.12:.4}" stroke-width="2"/></g>`}
+ s+=`<g fill="none" stroke="#7FA37A" stroke-width="2.5"><circle cx="128" cy="462" r="60" stroke-dasharray="14 6"/><circle cx="128" cy="462" r="40" stroke-dasharray="10 7"/><circle cx="128" cy="462" r="20" stroke-dasharray="7 6"/></g><circle cx="128" cy="462" r="9" fill="#7C4129"/>`;
+ PAT.forEach(([x,n],i)=>{const o=ocup('patio',i)||n<R.p,e=en('patio',i),y=460,st=n===2?[[-46,0],[46,0]]:[[-46,0],[46,0],[0,-46],[0,46]];s+=`<g class="${cls(o,e)}" data-z="patio" data-i="${i}"><circle cx="${x}" cy="${y}" r="27" class="t"/>${st.map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="12" class="s"/>`).join('')}</g>`});
+ $('#plano').innerHTML=`<svg viewBox="0 0 860 560" role="group" aria-label="Plano del salón">${s}</svg>`;const c=$('#plano'),z=c.querySelector('.lug.el circle');if(z&&c.scrollWidth>c.clientWidth)c.scrollLeft=z.getAttribute('cx')/860*680-c.clientWidth/2}
+const NZ={larga:'mesa larga',patio:'patio',barra:'barra del horno'};
+const lugarTxt=()=>{const S=R.sel;if(!S)return'';if(S.z==='patio')return`patio, mesa ${S.l[0]+1}`;const n=S.l.map(k=>k+1),f=n.length>2?n.slice(0,-1).join(', ')+' y '+n.at(-1):n.join(' y ');return`${NZ[S.z]}, ${n.length>1?'lugares':'lugar'} ${f}`};
+const pers=()=>R.p+(R.p===1?' persona':' personas');
+function autoSel(z){for(const q of z?[z]:['larga','patio','barra'])for(let i=q==='larga'?12:0;i<(q==='larga'?28:q==='barra'?6:5);i++)if(posible(q,i)){elegir(q,i);return true}R.sel=null;return false}
+function elegir(z,i){const l=z==='patio'?[i]:z==='barra'?bloque(i):bloqueL(i);if(l)R.sel={z,l}}
+function pintar(){
+ $$('[data-pers]').forEach(x=>x.textContent=pers());$$('[data-dia]').forEach(x=>x.textContent=D[R.d][2].slice(0,3)+' '+D[R.d][1]+' de enero');$$('[data-hora]').forEach(x=>x.textContent=H[R.h]);$('[data-corto]').textContent=`${pers()}, ${D[R.d][0]} ${D[R.d][1]}, ${H[R.h]}`;
+ $('#mantel').innerHTML=Array.from({length:8},(_,i)=>`<button class="${i<R.p?'on':''}" data-n="${i+1}" aria-label="${i+1} personas" aria-pressed="${i+1===R.p}">${i+1}</button>`).join('');
+ $('#dias').innerHTML=D.map(([a,b],i)=>`<button data-i="${i}" aria-pressed="${i===R.d}">${a}<b>${b}</b></button>`).join('');
+ $('#horas').innerHTML=H.map((h,i)=>`<button data-i="${i}" class="${LL(R.d,i)?'lleno':''}" aria-pressed="${i===R.h}">${h}</button>`).join('');
+ const full=LL(R.d,R.h);let v=R.v;if(v==='plano'&&full)v='sin';
+ ['plano','datos','lista','sin'].forEach(k=>$('#v-'+k).hidden=k!==v);
+ if(v==='plano'){plano();$('#res').innerHTML=R.sel?`<small>${pers()}, ${D[R.d][2]} ${D[R.d][1]} de enero, ${H[R.h]}</small>${lugarTxt()[0].toUpperCase()+lugarTxt().slice(1)}`:`<small>${pers()}, ${D[R.d][2]} ${D[R.d][1]} de enero, ${H[R.h]}</small>Tocá un lugar libre en el plano`;$('#seguir').disabled=!R.sel}
+ if(v==='sin'){$('#s-tit').textContent=`El ${D[R.d][2]} a las ${H[R.h]} no queda lugar para ${R.p}`;$('#s-txt').textContent='Estos horarios sí tienen mesa. También podemos escribirte si alguien cancela.';$('#s-alt').innerHTML=[[1,0],[1,5],[0,R.h],[2,2]].map(([d,h])=>`<button class="btn b-vela" data-alt="${d},${h}">${D[d][2][0].toUpperCase()+D[d][2].slice(1)} ${D[d][1]}, ${H[h]}</button>`).join('')}
+ if(v==='lista'){$('#t-quien').textContent=$('#nom').value||'Familia Ferrari';$('#t-det').innerHTML=`${D[R.d][2][0].toUpperCase()+D[R.d][2].slice(1)} ${D[R.d][1]} de enero, ${H[R.h]}<br>${pers()}<br>${lugarTxt()[0].toUpperCase()+lugarTxt().slice(1)}`;$('#t-cod').textContent='Código LL-'+(1000+R.d*137+R.h*71+R.p*13)}
+ $('#motivos').innerHTML=['Nada en especial','Cumpleaños','Aniversario','Trabajo'].map(m=>`<button type="button" aria-pressed="${m===R.mot}">${m}</button>`).join('')}
+const cambio=()=>{R.v='plano';R.sel=null;autoSel();pintar()},lim=(v,n)=>Math.max(0,Math.min(n-1,v));
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-p]')){R.p=Math.max(1,Math.min(8,R.p+ +b.dataset.p));cambio()}
+ if(b=q('[data-d]')){R.d=lim(R.d+ +b.dataset.d,6);cambio()}
+ if((b=q('.rr [data-h]'))){R.h=lim(R.h+ +b.dataset.h,6);cambio()}
+ if(b=q('#mantel button')){R.p=+b.dataset.n;cambio()} if(b=q('#dias button')){R.d=+b.dataset.i;cambio()} if(b=q('#horas button')){R.h=+b.dataset.i;cambio()}
+ if((b=q('.lug'))&&!b.classList.contains('oc')&&posible(b.dataset.z,+b.dataset.i)){elegir(b.dataset.z,+b.dataset.i);pintar()}
+ if(b=q('[data-alt]')){const[d,h]=b.dataset.alt.split(',');R.d=+d;R.h=+h;cambio()}
+ if(b=q('[data-zona]')){R.v='plano';if(R.p>4&&b.dataset.zona==='patio')R.p=4;autoSel(b.dataset.zona);pintar()}
+ if(b=q('#motivos button')){R.mot=b.textContent;pintar()}
+ if(q('#seguir')){R.v='datos';pintar();$('#nom').focus({preventScroll:true})} if(q('#volver')||q('#otra')){R.v='plano';pintar()}
+ if(q('#avisar'))$('#avisar').textContent='Listo, te avisamos';
+ if(q('.menu-btn'))$('#hoja').classList.add('on');else if(q('#hoja'))$('#hoja').classList.remove('on')});
+$('#v-datos').addEventListener('submit',e=>{e.preventDefault();R.v='lista';pintar()});
+new IntersectionObserver(x=>$('.fija').classList.toggle('off',x[0].isIntersecting),{rootMargin:'0px 0px -30% 0px'}).observe($('#reserva'));
+cambio();
+{ /* ---- marco de Slans Studio ---- */
+/* Se abre en una pestaña aparte: "Volver" la cierra y la página de Slans queda donde estaba. Si se entró directo por el enlace, va a Slans Lab. */
+const volver=document.querySelector('.sl-volver');
+volver.addEventListener('click',e=>{if(volver.target||!window.opener||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.close();setTimeout(()=>{location.href=volver.href},300)});
+const pie=document.querySelector('.sl-pie');
+/* Los botones fijos del celular se corren cuando aparece el pie de Slans */
+new IntersectionObserver(([x])=>document.body.classList.toggle('en-pie',x.isIntersecting)).observe(pie);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(forced-colors:active)').matches){
+  const chica=matchMedia('(max-width:47.99rem)').matches,DURA=chica?2000:2400,VISIBLE=chica?.2:.3,BANDA=chica?.28:.35,TINTE=250,PUNTO=.355;
+  const b=(t,p,q)=>3*p*t*(1-t)**2+3*q*t*t*(1-t)+t**3,tiempo=y=>{let l=0,h=1;for(let i=0;i<30;i++){const t=(l+h)/2;b(t,1,1)<y?l=t:h=t}return b((l+h)/2,.22,.36)};
+  const correr=()=>{
+    const k=pie.getBoundingClientRect(),aire=parseFloat(getComputedStyle(pie).paddingTop)||1,estira=Math.max(0,BANDA*innerHeight/aire-1),punto=q=>q*k.height+PUNTO*aire*(1+q*estira);
+    pie.querySelectorAll('a,h2,p,li,.ic,.sl-fin').forEach(el=>{const r=el.getBoundingClientRect(),y=r.top-k.top+(el.matches('.sl-fin')?0:r.height/2),q=Math.min(1,Math.max(0,(y-punto(0))/(punto(1)-punto(0))));el.style.setProperty('--retardo',Math.round(Math.min(DURA-TINTE,Math.max(0,tiempo(1-q)*DURA-TINTE/2)))+'ms')});
+    const y0=pie.querySelector('.sl-logo').getBoundingClientRect().top-k.top,s=(v,x)=>pie.style.setProperty(v,x);
+    s('--dura',DURA+'ms');s('--escala',1+estira);s('--desde',(punto(1)-y0).toFixed(1)+'px');s('--hasta',(punto(0)-y0).toFixed(1)+'px');
+    void getComputedStyle(pie,'::before').transform;pie.dataset.pie='corre';setTimeout(()=>pie.removeAttribute('data-pie'),DURA+100)};
+  pie.dataset.pie='espera';
+  const parte=Math.min(VISIBLE,.5*innerHeight/(pie.offsetHeight||1)),v=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=parte-.01)){v.disconnect();correr()}},{threshold:parte});v.observe(pie)}
+}
+</script>
+</body>
+</html>

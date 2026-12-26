@@ -117,9 +117,31 @@ function preloadFonts(): Plugin {
   };
 }
 
+/**
+ * Webs completas del Lab (public/bocetos/<id>/index.html): en `npm run dev` y
+ * `npm run preview` se abren con la misma dirección que en Netlify, /bocetos/<id>/.
+ */
+function bocetos(): Plugin {
+  const usar = (middlewares: { use: (fn: (req: { url?: string }, res: unknown, next: () => void) => void) => void }) =>
+    void middlewares.use((req, _res, next) => {
+      req.url = req.url?.replace(/(\/bocetos\/[\w-]+)\/?(?=\?|$)/, '$1/index.html');
+      next();
+    });
+  return {
+    name: 'bocetos',
+    // Con llaves: si estas funciones devolvieran algo, Vite lo ejecutaría después.
+    configureServer: (server) => {
+      usar(server.middlewares);
+    },
+    configurePreviewServer: (server) => {
+      usar(server.middlewares);
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [brandFromConfig(), preloadFonts(), react(), tailwindcss()],
+  plugins: [bocetos(), brandFromConfig(), preloadFonts(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       // Dos páginas (rutas relativas a la raíz del proyecto):

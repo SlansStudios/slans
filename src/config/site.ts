@@ -807,8 +807,9 @@ export const projects: Project[] = [
     description:
       'Diseños en boceto: ideas y experimentos visuales de Slans Studio antes de pasar a producción.',
     images: capturasProyecto('slans-lab', [
-      'Página del Lab',
-      'Boceto: portfolio de estilos',
+      'Mitad, cafetería: página de inicio',
+      'La Larga, restaurante: página de inicio',
+      'Portfolio de estilos: página de inicio',
     ]),
     route: asset('/lab'),
     routeLabel: 'Entrar al Lab',
@@ -819,10 +820,24 @@ export const projects: Project[] = [
 /* Slans Lab (/lab): bocetos de diseño                                */
 /* ------------------------------------------------------------------ */
 
+export interface LabSketch {
+  id: string;
+  title: string;
+  /** Etiqueta al lado del número. */
+  tag: string;
+  description: string;
+  route: string;
+  /** true = web completa (public/bocetos/<id>/), se abre en una pestaña nueva. */
+  aparte?: boolean;
+  /** Captura de la tarjeta, casi cuadrada: 860 × 800. */
+  image: string;
+}
+
 /**
- * Textos de la página y la ventana del Lab (LabPage, LabModal). Cada boceto se
- * abre en la misma pestaña; su contenido vive en su propio archivo (src/lab/),
- * así no pesa en el resto del sitio.
+ * Textos de la página y la ventana del Lab (LabPage, LabModal). El orden de
+ * `sketches` es el de las tarjetas. Los bocetos del sitio viven en su propio
+ * archivo (src/lab/) y se abren en la misma pestaña; los que son una web
+ * completa (`aparte`) están en public/bocetos/ y se abren en una nueva.
  */
 export const lab = {
   eyebrow: 'Bocetos',
@@ -830,19 +845,35 @@ export const lab = {
   intro:
     'Ideas y experimentos visuales de Slans Studio. Son bocetos de diseño para probar ideas, no sitios terminados: algunos pasan a producción y otros se quedan acá.',
   back: 'Volver al inicio',
-  sketchLabel: 'Boceto',
   sketches: [
+    {
+      id: 'mitad',
+      title: 'Mitad, cafetería',
+      tag: 'Boceto',
+      description: 'Elegís cuánto café querés con un deslizador y lo pedís para retirar.',
+      route: asset('/bocetos/mitad/'),
+      aparte: true,
+      image: asset('/trabajos/slans-lab-mitad.webp'),
+    },
+    {
+      id: 'la-larga',
+      title: 'La Larga, restaurante',
+      tag: 'Boceto',
+      description: 'Recorrés la mesa plato por plato y reservás eligiendo dónde sentarte.',
+      route: asset('/bocetos/la-larga/'),
+      aparte: true,
+      image: asset('/trabajos/slans-lab-la-larga.webp'),
+    },
     {
       id: 'scroll-lateral',
       title: 'Portfolio de estilos',
+      tag: 'Estilos',
       description:
         'Una tira horizontal de pantallas que se recorre con la rueda del mouse. Cada pantalla se anima recién cuando pasás por encima.',
       route: asset('/lab/scroll-lateral'),
-      /** Captura (las genera `npm run trabajos`): 800 × 500 y la grande, 1280 × 800. */
-      image: asset('/trabajos/slans-lab-2.webp'),
-      imageLarge: asset('/trabajos/grande/slans-lab-2.webp'),
+      image: asset('/trabajos/slans-lab-estilos.webp'),
     },
-  ],
+  ] as LabSketch[],
 };
 
 /* ------------------------------------------------------------------ */
