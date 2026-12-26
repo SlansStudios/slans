@@ -11,8 +11,14 @@ import WhatsAppButton from './ui/WhatsAppButton';
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const navIds = nav.map((item) => item.target);
 
-/** Header del sitio (/sitio). En el Inicio no hay header: el banner va solo. */
-export default function Header({ className = '' }: { className?: string }) {
+interface HeaderProps {
+  className?: string;
+  /** Ítem del menú que queda marcado siempre (en el Lab, 'proyectos'). Sin esto, se marca según el scroll. */
+  current?: string;
+}
+
+/** Header del sitio (/sitio) y de Slans Lab (/lab). En el Inicio no hay header: el banner va solo. */
+export default function Header({ className = '', current }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -54,7 +60,8 @@ export default function Header({ className = '' }: { className?: string }) {
     };
   }, [menuOpen, closeMenu]);
 
-  const activeId = useActiveSection(navIds);
+  const sectionId = useActiveSection(navIds);
+  const activeId = current ?? sectionId;
 
   // La capa translúcida con desenfoque aparece con un fundido de opacidad
   // (el blur en sí nunca se anima). Con el menú abierto, fondo sólido.

@@ -38,7 +38,7 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
  * - Sitio (/sitio): header, secciones y footer. Quiénes somos va primero,
  *   y después Proyectos, Servicios, Proceso, Preguntas y Contacto.
  * - Lab (/lab) y sus bocetos (/lab/scroll-lateral): páginas
- *   propias, sin el header ni el footer del sitio.
+ *   propias. /lab lleva el header del sitio; los bocetos, no.
  * Al pasar de una a otra, la nueva entra con un fundido y un leve
  * desplazamiento (opacity + translate; nada con "reducir movimiento"). El logo
  * hacia el Inicio tiene su propia transición (LogoTransition.tsx).
@@ -47,6 +47,8 @@ export default function App() {
   const route = useViewRouter();
   const { view } = route;
   const animate = route.from !== undefined && route.from !== view && !route.porLogo;
+  // Entre el sitio y el Lab el header es el mismo: queda quieto, sin fundido.
+  const fadeHeader = animate && route.from !== 'sitio' && route.from !== 'lab';
 
   useReveal(view);
   useInViewClass(view);
@@ -68,16 +70,22 @@ export default function App() {
       <LogoTransition />
 
       {view === 'lab' || view === 'lab-scroll' || view === 'lab-luz' ? (
-        <div key={view} className={animate ? 'view-enter' : undefined}>
-          <main id="contenido" tabIndex={-1} className="outline-none">
-            {/* Mientras descarga: solo el fondo (no hay salto, son instantes) */}
-            <Suspense fallback={<div className="min-h-svh bg-lab-bg" />}>
-              {view === 'lab' && <LabPage focusOnMount={route.from !== undefined} />}
-              {view === 'lab-scroll' && <ScrollLateral focusOnMount={route.from !== undefined} />}
-              {view === 'lab-luz' && FirmaDeLuz && <FirmaDeLuz focusOnMount={route.from !== undefined} />}
-            </Suspense>
-          </main>
-        </div>
+        <>
+          {/* Con key propia: al pasar al sitio, el header se crea de nuevo y vuelve a detectar las secciones */}
+          {view === 'lab' && (
+            <Header key="header-lab" current="proyectos" className={fadeHeader ? 'view-fade' : undefined} />
+          )}
+          <div key={view} className={animate ? 'view-enter' : undefined}>
+            <main id="contenido" tabIndex={-1} className="outline-none">
+              {/* Mientras descarga: solo el fondo (no hay salto, son instantes) */}
+              <Suspense fallback={<div className="min-h-svh bg-lab-bg" />}>
+                {view === 'lab' && <LabPage focusOnMount={route.from !== undefined} />}
+                {view === 'lab-scroll' && <ScrollLateral focusOnMount={route.from !== undefined} />}
+                {view === 'lab-luz' && FirmaDeLuz && <FirmaDeLuz focusOnMount={route.from !== undefined} />}
+              </Suspense>
+            </main>
+          </div>
+        </>
       ) : view === 'inicio' ? (
         <div key="inicio" className={animate ? 'view-enter' : undefined}>
           <main id="contenido" tabIndex={-1} className="outline-none">
@@ -87,7 +95,7 @@ export default function App() {
       ) : (
         <>
           {/* El header (fijo) queda fuera del contenedor que se desplaza */}
-          <Header className={animate ? 'view-fade' : undefined} />
+          <Header className={fadeHeader ? 'view-fade' : undefined} />
           <div key="sitio" className={animate ? 'view-enter' : undefined}>
             <main id="contenido" tabIndex={-1} className="outline-none">
               <WhoWeAre />

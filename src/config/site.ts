@@ -844,7 +844,6 @@ export const lab = {
   title: 'Slans Lab',
   intro:
     'Ideas y experimentos visuales de Slans Studio. Son bocetos de diseño para probar ideas, no sitios terminados: algunos pasan a producción y otros se quedan acá.',
-  back: 'Volver al inicio',
   sketches: [
     {
       id: 'mitad',

@@ -13,15 +13,11 @@
   width: 100%;
   max-width: calc(var(--container-site) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) clamp(4rem, 8vw, 7rem);
-}
-
-.lab__back {
-  gap: 0.5rem;
+  /* Arriba: el alto del header fijo más el aire del título */
+  padding: calc(var(--header-h) + clamp(3rem, 6vw, 5rem)) var(--gutter) clamp(4rem, 8vw, 7rem);
 }
 
 .lab__head {
-  margin-top: clamp(3rem, 8vw, 6rem);
   max-width: 46rem;
 }
 .lab__eyebrow {
@@ -198,11 +194,4 @@
   .lab-card__icon {
     transition: none;
   }
-}
-
-/* Flecha ← y texto del botón "Volver" */
-.lab__back .btn__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
 }
