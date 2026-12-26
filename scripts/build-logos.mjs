@@ -166,16 +166,21 @@ try {
   }
   }
 
-  // favicon-32.png: ícono de la pestaña. El símbolo (logo.png) sin fondo,
-  // con recorte cerrado: a 16-32 px cada píxel de la "S" cuenta.
+  // favicon-32.png y favicon-96.png: ícono de la pestaña y de Google. El símbolo
+  // (logo.png) sin fondo, con recorte cerrado: a 16-32 px cada píxel de la "S" cuenta.
   if (want('favicon')) {
   const sym = sources.symbol;
-  const fav = await page.evaluate(([s, b, o]) => render(s, b, o), [
-    sym.src,
-    sym.box,
-    { w: 32, h: 32, pad: 1, type: 'image/png' },
-  ]);
-  report.push({ archivo: 'public/favicon-32.png', px: '32x32', bytes: save('favicon-32.png', fav) });
+  for (const { name, size, pad } of [
+    { name: 'favicon-32.png', size: 32, pad: 1 },
+    { name: 'favicon-96.png', size: 96, pad: 3 },
+  ]) {
+    const fav = await page.evaluate(([s, b, o]) => render(s, b, o), [
+      sym.src,
+      sym.box,
+      { w: size, h: size, pad, type: 'image/png' },
+    ]);
+    report.push({ archivo: `public/${name}`, px: `${size}x${size}`, bytes: save(name, fav) });
+  }
   }
 
   // og.png 1200x630: logo vertical centrado sobre #101014.
